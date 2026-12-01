@@ -3,6 +3,8 @@ library(Matrix)
 library(grpreg)
 library(fda)
 require(withr)
+library(fda)
+library(ggplot2)
 source('scripts/varselect.R')
 
 load("data/ca_weather.RData")
@@ -24,7 +26,6 @@ ca_weather_plot <- ca_weather_df |>
   mutate(
     color = as_factor(if_else(station %in% sample_ids, station, "Other"))
   )
-
 
 ggplot(
   data = ca_weather_plot,
@@ -91,9 +92,6 @@ selection <- FLCM.select(
 ) #I guess this is it??
 
 print(selection$selected)
-
-library(fda)
-library(ggplot2)
 
 extract_flcm_coefs <- function(
   out,
@@ -187,3 +185,44 @@ ggplot(df_selected, aes(x = time, y = estimate)) +
     y = expression(hat(beta)[j](t))
   ) +
   theme_minimal()
+
+### PART TWO: CHOOSING AMONGST PSEUDO & REAL COVARIATES ###
+set.seed(1)
+
+# adding 15 simulated covariates
+p=15
+A<-matrix(0,N,p)
+B<-matrix(0,N,p)
+
+for(i in 1:N) {
+  for(j in 1:p) {
+    A[i,j]<-rnorm(1,0,2)
+  }
+}
+
+for(i in 1:N) {
+  for(j in 1:p) {
+    B[i,j]<-rnorm(1,0,2)
+  }
+}
+
+X <- function(i,j,t){
+  A[i,j] * sqrt(2) * sin(pi*j*t/200) + B[i,j] * sqrt(2) * cos(pi*j*t/200)
+}
+
+# Why these numbers specifically?
+for(i in 1:527)
+  for(j in 6:20) {{
+    ca_weather_processed[i,j]<- X(ca_weather_processed$id[i],(j-5),ca_weather_processed$time[i])
+  }}
+
+y1 <- ca_weather_processed$log10precip
+covs1 <- ca_weather_processed |>
+  dplyr::select(!c(log10precip, Precipitation.mm))
+
+
+selection <- FLCM.select(
+  y1,
+  covs1) #I guess this is it??
+
+print(selection$selected)
