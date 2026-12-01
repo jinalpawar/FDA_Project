@@ -76,7 +76,7 @@ $$
 
 3.  Temporal dependence within functions
 
-## Estimation in FLCR 1/2 {auto-animate="true"}
+## Estimation in FLCR 1/2
 Assuming data are observed on a *fine, regular grid of points* $S=\{t_1, t_2, \dots, t_m\} \subset S = [0,T]$ and *no measurement error*, the model
 
 $$Y(t) = Z(t)\beta(t)+\epsilon(t)$$
@@ -89,7 +89,7 @@ Where $r(t) = Y(t) - Z(t)\beta(t)$.
 $L_j$ is a generic penalty matrix. E.g., for $L_j = I$ you get a ridge-like penalty.
 :::
 
-## Estimation in FLCR 2/2 {auto-animate="true"}
+## Estimation in FLCR 2/2
 Given known basis functions ${\theta_{kj},k=1,2,\dots,k_j}$ for $j=1,2,\dots,p$, one can write
 
 $$\beta_j(t) = \sum_{k=1}^{k_j}b_{kj}\theta_{kj}(t)=\boldsymbol{\theta}_j(t)^\text{T}\textbf{b}_j$$
@@ -99,11 +99,20 @@ $$
 \int (Y(t)-Z(t)\Theta(t)\textbf{b})^\text{T}(Y(t)-Z(t)\Theta(t)\textbf{b})\text{d}t + \textbf{b}^\text{T}\mathbb{R}\textbf{b}
 $$
 
-With penalty matrix $\mathbb{R} = \text{diag}(\mathbb{R}_1, \mathbb{R}_2, \dots, \mathbb{R}_3)$, $\mathbb{R}_j=\lambda_j\textbf{b}^\text{T}(\int \theta_j(t)\theta_j(t)^\text{T}\text{d}t)\textbf{b}_j$
+With penalty matrix $\mathbb{R} = \text{diag}(\mathbb{R}_1, \mathbb{R}_2, \dots, \mathbb{R}_3)$, where $\mathbb{R}_j=\lambda_j\textbf{b}^\text{T}(\int \theta_j(t)\theta_j(t)^\text{T}\text{d}t)\textbf{b}_j$
 
+# Variable Selection
+For variable selection, the following penalty on the $\beta_j(.)$'s is introduced:
+
+$$
+\begin{split}
+&P_{\lambda, \psi}\{\beta_j(.)\}=\lambda\{\int \beta_j(t)^2\text{d}t\ + \psi \int \beta_j^{''}(t)^2\text{d}t\}^{1/2}= \\
+&= \lambda(\textbf{b}_j^\text{T}\mathbb{R}_j\textbf{b}_j + \psi\textbf{b}_j^\text{T}\mathbb{Q}_j\textbf{b}_j)^{1/2} = \\
+&= \lambda(\textbf{b}_j^\text{T}\mathbb{K}_{\psi, j}\textbf{b}_j )^{1/2}
+\end{split}
+$$
+Where $\lambda_j\geq0, \quad \psi \geq 0$, and
+$$\mathbb{K}_{\psi, j} = \mathbb{R}_j + \psi\mathbb{Q}_j, \quad \mathbb{R}_j =\{\int \theta_j(t)\theta_j(t)^\text{T}\text{d}t\}, \quad \mathbb{Q}_j =\{\int \theta_j^{''}(t)\theta_j^{''}(t)^\text{T}\text{d}t\}$$
 :::{.notes}
-$L_j$ is a generic penalty matrix. E.g., for $L_j = I$ you get a ridge-like penalty.
+Penalty originally proposed by Meier et al. and used by Gerthesis et al. in scalar on functional regression
 :::
-
-
-

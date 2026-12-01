@@ -224,8 +224,8 @@ Y_i(t) = \sum_{j=1}^{p} Z_{ij}(t)\beta_j(t) + \epsilon_i(t)
 <li><p>Temporal dependence within functions</p></li>
 </ol>
 </section>
-<section id="estimation-in-flcr-12" class="slide level2" data-auto-animate="true">
-<h2 data-id="quarto-animate-title">Estimation in FLCR 1/2</h2>
+<section id="estimation-in-flcr-12" class="slide level2">
+<h2>Estimation in FLCR 1/2</h2>
 <p>Assuming data are observed on a <em>fine, regular grid of points</em> <span class="math inline">\(S=\{t_1, t_2, \dots, t_m\} \subset S = [0,T]\)</span> and <em>no measurement error</em>, the model</p>
 <p><span class="math display">\[Y(t) = Z(t)\beta(t)+\epsilon(t)\]</span> Is estimated by minimizing w.r.t. <span class="math inline">\(\beta\)</span></p>
 <p><span class="math display">\[\text{SSE}(\beta) = \int r(t)^\text{T}r(t)\text{d}t + \sum_{j=1}^{p}\lambda_j\int \{L_j\beta_j(t)\}^2 \text{d}t\]</span> Where <span class="math inline">\(r(t) = Y(t) - Z(t)\beta(t)\)</span>.</p>
@@ -243,29 +243,27 @@ Y_i(t) = \sum_{j=1}^{p} Z_{ij}(t)\beta_j(t) + \epsilon_i(t)
           display:block!important;
       }</style></aside>
 </section>
-<section id="estimation-in-flcr-22" class="slide level2" data-auto-animate="true">
-<h2 data-id="quarto-animate-title">Estimation in FLCR 2/2</h2>
+<section id="estimation-in-flcr-22" class="slide level2">
+<h2>Estimation in FLCR 2/2</h2>
 <p>Given known basis functions <span class="math inline">\({\theta_{kj},k=1,2,\dots,k_j}\)</span> for <span class="math inline">\(j=1,2,\dots,p\)</span>, one can write</p>
 <p><span class="math display">\[\beta_j(t) = \sum_{k=1}^{k_j}b_{kj}\theta_{kj}(t)=\boldsymbol{\theta}_j(t)^\text{T}\textbf{b}_j\]</span> And estimation amounts to minimizing the following w.r.t. the unknown <span class="math inline">\(\textbf{b}_j\)</span>’s:</p>
 <p><span class="math display">\[
 \int (Y(t)-Z(t)\Theta(t)\textbf{b})^\text{T}(Y(t)-Z(t)\Theta(t)\textbf{b})\text{d}t + \textbf{b}^\text{T}\mathbb{R}\textbf{b}
 \]</span></p>
-<p>With penalty matrix <span class="math inline">\(\mathbb{R} = \text{diag}(\mathbb{R}_1, \mathbb{R}_2, \dots, \mathbb{R}_3)\)</span>, <span class="math inline">\(\mathbb{R}_j=\lambda_j\textbf{b}^\text{T}(\int \theta_j(t)\theta_j(t)^\text{T}\text{d}t)\textbf{b}_j\)</span></p>
-<aside class="notes">
-<p><span class="math inline">\(L_j\)</span> is a generic penalty matrix. E.g., for <span class="math inline">\(L_j = I\)</span> you get a ridge-like penalty.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-
+<p>With penalty matrix <span class="math inline">\(\mathbb{R} = \text{diag}(\mathbb{R}_1, \mathbb{R}_2, \dots, \mathbb{R}_3)\)</span>, where <span class="math inline">\(\mathbb{R}_j=\lambda_j\textbf{b}^\text{T}(\int \theta_j(t)\theta_j(t)^\text{T}\text{d}t)\textbf{b}_j\)</span></p>
 </section></section>
+<section id="variable-selection" class="title-slide slide level1 center">
+<h1>Variable Selection</h1>
+<p>For variable selection, the following penalty on the <span class="math inline">\(\beta_j(.)\)</span>’s is introduced:</p>
+<p><span class="math display">\[
+\begin{split}
+&amp;P_{\lambda, \psi}\{\beta_j(.)\}=\lambda\{\int \beta_j(t)^2\text{d}t\ + \psi \int \beta_j^{''}(t)^2\text{d}t\}^{1/2}= \\
+&amp;= \lambda(\textbf{b}_j^\text{T}\mathbb{R}_j\textbf{b}_j + \psi\textbf{b}_j^\text{T}\mathbb{Q}_j\textbf{b}_j)^{1/2} = \\
+&amp;= \lambda(\textbf{b}_j^\text{T}\mathbb{K}_{\psi, j}\textbf{b}_j )^{1/2}
+\end{split}
+\]</span> Where <span class="math inline">\(\lambda_j\geq0, \quad \psi \geq 0\)</span>, and <span class="math display">\[\mathbb{K}_{\psi, j} = \mathbb{R}_j + \psi\mathbb{Q}_j, \quad \mathbb{R}_j =\{\int \theta_j(t)\theta_j(t)^\text{T}\text{d}t\}, \quad \mathbb{Q}_j =\{\int \theta_j^{''}(t)\theta_j^{''}(t)^\text{T}\text{d}t\}\]</span> :::{.notes} Penalty originally proposed by Meier et al.&nbsp;and used by Gerthesis et al.&nbsp;in scalar on functional regression :::</p>
+
+</section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
