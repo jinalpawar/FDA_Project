@@ -38,6 +38,7 @@
     }
   </style>
   <link rel="stylesheet" href="presentation_files/libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
+  <link rel="stylesheet" href="styles.css">
   <link href="presentation_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="presentation_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="presentation_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -252,8 +253,13 @@ Y_i(t) = \sum_{j=1}^{p} Z_{ij}(t)\beta_j(t) + \epsilon_i(t)
 \]</span></p>
 <p>With penalty matrix <span class="math inline">\(\mathbb{R} = \text{diag}(\mathbb{R}_1, \mathbb{R}_2, \dots, \mathbb{R}_3)\)</span>, where <span class="math inline">\(\mathbb{R}_j=\lambda_j\textbf{b}^\text{T}(\int \theta_j(t)\theta_j(t)^\text{T}\text{d}t)\textbf{b}_j\)</span></p>
 </section></section>
+<section>
 <section id="variable-selection" class="title-slide slide level1 center">
 <h1>Variable Selection</h1>
+
+</section>
+<section id="penalty-for-variable-selection" class="slide level2">
+<h2>Penalty for Variable Selection</h2>
 <p>For variable selection, the following penalty on the <span class="math inline">\(\beta_j(.)\)</span>’s is introduced:</p>
 <p><span class="math display">\[
 \begin{split}
@@ -261,9 +267,36 @@ Y_i(t) = \sum_{j=1}^{p} Z_{ij}(t)\beta_j(t) + \epsilon_i(t)
 &amp;= \lambda(\textbf{b}_j^\text{T}\mathbb{R}_j\textbf{b}_j + \psi\textbf{b}_j^\text{T}\mathbb{Q}_j\textbf{b}_j)^{1/2} = \\
 &amp;= \lambda(\textbf{b}_j^\text{T}\mathbb{K}_{\psi, j}\textbf{b}_j )^{1/2}
 \end{split}
-\]</span> Where <span class="math inline">\(\lambda_j\geq0, \quad \psi \geq 0\)</span>, and <span class="math display">\[\mathbb{K}_{\psi, j} = \mathbb{R}_j + \psi\mathbb{Q}_j, \quad \mathbb{R}_j =\{\int \theta_j(t)\theta_j(t)^\text{T}\text{d}t\}, \quad \mathbb{Q}_j =\{\int \theta_j^{''}(t)\theta_j^{''}(t)^\text{T}\text{d}t\}\]</span> :::{.notes} Penalty originally proposed by Meier et al.&nbsp;and used by Gerthesis et al.&nbsp;in scalar on functional regression :::</p>
-
+\]</span> Where <span class="math inline">\(\psi\geq0\quad\)</span> , and <span class="math display">\[
+\mathbb{K}_{\psi, j} = \mathbb{R}_j + \psi\mathbb{Q}_j, \quad \mathbb{R}_j =\{\int \theta_j(t)\theta_j(t)^\text{T}\text{d}t\}, \quad \mathbb{Q}_j =\{\int \theta_j^{''}(t)\theta_j^{''}(t)^\text{T}\text{d}t\}
+\]</span></p>
+<aside class="notes">
+<p>Penalty originally proposed by Meier et al.&nbsp;and used by Gerthesis et al.&nbsp;in scalar on functional regression. First part penalizes size of coefficients, second part penalizes roughness of coefficient shape. Ensure resulting coefficient functions are smooth and small coefficient functions are shrunk to 0.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
+<section id="estimation-with-proposed-penalty" class="slide level2">
+<h2>Estimation with Proposed Penalty</h2>
+<p>To perform variable selection we then have to minimize the following <em>penalized</em> mean sum of squares:0</p>
+<p><span class="math display">\[
+L(\textbf{b})=\frac{1}{n} \int (Y(t) - Z(t)\Theta(t)\textbf{b})^\text{T} (Y(t) - Z(t)\Theta(t)\textbf{b}) \text{d}t + \lambda \sum_{j=1}^p (\textbf{b}_j^\text{T}\mathbb{K}_{\psi,j}\textbf{b}_j)^{1/2}
+\]</span> Assuming the data are observed on a dense equispaced grid, the following equivalent criterion is minimized: <span class="math display">\[
+\sum_{i=1}^n \sum_{l=1}^m [Y_i(t_l) - \sum_{j=1}^pZ_{ij}(t_l)\{\sum_{k=1}^{k_j}b_{kj}\theta_{kj}(t_l)\}]^2 + \lambda mn \sum_{j=1}^p(\textbf{b}_j^\text{T}\mathbb{K}_{\psi,j}\textbf{b}_j)^{1/2}
+\]</span></p>
+</section>
+<section id="recognizing-group-lasso-in-penalized-estimation" class="slide level2">
+<h2>Recognizing Group LASSO in Penalized Estimation</h2>
+
+</section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
@@ -445,12 +478,12 @@ Y_i(t) = \sum_{j=1}^{p} Z_{ij}(t)\beta_j(t) + \epsilon_i(t)
         // The "normal" size of the presentation, aspect ratio will be preserved
         // when the presentation is scaled to fit different resolutions. Can be
         // specified using percentage units.
-        width: 1050,
+        width: 1600,
 
-        height: 700,
+        height: 900,
 
         // Factor of the display size that should remain empty around the content
-        margin: 0.1,
+        margin: 5.0e-2,
 
         math: {
           mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
