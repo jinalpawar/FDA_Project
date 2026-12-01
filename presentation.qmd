@@ -76,7 +76,7 @@ $$
 
 3.  Temporal dependence within functions
 
-## Estimation in FLCR 1/? {auto-animate="true"}
+## Estimation in FLCR 1/2 {auto-animate="true"}
 Assuming data are observed on a *fine, regular grid of points* $S=\{t_1, t_2, \dots, t_m\} \subset S = [0,T]$ and *no measurement error*, the model
 
 $$Y(t) = Z(t)\beta(t)+\epsilon(t)$$
@@ -87,5 +87,23 @@ Where $r(t) = Y(t) - Z(t)\beta(t)$.
 
 :::{.notes}
 $L_j$ is a generic penalty matrix. E.g., for $L_j = I$ you get a ridge-like penalty.
+:::
+
+## Estimation in FLCR 2/2 {auto-animate="true"}
+Given known basis functions ${\theta_{kj},k=1,2,\dots,k_j}$ for $j=1,2,\dots,p$, one can write
+
+$$\beta_j(t) = \sum_{k=1}^{k_j}b_{kj}\theta_{kj}(t)=\boldsymbol{\theta}_j(t)^\text{T}\textbf{b}_j$$
+And estimation amounts to minimizing the following w.r.t. the unknown $\textbf{b}_j$'s:
+
+$$
+\int (Y(t)-Z(t)\Theta(t)\textbf{b})^\text{T}(Y(t)-Z(t)\Theta(t)\textbf{b})\text{d}t + \textbf{b}^\text{T}\mathbb{R}\textbf{b}
+$$
+
+With penalty matrix $\mathbb{R} = \text{diag}(\mathbb{R}_1, \mathbb{R}_2, \dots, \mathbb{R}_3)$, $\mathbb{R}_j=\lambda_j\textbf{b}^\text{T}(\int \theta_j(t)\theta_j(t)^\text{T}\text{d}t)\textbf{b}_j$
+
+:::{.notes}
+$L_j$ is a generic penalty matrix. E.g., for $L_j = I$ you get a ridge-like penalty.
+:::
+
 
 
