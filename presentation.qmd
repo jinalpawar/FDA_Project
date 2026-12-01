@@ -17,7 +17,7 @@ format:
 
 :::{.incremental}
 - **Motivation**\
-Identify important time-varying variables influencing seafood consumption and fisheries footprint
+Identifying important time-varying variables influencing seafood consumption and fisheries footprint
 
 - **Problem**\
 Developing a variable selection method for functional linear concurrent regression
@@ -39,15 +39,17 @@ Advantages w.r.t. LASSO:
 SCAD vs MCP: MCP reduces penalization rate immediately and smoothly, whereas SCAD holds initial rate flat for a while (like LASSO) before reducing it towards 0. MCP tends to lead to more aggressive selection (tends to yeald sparser models faster as the penalty is increased)
 :::
 
-## Functional Linear Concurrent Regression
+## Functional Linear Concurrent Regression (FLCR)
 
-$$Y_i(t)=\sum_{j=1}^{p}Z_{ij}(t)\beta_j(t)+\epsilon_i(t)$$
+$$
+Y_i(t) = \sum_{j=1}^{p} Z_{ij}(t)\beta_j(t) + \epsilon_i(t)
+$$
 
 **Key assumptions**:\
 
 1.  Dependent variable only impacted *linearly* by the *current* value of the independent variable
 
-2.  Coefficients of covariates are *smooth* functions over time
+2.  Coefficients of covariates are *smooth* functions over time with finite 2^nd^ derivative
 
 3.  $Z_{ij}(.)$ *iid* copies of a *smooth* stochastic process $Z_j(.)$
 
@@ -58,5 +60,32 @@ $$Y_i(t)=\sum_{j=1}^{p}Z_{ij}(t)\beta_j(t)+\epsilon_i(t)$$
 Linearity: value Y_i(t) is a linear combination of value of dependent variables at time t. 
 :::
 
+## Functional Linear Concurrent Regression (FLCR)
+
+$$
+Y_i(t) = \sum_{j=1}^{p} Z_{ij}(t)\beta_j(t) + \epsilon_i(t)
+$$
+
+
+
+**Potential extensions**:\
+
+1.  Sparsely observed data
+
+2.  Measurement error
+
+3.  Temporal dependence within functions
+
+## Estimation in FLCR 1/? {auto-animate="true"}
+Assuming data are observed on a *fine, regular grid of points* $S=\{t_1, t_2, \dots, t_m\} \subset S = [0,T]$ and *no measurement error*, the model
+
+$$Y(t) = Z(t)\beta(t)+\epsilon(t)$$
+Is estimated by minimizing w.r.t. $\beta$
+
+$$\text{SSE}(\beta) = \int r(t)^\text{T}r(t)\text{d}t + \sum_{j=1}^{p}\lambda_j\int \{L_j\beta_j(t)\}^2 \text{d}t$$
+Where $r(t) = Y(t) - Z(t)\beta(t)$.
+
+:::{.notes}
+$L_j$ is a generic penalty matrix. E.g., for $L_j = I$ you get a ridge-like penalty.
 
 
