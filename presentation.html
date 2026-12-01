@@ -168,8 +168,10 @@ Developing a variable selection method for functional linear concurrent regressi
 Variable selection through group LASSO or extensions (group SCAD, group MCP)</p></li>
 </ul>
 <aside class="notes">
+<p>Fisheries footprint: total marine area required to produce amount of seafood a nation consumes.</p>
 <p>SCAD (Smoothly Clipped Absolute Deviation) and MCP (Minimax Concave Penalty) are non-convex regularization penalty. Shrinkage similar to LASSO for small coefficients, with shrinkage effect vanishing as coefficient size grows.</p>
 <p>Advantages w.r.t. LASSO: - reduced bias on large coefficients - under regularity conditions, they achieve consistent selection and asymptotic normality - Less shrinkage on large coefficients selects fewer noise variables and produces sparser models.</p>
+<p>SCAD vs MCP: MCP reduces penalization rate immediately and smoothly, whereas SCAD holds initial rate flat for a while (like LASSO) before reducing it towards 0. MCP tends to lead to more aggressive selection (tends to yeald sparser models faster as the penalty is increased)</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -195,6 +197,62 @@ Variable selection through group LASSO or extensions (group SCAD, group MCP)</p>
 </ol>
 <aside class="notes">
 <p>Linearity: value Y_i(t) is a linear combination of value of dependent variables at time t.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="simulated-study---setup" class="slide level2">
+<h2>Simulated study - Setup</h2>
+<p><strong>Model</strong> <span class="math display">\[Y_i(t)=\beta_0(t) +  \sum_{j=1}^{20}Z_{ij}(t)\beta_j(t)+\epsilon_i(t)\]</span> <strong>Covariates</strong> <span class="math display">\[
+\beta_0(t) = 8\sin(\pi t/50) \newline
+\beta_1(t) = 5\sin(\pi t/100) \newline
+\beta_2(t) = 4\sin(\pi t/50) + 4\cos(\pi t/50) \newline
+\beta_3(t) = 25\exp(-t/20)
+\]</span> <strong>Error Process</strong> <span class="math display">\[\epsilon_i(t) = \xi_{i1}\cos(t) + \xi_{i2}\sin(t) + \mathrm{\textit{N}}(0,1) \newline
+where \space \xi_{i1} \sim^{IID} \mathcal{N}(0, 0.5^2), \space \xi_{i2} \sim^{IID} \mathcal{N}(0, 0.75^2)\]</span> <span class="math display">\[\beta_j(t) = 0 \space for \space j = 4, 5,..., 20\]</span></p>
+<aside class="notes">
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="simulated-study---setup-1" class="slide level2">
+<h2>Simulated study - Setup</h2>
+<p><strong>Original Covariates</strong> <span class="math display">\[Z_{ij}(.) \sim ^{IID} Z_j(.)\]</span> <span class="math display">\[
+Z_j(t) = a_j\sqrt{2}\sin(\pi jt/400) + b_j\sqrt{2}\cos(\pi jt/400) \newline
+for \space j = 1, 2,..., 20 \newline
+a_j \sim \mathcal{N}(50, 2^2), \space b_j \sim \mathcal{N}(50, 2^2)
+\]</span></p>
+<p><strong>Observed with Error</strong> <span class="math display">\[
+\mathrm{\textit{U}}_{ij}(t) = Z_{ij}(t) + \delta_j \newline
+where \space \delta_j \sim \mathcal{N}(0, 0.75^2)
+\]</span></p>
+<p><strong>Sample Size</strong> <span class="math display">\[\mathcal{n} \in {100, 200, 400}\]</span></p>
+<aside class="notes">
+<p>Section 3: Simulation 1. Setup: Model Coefficients Pseudo coeff: last 17 Original covariates Error 3 sample sizes 100, 200, 400 Each sample size: 500 generated data sets</p>
+<p>Preprocess with FPCA, PVE=99% Carry out with and w/o prewhitening Expectation: FLASSO will have higher false positive</p>
+<p>Evaluation 1: Result: FLASSO has high false positive SCAD &amp; MCP: 0.2-1% for nonprewhitened, 0% for prewhitened</p>
+<p>Illustrates benefits of prewhitening + SCAD MCP over LASSO</p>
+<p>Evaluation 2: To check accuracy of estimates plot three main covariates with their MC mean estimate with 95% conf interval for 500 replicates LASSO has higher bias, as expected since LASSO has higher bias when coeff is large SCAD and MCP have identical acc and variability and superimpose on true curve</p>
+<p>Evaluation 3: MC MSE and MC absolute bias averaged for 100 points MSE appears to be converging to 0 as sample szie increases for all methods indicating consistency in estimators SCAD, MCP outperform LASSO, with better performance for higher sample size</p>
+<p>Calcium example: Footnotes only One slide - discuss results + correlated covariate presence.</p>
+<p>Expand on Fisheries</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

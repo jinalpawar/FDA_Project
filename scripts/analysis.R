@@ -9,7 +9,6 @@ source('scripts/varselect.R')
 
 load("data/ca_weather.RData")
 
-
 #Number of unique observations
 N <- length(unique(ca_weather_df$station))
 
@@ -71,6 +70,7 @@ ggplot(
 
 #Preprocessing data
 ca_weather_processed <- ca_weather_df |>
+  dplyr::select(!c(log10precip)) |>    # remove Y from preprocessing
   relocate(station, day) |>
   rename(id = station, time = day) |>
   mutate(
@@ -211,17 +211,19 @@ X <- function(i,j,t){
 }
 
 for(i in 1:nrow(ca_weather_processed))
-  for(j in 6:20) {{
-    ca_weather_processed[i,j]<- X(ca_weather_processed$id[i],(j-5),ca_weather_processed$time[i])
+  for(j in 5:19) {{
+    ca_weather_processed[i,j]<- X(ca_weather_processed$id[i],(j-4),ca_weather_processed$time[i])
   }}
 
-y1 <- ca_weather_processed$log10precip
+head(ca_weather_processed)
+
+y1 <- ca_weather_df$log10precip
 covs1 <- ca_weather_processed |>
-  dplyr::select(!c(log10precip, Precipitation.mm))
+  dplyr::select(!c(Precipitation.mm))
 
 
 selection1 <- FLCM.select(
   y1,
   covs1)
 
-print(selection$selected)
+print(selection1$selected)
