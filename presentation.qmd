@@ -27,12 +27,16 @@ Variable selection through group LASSO or extensions (group SCAD, group MCP)
 :::
 
 :::{.notes}
+Fisheries footprint: total marine area required to produce amount of seafood a nation consumes.
+
 SCAD (Smoothly Clipped Absolute Deviation) and MCP (Minimax Concave Penalty) are non-convex regularization penalty. Shrinkage similar to LASSO for small coefficients, with shrinkage effect vanishing as coefficient size grows.
 
 Advantages w.r.t. LASSO: 
 - reduced bias on large coefficients
 - under regularity conditions, they achieve consistent selection and asymptotic normality
 - Less shrinkage on large coefficients selects fewer noise variables and produces sparser models. 
+
+SCAD vs MCP: MCP reduces penalization rate immediately and smoothly, whereas SCAD holds initial rate flat for a while (like LASSO) before reducing it towards 0. MCP tends to lead to more aggressive selection (tends to yeald sparser models faster as the penalty is increased)
 :::
 
 ## Functional Linear Concurrent Regression
