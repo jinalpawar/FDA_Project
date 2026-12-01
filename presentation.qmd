@@ -128,7 +128,7 @@ First part penalizes size of coefficients, second part penalizes roughness of co
 :::
 
 ## Estimation with Proposed Penalty
-To perform variable selection we then have to minimize the following *penalized* mean sum of squares:0
+To perform variable selection we then have to minimize the following *penalized* mean sum of squares:
 
 $$
 L(\textbf{b})=\frac{1}{n} \int (Y(t) - Z(t)\Theta(t)\textbf{b})^\text{T} (Y(t) - Z(t)\Theta(t)\textbf{b}) \text{d}t + \lambda \sum_{j=1}^p (\textbf{b}_j^\text{T}\mathbb{K}_{\psi,j}\textbf{b}_j)^{1/2}

@@ -3,3 +3,9 @@
     margin-left: 0 !important;
     font-size: 50% !important;
   }
+  .reveal h2 {
+    color: #1a5fb4;
+  }
+  .reveal h1 {
+    color: #2d44a1;
+  }

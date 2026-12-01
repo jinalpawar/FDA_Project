@@ -286,7 +286,7 @@ Y_i(t) = \sum_{j=1}^{p} Z_{ij}(t)\beta_j(t) + \epsilon_i(t)
 </section>
 <section id="estimation-with-proposed-penalty" class="slide level2">
 <h2>Estimation with Proposed Penalty</h2>
-<p>To perform variable selection we then have to minimize the following <em>penalized</em> mean sum of squares:0</p>
+<p>To perform variable selection we then have to minimize the following <em>penalized</em> mean sum of squares:</p>
 <p><span class="math display">\[
 L(\textbf{b})=\frac{1}{n} \int (Y(t) - Z(t)\Theta(t)\textbf{b})^\text{T} (Y(t) - Z(t)\Theta(t)\textbf{b}) \text{d}t + \lambda \sum_{j=1}^p (\textbf{b}_j^\text{T}\mathbb{K}_{\psi,j}\textbf{b}_j)^{1/2}
 \]</span> Assuming the data are observed on a dense equispaced grid, the following equivalent criterion is minimized: <span class="math display">\[
