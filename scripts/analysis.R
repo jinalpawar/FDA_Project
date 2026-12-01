@@ -89,7 +89,7 @@ covs <- ca_weather_processed |>
 selection <- FLCM.select(
   y,
   covs
-) #I guess this is it??
+)
 
 print(selection$selected)
 
@@ -210,8 +210,7 @@ X <- function(i,j,t){
   A[i,j] * sqrt(2) * sin(pi*j*t/200) + B[i,j] * sqrt(2) * cos(pi*j*t/200)
 }
 
-# Why these numbers specifically?
-for(i in 1:527)
+for(i in 1:nrow(ca_weather_processed))
   for(j in 6:20) {{
     ca_weather_processed[i,j]<- X(ca_weather_processed$id[i],(j-5),ca_weather_processed$time[i])
   }}
@@ -221,8 +220,8 @@ covs1 <- ca_weather_processed |>
   dplyr::select(!c(log10precip, Precipitation.mm))
 
 
-selection <- FLCM.select(
+selection1 <- FLCM.select(
   y1,
-  covs1) #I guess this is it??
+  covs1)
 
 print(selection$selected)
