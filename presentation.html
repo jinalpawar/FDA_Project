@@ -376,6 +376,82 @@ P_{\text{MCP}, \lambda, \phi}(\|\gamma_j\|_2) =
 0.5\lambda^2\phi &amp; \text{if } \|\gamma_j\|_2&gt;\lambda\phi
 \end{cases}
 \]</span></p>
+</section></section>
+<section>
+<section id="generalizations" class="title-slide slide level1 center">
+<h1>Generalizations</h1>
+
+</section>
+<section id="limitations-of-the-selection-method" class="slide level2">
+<h2>Limitations of the Selection Method</h2>
+<ul>
+<li class="fragment">Does not allow account for correlation in the error process.</li>
+<li class="fragment">Assumes densely observed data observed without measurement error.</li>
+</ul>
+</section>
+<section id="accounting-for-covariance-structure-during-variable-selection-13" class="slide level2">
+<h2>Accounting for Covariance Structure during Variable Selection 1/3</h2>
+<p>Assume the error process is of the form <span class="math inline">\(\epsilon(t) = V(t) + w_t\)</span>, with <span class="math inline">\(V(t)\)</span> is a <span class="math inline">\(0\)</span> mean stochastic process with covariance kernel <span class="math inline">\(G(s,t)\)</span> and <span class="math inline">\(w_t\)</span> is white noise with variance <span class="math inline">\(\sigma^2\)</span>. The covariance for <span class="math inline">\(\epsilon(t)\)</span> is: <span class="math display">\[
+\Sigma(s,t) = \text{cov}\{\epsilon(s), \epsilon(t)\} = G(s,t) + \sigma^2 I(s=t)
+\]</span> For data observed on a dense regular grid, the covariance matrix is <span class="math display">\[\mathbb{\Sigma} = \text{diag}(\mathbb{\Sigma}_{m\times m}, \dots,\mathbb{\Sigma}_{m\times m}) \]</span> :::{.notes} Although using an independent working correlation structure still leads to consistent and unbiased estimates, incorporating the true covariance structure in the variable selection criterion can lead to definite gains in performance.</p>
+<p>Prewhitening procedure similar to the one proposed by Chen et al.&nbsp;and Kim et al.&nbsp;to account for covariance structure. :::</p>
+</section>
+<section id="accounting-for-covariance-structure-during-variable-selection-23" class="slide level2">
+<h2>Accounting for Covariance Structure during Variable Selection 2/3</h2>
+<p>If <span class="math inline">\(\mathbb{\Sigma}_{m\times m}\)</span> is known, variable selection can be carried out using the previously discussed methods by redefining: <span class="math display">\[
+\begin{align*}
+\textbf{Y}_i &amp;= {\mathbb{\Sigma}^{-1/2}_{m\times m}}\textbf{Y}_i\\
+\mathbb{Z}_i^{*j} &amp;= {\mathbb{\Sigma}^{-1/2}_{m\times m}}\mathbb{Z}_i^{*j}
+\end{align*}
+\]</span> However, in practice <span class="math inline">\(\mathbb{\Sigma}_{m\times m}\)</span> is <strong>not</strong> known</p>
+</section>
+<section id="accounting-for-covariance-structure-during-variable-selection-33" class="slide level2">
+<h2>Accounting for Covariance Structure during Variable Selection 3/3</h2>
+<p>To estimate <span class="math inline">\(\mathbb{\Sigma}_{m\times m}\)</span> non-parametrically, given the true residuals <span class="math inline">\(\epsilon(t_{ij}) = V(t_{ij}) + w_{ij}\)</span>, one could employ FPCA-based methods to obtain <span class="math inline">\(\hat{\phi}_k(.)\)</span>’s, <span class="math inline">\(\hat{\lambda}_k\)</span>’s, and <span class="math inline">\(\hat{\sigma}^2\)</span>, then use the following estimator: <span class="math display">\[
+\hat{\Sigma}(s,t)=\sum_{k=1}^K\hat{\lambda}_k\hat{\phi}_k(s)\hat{\phi}_k(t) + \hat{\sigma}^2I(s=t)
+\]</span> Since the <span class="math inline">\(\epsilon_{ij}\)</span>’s are not known either, we actually fit a LCRM, compute the residuals <span class="math inline">\(e_{ij} = Y_i(t_j) - \hat{Y}_i(t_j)\)</span> and use them in place of the true <span class="math inline">\(\epsilon_{ij}'s\)</span></p>
+<aside class="notes">
+<p>K must be chosen large enough to provide a good representation. In the code they fit the model with no selection and no penalty whatsoever.</p>
+<p>To model coefficients authors use cubic bspline basis with several knots to get a large number of basis functions and allow enough flexibility. To select psi, which controls smoothness, and lambda, which controls overall penalty, they use extended BIC. Extended BIC shown to be consistent and superior to cross-validation and AIC and BIC which overselect variables.</p>
+<p>EBIC vs BIC: EBIC tends to select sparser models since it does not penalize only on the parameters in the selected model but also on the complexity of search space (i.e.&nbsp;number of competing models of the same size available in our setting)</p>
+<p>For the tuning parameter phi use 4 for SCAD and 3 for MCP as proposed by authors.</p>
+<p>Variables should be standardized befor performing variable seletion to assure all are penalized equally and remove influence of measurement units. Standardization through euclidean norm or FPCA methods. Authors use standardization based on euclidean norm.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="handling-sparsely-observed-data-and-measurement-noise" class="slide level2">
+<h2>Handling Sparsely Observed Data and Measurement Noise</h2>
+<p>In sparse regimes we have responses <span class="math inline">\(\{(Y_i(t_{ij}),t_{ij}), j=1,2,\dots,m_i\}\)</span>, and observed covariates <span class="math inline">\(\{(U_k(t_{kij}), t_{kij}), j=1,2,\dots,m_{ki}\}\)</span> for <span class="math inline">\(k=1,2,\dots,p\)</span>.<br>
+<br>
+</p>
+<p>Where <span class="math inline">\(U_{ijk} = Z_k(t_{kij}) + e_{ijk}\)</span>, where <span class="math inline">\(e_{ijk}\)</span> is white noise with mean <span class="math inline">\(0\)</span> and variance <span class="math inline">\(\sigma_k^2\)</span><br>
+<br>
+</p>
+<p>Although the <span class="math inline">\(m_i\)</span> are small, if we assume <span class="math inline">\(\bigcup_{i=1}^n \bigcup_{j=1}^{m_i} t_{ij}\)</span> is dense over <span class="math inline">\([0,T]\)</span>, we can reconstruct original using FPCA-based methods.</p>
+<p>We then proceed as earlier using the reconstructed curves <span class="math inline">\(\hat{Z}_{ik}=\hat{\mu}_k(t) + \sum_{s=1}^S\hat{\zeta}_{isk}\hat{\psi}_{sk}(t)\)</span></p>
+<aside class="notes">
+<p>S chosen large enough to provide a good approximation (enough variance explained). Scores are estimated with the principal analysis by conditional expectation method.</p>
+<p>One could also run multivariate FPCA rather than running FPCA on each predictor separately.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 
 </section></section>
     </div>

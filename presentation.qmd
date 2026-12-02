@@ -212,3 +212,77 @@ P_{\text{MCP}, \lambda, \phi}(\|\gamma_j\|_2) =
 0.5\lambda^2\phi & \text{if } \|\gamma_j\|_2>\lambda\phi
 \end{cases}
 $$
+
+# Generalizations
+
+## Limitations of the Selection Method
+:::{.incremental}
+-  Does not allow account for correlation in the error process.
+-  Assumes densely observed data observed without measurement error.
+:::
+
+## Accounting for Covariance Structure during Variable Selection 1/3
+Assume the error process is of the form $\epsilon(t) = V(t) + w_t$, with $V(t)$ is a $0$ mean stochastic process with covariance kernel $G(s,t)$ and $w_t$ is white noise with variance $\sigma^2$. The covariance for $\epsilon(t)$ is:
+$$
+\Sigma(s,t) = \text{cov}\{\epsilon(s), \epsilon(t)\} = G(s,t) + \sigma^2 I(s=t)
+$$
+For data observed on a dense regular grid, the covariance matrix is 
+$$\mathbb{\Sigma} = \text{diag}(\mathbb{\Sigma}_{m\times m}, \dots,\mathbb{\Sigma}_{m\times m}) $$
+:::{.notes}
+Although using an independent working correlation structure still leads to consistent and unbiased estimates, incorporating the true covariance structure in the variable selection criterion can lead to definite gains in performance.
+
+Prewhitening procedure similar to the one proposed by Chen et al. and Kim et al. to account for covariance structure.
+:::
+
+## Accounting for Covariance Structure during Variable Selection 2/3
+If $\mathbb{\Sigma}_{m\times m}$ is known, variable selection can be carried out using the previously discussed methods by redefining:
+$$
+\begin{align*}
+\textbf{Y}_i &= {\mathbb{\Sigma}^{-1/2}_{m\times m}}\textbf{Y}_i\\
+\mathbb{Z}_i^{*j} &= {\mathbb{\Sigma}^{-1/2}_{m\times m}}\mathbb{Z}_i^{*j}
+\end{align*}
+$$
+However, in practice $\mathbb{\Sigma}_{m\times m}$ is **not** known
+
+## Accounting for Covariance Structure during Variable Selection 3/3
+
+To estimate $\mathbb{\Sigma}_{m\times m}$ non-parametrically, given the true residuals $\epsilon(t_{ij}) = V(t_{ij}) + w_{ij}$, one could employ FPCA-based methods to obtain $\hat{\phi}_k(.)$'s, $\hat{\lambda}_k$'s, and $\hat{\sigma}^2$, then use the following estimator:
+$$
+\hat{\Sigma}(s,t)=\sum_{k=1}^K\hat{\lambda}_k\hat{\phi}_k(s)\hat{\phi}_k(t) + \hat{\sigma}^2I(s=t)
+$$
+Since the $\epsilon_{ij}$'s are not known either, we actually fit a LCRM, compute the residuals $e_{ij} = Y_i(t_j) - \hat{Y}_i(t_j)$ and use them in place of the true $\epsilon_{ij}'s$
+
+:::{.notes}
+K must be chosen large enough to provide a good representation.
+In the code they fit the model with no selection and no penalty whatsoever.
+
+To model coefficients authors use cubic bspline basis with several knots to get a large number of basis functions and allow enough flexibility. To select psi, which controls smoothness, and lambda, which controls overall penalty, they use extended BIC. Extended BIC shown to be consistent and superior to cross-validation and AIC and BIC which overselect variables.
+
+EBIC vs BIC: EBIC tends to select sparser models since it does not penalize only on the parameters in the selected model but also on the complexity of search space (i.e. number of competing models of the same size available in our setting)
+
+For the tuning parameter phi use 4 for SCAD and 3 for MCP as proposed by authors.
+
+Variables should be standardized befor performing variable seletion to assure all are penalized equally and remove influence of measurement units. Standardization through euclidean norm or FPCA methods. Authors use standardization based on euclidean norm. 
+:::
+
+## Handling Sparsely Observed Data and Measurement Noise
+In sparse regimes we have responses $\{(Y_i(t_{ij}),t_{ij}), j=1,2,\dots,m_i\}$, and observed covariates $\{(U_k(t_{kij}), t_{kij}), j=1,2,\dots,m_{ki}\}$ for $k=1,2,\dots,p$.\
+\
+
+Where $U_{ijk} = Z_k(t_{kij}) + e_{ijk}$, where $e_{ijk}$ is white noise with mean $0$ and variance $\sigma_k^2$\
+\
+
+Although the $m_i$ are small, if we assume $\bigcup_{i=1}^n \bigcup_{j=1}^{m_i} t_{ij}$ is dense over $[0,T]$, we can reconstruct original using FPCA-based methods. 
+
+We then proceed as earlier using the reconstructed curves $\hat{Z}_{ik}=\hat{\mu}_k(t) + \sum_{s=1}^S\hat{\zeta}_{isk}\hat{\psi}_{sk}(t)$
+
+:::{.notes}
+S chosen large enough to provide a good approximation (enough variance explained).
+
+Scores are estimated with the principal analysis by conditional expectation method by Yao et al.
+(Basically pooling approaches)
+
+One could also run multivariate FPCA rather than running FPCA on each predictor separately.
+
+
+:::
