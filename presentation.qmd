@@ -111,11 +111,11 @@ With penalty matrix $\mathbb{R} = \text{diag}(\mathbb{R}_1, \mathbb{R}_2, \dots,
 For variable selection, the following penalty on the $\beta_j(.)$'s is introduced:
 
 $$
-\begin{split}
-&P_{\lambda, \psi}\{\beta_j(.)\}=\lambda\{\int \beta_j(t)^2\text{d}t\ + \psi \int \beta_j^{''}(t)^2\text{d}t\}^{1/2}= \\
+\begin{align*}
+P_{\lambda, \psi}\{\beta_j(.)\}&=\lambda\{\int \beta_j(t)^2\text{d}t\ + \psi \int \beta_j^{''}(t)^2\text{d}t\}^{1/2}= \\
 &= \lambda(\textbf{b}_j^\text{T}\mathbb{R}_j\textbf{b}_j + \psi\textbf{b}_j^\text{T}\mathbb{Q}_j\textbf{b}_j)^{1/2} = \\
 &= \lambda(\textbf{b}_j^\text{T}\mathbb{K}_{\psi, j}\textbf{b}_j )^{1/2}
-\end{split}
+\end{align*}
 $$
 Where $\psi\geq0\quad$ , and
 $$
@@ -138,4 +138,77 @@ $$
 \sum_{i=1}^n \sum_{l=1}^m [Y_i(t_l) - \sum_{j=1}^pZ_{ij}(t_l)\{\sum_{k=1}^{k_j}b_{kj}\theta_{kj}(t_l)\}]^2 + \lambda mn \sum_{j=1}^p(\textbf{b}_j^\text{T}\mathbb{K}_{\psi,j}\textbf{b}_j)^{1/2}
 $$
 
-## Recognizing Group LASSO in Penalized Estimation
+## Recognizing Group LASSO in Penalized Estimation 1/2
+Considering the Cholesky decomposition $\mathbb{K}_{\psi,j} = \mathbb{L}_{\psi,j}\mathbb{L}_{\psi,j}^\text{T}$ and denoting $\gamma_j=\mathbb{L}_{\psi,j}^\text{T}\textbf{b}_j$ the penalized sum of squared residuals can be reformulated as:
+$$
+\begin{align*}
+R(\gamma) &= \sum_{i=1}^n\|\textbf{Y}_i-\mathbb{Z}_i^{*}\gamma_j\|_2^2 + \lambda mn \sum_{j=1}^p(\gamma_j^\text{T}\gamma_j)^{1/2} \\
+          &= \sum_{i=1}^n\left\|\textbf{Y}_i-\sum_{j=1}^p\mathbb{Z}_i^{*j}\gamma_j\right\|_2^2 + \lambda mn \sum_{j=1}^p(\gamma_j^\text{T}\gamma_j)^{1/2}
+\end{align*}
+$$
+Where:
+$$
+{\mathbb{Z}_i^*}_{(l,j)} = 
+\begin{bmatrix}
+\tilde{\textbf{Z}}_{ij}^*(t_l)^\text{T}
+\end{bmatrix} = 
+\begin{bmatrix}
+(\mathbb{L}_{\psi,j}^{-1}\textbf{Z}_{ij}^*(t_l))^\text{T}
+\end{bmatrix} = 
+\begin{bmatrix}
+(\mathbb{L}_{\psi,j}^{-1}Z_{ij}(t_l)\theta_j(t_l))^\text{T}
+\end{bmatrix}
+$$
+
+And $\mathbb{Z}_i^{*j}$ indicates the $j$^th^ block column of the matrix.
+
+:::{.notes}
+We have one matrix Zi for each observation.
+each column block is related to a specific coefficient and contains the basis functions for the jth coefficient times the value of the jth regressor evaluated at each of the time points, rescaled by the matrix L related to the penalty. The matrix for observation i will have Mi rows and sum(kj) for j=1,...,p columns.
+:::
+
+## Recognizing Group LASSO in Penalized Estimation 2/2
+The reformulated minimization problem w.r.t $\gamma$ is nothing but a group lasso, where the grouping is based on the covariates:
+
+$$
+\begin{align*}
+\hat{\gamma}&=\underset{\gamma_j, j=1,2, \dots,p}{\text{argmin}} \sum_{i=1}^n\left\|\textbf{Y}_i-\sum_{j=1}^p\mathbb{Z}_i^{*j}\gamma_j\right\|_2^2 + \lambda mn \sum_{j=1}^p(\gamma_j^\text{T}\gamma_j)^{1/2}\\
+&=\underset{\gamma_j, j=1,2, \dots,p}{\text{argmin}} \sum_{i=1}^n\left\|\textbf{Y}_i-\sum_{j=1}^p\mathbb{Z}_i^{*j}\gamma_j\right\|_2^2 + \lambda mn \sum_{j=1}^p\|\gamma_j\|_2\\
+&=\underset{\gamma_j, j=1,2, \dots,p}{\text{argmin}} \sum_{i=1}^n\left\|\textbf{Y}_i-\sum_{j=1}^p\mathbb{Z}_i^{*j}\gamma_j\right\|_2^2 + mn \sum_{j=1}^pP_{\text{lasso}, \lambda}(\|\gamma_j\|_2)\\
+\end{align*}
+$$
+
+## From Lasso to SCAD...
+To perform group SCAD, we simply replace the group penalty with the SCAD penalty
+$$
+\hat{\gamma} = \underset{\gamma_j, j=1,2, \dots,p}{\text{argmin}} \sum_{i=1}^n\left\|\textbf{Y}_i-\sum_{j=1}^p\mathbb{Z}_i^{*j}\gamma_j\right\|_2^2 + mn \sum_{j=1}^pP_{\text{SCAD}, \lambda, \phi}(\|\gamma_j\|_2)
+$$
+Where:
+$$
+P_{\text{SCAD}, \lambda, \phi}(\|\gamma_j\|_2) = 
+\begin{cases}
+\lambda \|\gamma_j\|_2 & \text{if } \|\gamma_j\|_2\leq\lambda\\
+\frac{\lambda\psi\|\gamma_j\|_2-0.5(\|\gamma_j\|_2^2 + \lambda^2)}{\phi-1} & \text{if } \lambda < \|\gamma_j\|_2 \leq \lambda\phi\\
+0.5\lambda^2(\phi+1) & \text{if } \|\gamma_j\|_2>\lambda\phi
+\end{cases}
+$$
+
+:::{.notes}
+Why use non-convex penalties (i.e. SCAD, MCP)?
+They tend to produce sparser solutions, especially in the presence of many variables. They overcome the high bias problem of LASSO as they relax rate of penalization as coefficients grow in magnitude. Shown to have selection consistency and estimation consistency in scalar case, and enjoy oracle property, meaning they behave like an oracle MLE asymptotically (i.e. consistent and asymptotically normal and efficient). Unlike adaptive lasso, where each coefficient is given a separate penalization weight, they require no initial weight estimates.
+:::
+
+## ... and to MCP
+Similarly, to carry out group MCP we change penalty:
+$$
+\hat{\gamma} = \underset{\gamma_j, j=1,2, \dots,p}{\text{argmin}} \sum_{i=1}^n\left\|\textbf{Y}_i-\sum_{j=1}^p\mathbb{Z}_i^{*j}\gamma_j\right\|_2^2 + mn \sum_{j=1}^pP_{\text{MCP}, \lambda, \phi}(\|\gamma_j\|_2)
+$$
+Where:
+
+$$
+P_{\text{MCP}, \lambda, \phi}(\|\gamma_j\|_2) = 
+\begin{cases}
+\lambda \|\gamma_j\|_2 - \frac{\|\gamma_j\|_2^2}{2\phi} & \text{if } \|\gamma_j\|_2\leq\lambda\phi\\
+0.5\lambda^2\phi & \text{if } \|\gamma_j\|_2>\lambda\phi
+\end{cases}
+$$

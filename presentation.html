@@ -262,11 +262,11 @@ Y_i(t) = \sum_{j=1}^{p} Z_{ij}(t)\beta_j(t) + \epsilon_i(t)
 <h2>Penalty for Variable Selection</h2>
 <p>For variable selection, the following penalty on the <span class="math inline">\(\beta_j(.)\)</span>’s is introduced:</p>
 <p><span class="math display">\[
-\begin{split}
-&amp;P_{\lambda, \psi}\{\beta_j(.)\}=\lambda\{\int \beta_j(t)^2\text{d}t\ + \psi \int \beta_j^{''}(t)^2\text{d}t\}^{1/2}= \\
+\begin{align*}
+P_{\lambda, \psi}\{\beta_j(.)\}&amp;=\lambda\{\int \beta_j(t)^2\text{d}t\ + \psi \int \beta_j^{''}(t)^2\text{d}t\}^{1/2}= \\
 &amp;= \lambda(\textbf{b}_j^\text{T}\mathbb{R}_j\textbf{b}_j + \psi\textbf{b}_j^\text{T}\mathbb{Q}_j\textbf{b}_j)^{1/2} = \\
 &amp;= \lambda(\textbf{b}_j^\text{T}\mathbb{K}_{\psi, j}\textbf{b}_j )^{1/2}
-\end{split}
+\end{align*}
 \]</span> Where <span class="math inline">\(\psi\geq0\quad\)</span> , and <span class="math display">\[
 \mathbb{K}_{\psi, j} = \mathbb{R}_j + \psi\mathbb{Q}_j, \quad \mathbb{R}_j =\{\int \theta_j(t)\theta_j(t)^\text{T}\text{d}t\}, \quad \mathbb{Q}_j =\{\int \theta_j^{''}(t)\theta_j^{''}(t)^\text{T}\text{d}t\}
 \]</span></p>
@@ -293,8 +293,89 @@ L(\textbf{b})=\frac{1}{n} \int (Y(t) - Z(t)\Theta(t)\textbf{b})^\text{T} (Y(t) -
 \sum_{i=1}^n \sum_{l=1}^m [Y_i(t_l) - \sum_{j=1}^pZ_{ij}(t_l)\{\sum_{k=1}^{k_j}b_{kj}\theta_{kj}(t_l)\}]^2 + \lambda mn \sum_{j=1}^p(\textbf{b}_j^\text{T}\mathbb{K}_{\psi,j}\textbf{b}_j)^{1/2}
 \]</span></p>
 </section>
-<section id="recognizing-group-lasso-in-penalized-estimation" class="slide level2">
-<h2>Recognizing Group LASSO in Penalized Estimation</h2>
+<section id="recognizing-group-lasso-in-penalized-estimation-12" class="slide level2">
+<h2>Recognizing Group LASSO in Penalized Estimation 1/2</h2>
+<p>Considering the Cholesky decomposition <span class="math inline">\(\mathbb{K}_{\psi,j} = \mathbb{L}_{\psi,j}\mathbb{L}_{\psi,j}^\text{T}\)</span> and denoting <span class="math inline">\(\gamma_j=\mathbb{L}_{\psi,j}^\text{T}\textbf{b}_j\)</span> the penalized sum of squared residuals can be reformulated as: <span class="math display">\[
+\begin{align*}
+R(\gamma) &amp;= \sum_{i=1}^n\|\textbf{Y}_i-\mathbb{Z}_i^{*}\gamma_j\|_2^2 + \lambda mn \sum_{j=1}^p(\gamma_j^\text{T}\gamma_j)^{1/2} \\
+          &amp;= \sum_{i=1}^n\left\|\textbf{Y}_i-\sum_{j=1}^p\mathbb{Z}_i^{*j}\gamma_j\right\|_2^2 + \lambda mn \sum_{j=1}^p(\gamma_j^\text{T}\gamma_j)^{1/2}
+\end{align*}
+\]</span> Where: <span class="math display">\[
+{\mathbb{Z}_i^*}_{(l,j)} =
+\begin{bmatrix}
+\tilde{\textbf{Z}}_{ij}^*(t_l)^\text{T}
+\end{bmatrix} =
+\begin{bmatrix}
+(\mathbb{L}_{\psi,j}^{-1}\textbf{Z}_{ij}^*(t_l))^\text{T}
+\end{bmatrix} =
+\begin{bmatrix}
+(\mathbb{L}_{\psi,j}^{-1}Z_{ij}(t_l)\theta_j(t_l))^\text{T}
+\end{bmatrix}
+\]</span></p>
+<p>And <span class="math inline">\(\mathbb{Z}_i^{*j}\)</span> indicates the <span class="math inline">\(j\)</span><sup>th</sup> block column of the matrix.</p>
+<aside class="notes">
+<p>We have one matrix Zi for each observation. each column block is related to a specific coefficient and contains the basis functions for the jth coefficient times the value of the jth regressor evaluated at each of the time points, rescaled by the matrix L related to the penalty. The matrix for observation i will have Mi rows and sum(kj) for j=1,…,p columns.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="recognizing-group-lasso-in-penalized-estimation-22" class="slide level2">
+<h2>Recognizing Group LASSO in Penalized Estimation 2/2</h2>
+<p>The reformulated minimization problem w.r.t <span class="math inline">\(\gamma\)</span> is nothing but a group lasso, where the grouping is based on the covariates:</p>
+<p><span class="math display">\[
+\begin{align*}
+\hat{\gamma}&amp;=\underset{\gamma_j, j=1,2, \dots,p}{\text{argmin}} \sum_{i=1}^n\left\|\textbf{Y}_i-\sum_{j=1}^p\mathbb{Z}_i^{*j}\gamma_j\right\|_2^2 + \lambda mn \sum_{j=1}^p(\gamma_j^\text{T}\gamma_j)^{1/2}\\
+&amp;=\underset{\gamma_j, j=1,2, \dots,p}{\text{argmin}} \sum_{i=1}^n\left\|\textbf{Y}_i-\sum_{j=1}^p\mathbb{Z}_i^{*j}\gamma_j\right\|_2^2 + \lambda mn \sum_{j=1}^p\|\gamma_j\|_2\\
+&amp;=\underset{\gamma_j, j=1,2, \dots,p}{\text{argmin}} \sum_{i=1}^n\left\|\textbf{Y}_i-\sum_{j=1}^p\mathbb{Z}_i^{*j}\gamma_j\right\|_2^2 + mn \sum_{j=1}^pP_{\text{lasso}, \lambda}(\|\gamma_j\|_2)\\
+\end{align*}
+\]</span></p>
+</section>
+<section id="from-lasso-to-scad" class="slide level2">
+<h2>From Lasso to SCAD…</h2>
+<p>To perform group SCAD, we simply replace the group penalty with the SCAD penalty <span class="math display">\[
+\hat{\gamma} = \underset{\gamma_j, j=1,2, \dots,p}{\text{argmin}} \sum_{i=1}^n\left\|\textbf{Y}_i-\sum_{j=1}^p\mathbb{Z}_i^{*j}\gamma_j\right\|_2^2 + mn \sum_{j=1}^pP_{\text{SCAD}, \lambda, \phi}(\|\gamma_j\|_2)
+\]</span> Where: <span class="math display">\[
+P_{\text{SCAD}, \lambda, \phi}(\|\gamma_j\|_2) =
+\begin{cases}
+\lambda \|\gamma_j\|_2 &amp; \text{if } \|\gamma_j\|_2\leq\lambda\\
+\frac{\lambda\psi\|\gamma_j\|_2-0.5(\|\gamma_j\|_2^2 + \lambda^2)}{\phi-1} &amp; \text{if } \lambda &lt; \|\gamma_j\|_2 \leq \lambda\phi\\
+0.5\lambda^2(\phi+1) &amp; \text{if } \|\gamma_j\|_2&gt;\lambda\phi
+\end{cases}
+\]</span></p>
+<aside class="notes">
+<p>Why use non-convex penalties (i.e.&nbsp;SCAD, MCP)? They tend to produce sparser solutions, especially in the presence of many variables. They overcome the high bias problem of LASSO as they relax rate of penalization as coefficients grow in magnitude. Shown to have selection consistency and estimation consistency in scalar case, and enjoy oracle property, meaning they behave like an oracle MLE asymptotically (i.e.&nbsp;consistent and asymptotically normal and efficient). Unlike adaptive lasso, where each coefficient is given a separate penalization weight, they require no initial weight estimates.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="and-to-mcp" class="slide level2">
+<h2>… and to MCP</h2>
+<p>Similarly, to carry out group MCP we change penalty: <span class="math display">\[
+\hat{\gamma} = \underset{\gamma_j, j=1,2, \dots,p}{\text{argmin}} \sum_{i=1}^n\left\|\textbf{Y}_i-\sum_{j=1}^p\mathbb{Z}_i^{*j}\gamma_j\right\|_2^2 + mn \sum_{j=1}^pP_{\text{MCP}, \lambda, \phi}(\|\gamma_j\|_2)
+\]</span> Where:</p>
+<p><span class="math display">\[
+P_{\text{MCP}, \lambda, \phi}(\|\gamma_j\|_2) =
+\begin{cases}
+\lambda \|\gamma_j\|_2 - \frac{\|\gamma_j\|_2^2}{2\phi} &amp; \text{if } \|\gamma_j\|_2\leq\lambda\phi\\
+0.5\lambda^2\phi &amp; \text{if } \|\gamma_j\|_2&gt;\lambda\phi
+\end{cases}
+\]</span></p>
 
 </section></section>
     </div>
