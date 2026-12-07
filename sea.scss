@@ -1,0 +1,162 @@
+/*-- scss:defaults --*/
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap');
+
+// Palette
+$abyss:    #0A2540;  // deep navy
+$tide:     #11506B;  // dark teal-blue
+$lagoon:   #1B7F8C;  // teal
+$seafoam:  #7FD1C7;  // light aqua
+$mist:     #E3F1F2;  // pale blue-green
+$foam:     #F4FAFA;  // off-white background
+$coral:    #F2705A;  // accent
+$slate:    #1A2B3C;  // body text
+
+// Core Quarto / reveal variables
+$body-bg: $foam;
+$body-color: $slate;
+$link-color: #0F6577;
+$link-color-hover: $coral;
+$selection-bg: $seafoam;
+$selection-color: $abyss;
+
+$font-family-sans-serif: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+$font-family-monospace: 'JetBrains Mono', Menlo, Consolas, monospace;
+$presentation-heading-font: 'Fraunces', Georgia, serif;
+$presentation-heading-color: $abyss;
+$presentation-heading-font-weight: 700;
+$presentation-font-size-root: 38px;
+$presentation-line-height: 1.4;
+$presentation-h1-font-size: 1.9em;
+$presentation-h2-font-size: 1.15em;
+$presentation-h3-font-size: 1.15em;
+$presentation-title-slide-text-align: left;
+
+$code-block-bg: $abyss;
+$code-block-color: $mist;
+$code-color: $tide;
+
+/*-- scss:rules --*/
+
+// Title slide (solid navy background, same as the section slides).
+// Quarto's title slide has id="title-slide", so target the id.
+.reveal #title-slide {
+  text-align: left;
+}
+.reveal #title-slide h1.title,
+.reveal #title-slide .title {
+  color: #FFFFFF;
+  font-size: 1.7em;
+  line-height: 1.15;
+  margin-bottom: 0.25em;
+}
+.reveal #title-slide .subtitle {
+  color: #CFF5EF;
+  font-family: $presentation-heading-font;
+  font-size: 1.1em;
+}
+.reveal #title-slide .author,
+.reveal #title-slide .date,
+.reveal #title-slide .quarto-title-affiliation,
+.reveal #title-slide .quarto-title-authors,
+.reveal #title-slide .quarto-title-author-name,
+.reveal #title-slide p {
+  color: #FFFFFF;
+  opacity: 1;
+}
+
+// Author names: size the containers once so nested elements don't compound
+.reveal #title-slide .author,
+.reveal #title-slide .quarto-title-authors {
+  font-size: 1.3em;
+  font-weight: 600;
+}
+.reveal #title-slide .quarto-title-author-name,
+.reveal #title-slide .quarto-title-author {
+  font-size: inherit;
+}
+.reveal #title-slide .date,
+.reveal #title-slide .quarto-title-affiliation {
+  font-size: 0.85em;
+}
+
+// Content slide headings
+.reveal h2 {
+  border-bottom: 3px solid $seafoam;
+  padding-bottom: 0.15em;
+  margin-bottom: 0.6em;
+}
+
+// Dark section divider: add {.dark background-color="#0A2540"} to a heading
+.reveal section.dark {
+  h1, h2, h3, p, li { color: #fff; }
+  h2 { border-bottom-color: $coral; }
+  a { color: $seafoam; }
+}
+
+// Lists
+.reveal ul li::marker { color: $lagoon; }
+.reveal ol li::marker { color: $lagoon; font-weight: 600; }
+
+// Emphasis
+.reveal strong { color: $tide; }
+.reveal em { color: $tide; }
+
+// Block quote
+.reveal blockquote {
+  border-left: 5px solid $seafoam;
+  background: $mist;
+  color: $abyss;
+  padding: 0.4em 1em;
+  font-family: $presentation-heading-font;
+  font-style: italic;
+  box-shadow: none;
+  width: 90%;
+}
+
+// Code
+.reveal pre.sourceCode, .reveal pre {
+  border-radius: 8px;
+  box-shadow: none;
+}
+.reveal code:not(pre code) {
+  background: $mist;
+  padding: 0.05em 0.35em;
+  border-radius: 4px;
+}
+
+// Tables
+.reveal table {
+  border-collapse: collapse;
+  thead th {
+    background: $tide;
+    color: #fff;
+    border-bottom: none;
+    padding: 0.35em 0.7em;
+  }
+  tbody td { padding: 0.3em 0.7em; border-bottom: 1px solid $mist; }
+  tbody tr:nth-child(even) { background: rgba($mist, 0.6); }
+}
+
+// Callouts
+div.callout { border-left-width: 6px !important; }
+div.callout-note.callout { border-left-color: $lagoon !important; }
+div.callout-tip.callout { border-left-color: $seafoam !important; }
+div.callout-important.callout { border-left-color: $coral !important; }
+
+// Chrome: progress bar, slide number, footer
+.reveal .progress { color: $lagoon; height: 6px; }
+.reveal .slide-number { color: $lagoon; background: transparent; font-size: 0.6em; }
+.reveal .footer { color: $lagoon; font-size: 0.45em; }
+
+// Helper classes
+.reveal .accent { color: $coral; }
+.reveal .muted { color: lighten($slate, 25%); }
+.reveal .big-number { font-family: $presentation-heading-font; font-size: 2.6em; color: $lagoon; line-height: 1; }
+
+// Math: keep equations in the body colour and give them breathing room
+.reveal .MathJax, .reveal mjx-container { color: $abyss; }
+.reveal .slide-background.dark, .reveal section.dark mjx-container { color: #fff; }
+
+// Display equations slightly smaller than body text so long formulas still fit
+.reveal mjx-container[display="true"] { font-size: 90%; }

@@ -11,11 +11,14 @@ format:
     width: 1600
     height: 900
     margin: 0.05
-    theme: white
-    css: styles.css
+    theme: sea.scss
+    transition: none
+    # css: styles.css   # disabled: re-enable only if it still applies on top of the sea theme
+    title-slide-attributes:
+      data-background-color: "#0A2540"
 ---
 
-# Introduction
+# Introduction {.dark background-color="#0A2540"}
 
 ## Outline of the Paper
 
@@ -105,7 +108,7 @@ $$
 
 With penalty matrix $\mathbb{R} = \text{diag}(\mathbb{R}_1, \mathbb{R}_2, \dots, \mathbb{R}_3)$, where $\mathbb{R}_j=\lambda_j\textbf{b}^\text{T}(\int \theta_j(t)\theta_j(t)^\text{T}\text{d}t)\textbf{b}_j$
 
-# Variable Selection
+# Variable Selection {.dark background-color="#0A2540"}
 
 ## Penalty for Variable Selection
 For variable selection, the following penalty on the $\beta_j(.)$'s is introduced:
@@ -213,7 +216,7 @@ P_{\text{MCP}, \lambda, \phi}(\|\gamma_j\|_2) =
 \end{cases}
 $$
 
-# Generalizations
+# Generalizations {.dark background-color="#0A2540"}
 
 ## Limitations of the Selection Method
 :::{.incremental}
