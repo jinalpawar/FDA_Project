@@ -228,6 +228,7 @@ $$
 $$
 For data observed on a dense regular grid, the covariance matrix is 
 $$\mathbb{\Sigma} = \text{diag}(\mathbb{\Sigma}_{m\times m}, \dots,\mathbb{\Sigma}_{m\times m}) $$
+
 :::{.notes}
 Although using an independent working correlation structure still leads to consistent and unbiased estimates, incorporating the true covariance structure in the variable selection criterion can lead to definite gains in performance.
 
