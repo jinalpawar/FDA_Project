@@ -38,6 +38,10 @@
     }
   </style>
   <link rel="stylesheet" href="presentation_files/libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
+<<<<<<< HEAD
+=======
+  <link rel="stylesheet" href="styles.css">
+>>>>>>> gianluca
   <link href="presentation_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="presentation_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="presentation_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -161,7 +165,11 @@ Jinal Pawar
 <h2>Outline of the Paper</h2>
 <ul>
 <li class="fragment"><p><strong>Motivation</strong><br>
+<<<<<<< HEAD
 Identify important time-varying variables influencing seafood consumption and fisheries footprint</p></li>
+=======
+Identifying important time-varying variables influencing seafood consumption and fisheries footprint</p></li>
+>>>>>>> gianluca
 <li class="fragment"><p><strong>Problem</strong><br>
 Developing a variable selection method for functional linear concurrent regression</p></li>
 <li class="fragment"><p><strong>Proposed Solution</strong><br>
@@ -184,14 +192,26 @@ Variable selection through group LASSO or extensions (group SCAD, group MCP)</p>
           display:block!important;
       }</style></aside>
 </section>
+<<<<<<< HEAD
 <section id="functional-linear-concurrent-regression" class="slide level2">
 <h2>Functional Linear Concurrent Regression</h2>
 <p><span class="math display">\[Y_i(t)=\sum_{j=1}^{p}Z_{ij}(t)\beta_j(t)+\epsilon_i(t)\]</span></p>
+=======
+<section id="functional-linear-concurrent-regression-flcr" class="slide level2">
+<h2>Functional Linear Concurrent Regression (FLCR)</h2>
+<p><span class="math display">\[
+Y_i(t) = \sum_{j=1}^{p} Z_{ij}(t)\beta_j(t) + \epsilon_i(t)
+\]</span></p>
+>>>>>>> gianluca
 <p><strong>Key assumptions</strong>:<br>
 </p>
 <ol type="1">
 <li><p>Dependent variable only impacted <em>linearly</em> by the <em>current</em> value of the independent variable</p></li>
+<<<<<<< HEAD
 <li><p>Coefficients of covariates are <em>smooth</em> functions over time</p></li>
+=======
+<li><p>Coefficients of covariates are <em>smooth</em> functions over time with finite 2<sup>nd</sup> derivative</p></li>
+>>>>>>> gianluca
 <li><p><span class="math inline">\(Z_{ij}(.)\)</span> <em>iid</em> copies of a <em>smooth</em> stochastic process <span class="math inline">\(Z_j(.)\)</span></p></li>
 <li><p><span class="math inline">\(\epsilon_{i}(.)\)</span> <em>iid</em> copies of a <em>mean</em> <span class="math inline">\(0\)</span> stochastic process <span class="math inline">\(\epsilon(.)\)</span></p></li>
 </ol>
@@ -209,6 +229,7 @@ Variable selection through group LASSO or extensions (group SCAD, group MCP)</p>
           display:block!important;
       }</style></aside>
 </section>
+<<<<<<< HEAD
 <section id="simulated-study---setup" class="slide level2">
 <h2>Simulated study - Setup</h2>
 <p><strong>Model</strong> <span class="math display">\[Y_i(t)=\beta_0(t) +  \sum_{j=1}^{20}Z_{ij}(t)\beta_j(t)+\epsilon_i(t)\]</span> <strong>Covariates</strong> <span class="math display">\[
@@ -221,6 +242,28 @@ Variable selection through group LASSO or extensions (group SCAD, group MCP)</p>
 where \space \xi_{i1} \sim^{IID} \mathcal{N}(0, 0.5^2), \space \xi_{i2} \sim^{IID} \mathcal{N}(0, 0.75^2)\]</span></p>
 <aside class="notes">
 
+=======
+<section id="functional-linear-concurrent-regression-flcr-1" class="slide level2">
+<h2>Functional Linear Concurrent Regression (FLCR)</h2>
+<p><span class="math display">\[
+Y_i(t) = \sum_{j=1}^{p} Z_{ij}(t)\beta_j(t) + \epsilon_i(t)
+\]</span></p>
+<p><strong>Potential extensions</strong>:<br>
+</p>
+<ol type="1">
+<li><p>Sparsely observed data</p></li>
+<li><p>Measurement error</p></li>
+<li><p>Temporal dependence within functions</p></li>
+</ol>
+</section>
+<section id="estimation-in-flcr-12" class="slide level2">
+<h2>Estimation in FLCR 1/2</h2>
+<p>Assuming data are observed on a <em>fine, regular grid of points</em> <span class="math inline">\(S=\{t_1, t_2, \dots, t_m\} \subset S = [0,T]\)</span> and <em>no measurement error</em>, the model</p>
+<p><span class="math display">\[Y(t) = Z(t)\beta(t)+\epsilon(t)\]</span> Is estimated by minimizing w.r.t. <span class="math inline">\(\beta\)</span></p>
+<p><span class="math display">\[\text{SSE}(\beta) = \int r(t)^\text{T}r(t)\text{d}t + \sum_{j=1}^{p}\lambda_j\int \{L_j\beta_j(t)\}^2 \text{d}t\]</span> Where <span class="math inline">\(r(t) = Y(t) - Z(t)\beta(t)\)</span>.</p>
+<aside class="notes">
+<p><span class="math inline">\(L_j\)</span> is a generic penalty matrix. E.g., for <span class="math inline">\(L_j = I\)</span> you get a ridge-like penalty.</p>
+>>>>>>> gianluca
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -233,6 +276,7 @@ where \space \xi_{i1} \sim^{IID} \mathcal{N}(0, 0.5^2), \space \xi_{i2} \sim^{II
           display:block!important;
       }</style></aside>
 </section>
+<<<<<<< HEAD
 <section id="simulated-study---setup-1" class="slide level2">
 <h2>Simulated study - Setup</h2>
 <p><strong>Original Covariates</strong> <span class="math display">\[Z_{ij}(.) \sim ^{IID} Z_j(.)\]</span> <span class="math display">\[
@@ -263,6 +307,219 @@ where \space \delta_j \sim \mathcal{N}(0, 0.75^2)
 <p>Evaluation 3: MC MSE and MC absolute bias averaged for 100 points MSE appears to be converging to 0 as sample szie increases for all methods indicating consistency in estimators SCAD, MCP outperform LASSO, with better performance for higher sample size</p>
 <p>Calcium example: Footnotes only One slide - discuss results + correlated covariate presence.</p>
 <p>Expand on Fisheries</p>
+=======
+<section id="estimation-in-flcr-22" class="slide level2">
+<h2>Estimation in FLCR 2/2</h2>
+<p>Given known basis functions <span class="math inline">\({\theta_{kj},k=1,2,\dots,k_j}\)</span> for <span class="math inline">\(j=1,2,\dots,p\)</span>, one can write</p>
+<p><span class="math display">\[\beta_j(t) = \sum_{k=1}^{k_j}b_{kj}\theta_{kj}(t)=\boldsymbol{\theta}_j(t)^\text{T}\textbf{b}_j\]</span> And estimation amounts to minimizing the following w.r.t. the unknown <span class="math inline">\(\textbf{b}_j\)</span>’s:</p>
+<p><span class="math display">\[
+\int (Y(t)-Z(t)\Theta(t)\textbf{b})^\text{T}(Y(t)-Z(t)\Theta(t)\textbf{b})\text{d}t + \textbf{b}^\text{T}\mathbb{R}\textbf{b}
+\]</span></p>
+<p>With penalty matrix <span class="math inline">\(\mathbb{R} = \text{diag}(\mathbb{R}_1, \mathbb{R}_2, \dots, \mathbb{R}_3)\)</span>, where <span class="math inline">\(\mathbb{R}_j=\lambda_j\textbf{b}^\text{T}(\int \theta_j(t)\theta_j(t)^\text{T}\text{d}t)\textbf{b}_j\)</span></p>
+</section></section>
+<section>
+<section id="variable-selection" class="title-slide slide level1 center">
+<h1>Variable Selection</h1>
+
+</section>
+<section id="penalty-for-variable-selection" class="slide level2">
+<h2>Penalty for Variable Selection</h2>
+<p>For variable selection, the following penalty on the <span class="math inline">\(\beta_j(.)\)</span>’s is introduced:</p>
+<p><span class="math display">\[
+\begin{align*}
+P_{\lambda, \psi}\{\beta_j(.)\}&amp;=\lambda\{\int \beta_j(t)^2\text{d}t\ + \psi \int \beta_j^{''}(t)^2\text{d}t\}^{1/2}= \\
+&amp;= \lambda(\textbf{b}_j^\text{T}\mathbb{R}_j\textbf{b}_j + \psi\textbf{b}_j^\text{T}\mathbb{Q}_j\textbf{b}_j)^{1/2} = \\
+&amp;= \lambda(\textbf{b}_j^\text{T}\mathbb{K}_{\psi, j}\textbf{b}_j )^{1/2}
+\end{align*}
+\]</span> Where <span class="math inline">\(\psi\geq0\quad\)</span> , and <span class="math display">\[
+\mathbb{K}_{\psi, j} = \mathbb{R}_j + \psi\mathbb{Q}_j, \quad \mathbb{R}_j =\{\int \theta_j(t)\theta_j(t)^\text{T}\text{d}t\}, \quad \mathbb{Q}_j =\{\int \theta_j^{''}(t)\theta_j^{''}(t)^\text{T}\text{d}t\}
+\]</span></p>
+<aside class="notes">
+<p>Penalty originally proposed by Meier et al.&nbsp;and used by Gerthesis et al.&nbsp;in scalar on functional regression. First part penalizes size of coefficients, second part penalizes roughness of coefficient shape. Ensure resulting coefficient functions are smooth and small coefficient functions are shrunk to 0.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="estimation-with-proposed-penalty" class="slide level2">
+<h2>Estimation with Proposed Penalty</h2>
+<p>To perform variable selection we then have to minimize the following <em>penalized</em> mean sum of squares:</p>
+<p><span class="math display">\[
+L(\textbf{b})=\frac{1}{n} \int (Y(t) - Z(t)\Theta(t)\textbf{b})^\text{T} (Y(t) - Z(t)\Theta(t)\textbf{b}) \text{d}t + \lambda \sum_{j=1}^p (\textbf{b}_j^\text{T}\mathbb{K}_{\psi,j}\textbf{b}_j)^{1/2}
+\]</span> Assuming the data are observed on a dense equispaced grid, the following equivalent criterion is minimized: <span class="math display">\[
+\sum_{i=1}^n \sum_{l=1}^m [Y_i(t_l) - \sum_{j=1}^pZ_{ij}(t_l)\{\sum_{k=1}^{k_j}b_{kj}\theta_{kj}(t_l)\}]^2 + \lambda mn \sum_{j=1}^p(\textbf{b}_j^\text{T}\mathbb{K}_{\psi,j}\textbf{b}_j)^{1/2}
+\]</span></p>
+</section>
+<section id="recognizing-group-lasso-in-penalized-estimation-12" class="slide level2">
+<h2>Recognizing Group LASSO in Penalized Estimation 1/2</h2>
+<p>Considering the Cholesky decomposition <span class="math inline">\(\mathbb{K}_{\psi,j} = \mathbb{L}_{\psi,j}\mathbb{L}_{\psi,j}^\text{T}\)</span> and denoting <span class="math inline">\(\gamma_j=\mathbb{L}_{\psi,j}^\text{T}\textbf{b}_j\)</span> the penalized sum of squared residuals can be reformulated as: <span class="math display">\[
+\begin{align*}
+R(\gamma) &amp;= \sum_{i=1}^n\|\textbf{Y}_i-\mathbb{Z}_i^{*}\gamma_j\|_2^2 + \lambda mn \sum_{j=1}^p(\gamma_j^\text{T}\gamma_j)^{1/2} \\
+          &amp;= \sum_{i=1}^n\left\|\textbf{Y}_i-\sum_{j=1}^p\mathbb{Z}_i^{*j}\gamma_j\right\|_2^2 + \lambda mn \sum_{j=1}^p(\gamma_j^\text{T}\gamma_j)^{1/2}
+\end{align*}
+\]</span> Where: <span class="math display">\[
+{\mathbb{Z}_i^*}_{(l,j)} =
+\begin{bmatrix}
+\tilde{\textbf{Z}}_{ij}^*(t_l)^\text{T}
+\end{bmatrix} =
+\begin{bmatrix}
+(\mathbb{L}_{\psi,j}^{-1}\textbf{Z}_{ij}^*(t_l))^\text{T}
+\end{bmatrix} =
+\begin{bmatrix}
+(\mathbb{L}_{\psi,j}^{-1}Z_{ij}(t_l)\theta_j(t_l))^\text{T}
+\end{bmatrix}
+\]</span></p>
+<p>And <span class="math inline">\(\mathbb{Z}_i^{*j}\)</span> indicates the <span class="math inline">\(j\)</span><sup>th</sup> block column of the matrix.</p>
+<aside class="notes">
+<p>We have one matrix Zi for each observation. each column block is related to a specific coefficient and contains the basis functions for the jth coefficient times the value of the jth regressor evaluated at each of the time points, rescaled by the matrix L related to the penalty. The matrix for observation i will have Mi rows and sum(kj) for j=1,…,p columns.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="recognizing-group-lasso-in-penalized-estimation-22" class="slide level2">
+<h2>Recognizing Group LASSO in Penalized Estimation 2/2</h2>
+<p>The reformulated minimization problem w.r.t <span class="math inline">\(\gamma\)</span> is nothing but a group lasso, where the grouping is based on the covariates:</p>
+<p><span class="math display">\[
+\begin{align*}
+\hat{\gamma}&amp;=\underset{\gamma_j, j=1,2, \dots,p}{\text{argmin}} \sum_{i=1}^n\left\|\textbf{Y}_i-\sum_{j=1}^p\mathbb{Z}_i^{*j}\gamma_j\right\|_2^2 + \lambda mn \sum_{j=1}^p(\gamma_j^\text{T}\gamma_j)^{1/2}\\
+&amp;=\underset{\gamma_j, j=1,2, \dots,p}{\text{argmin}} \sum_{i=1}^n\left\|\textbf{Y}_i-\sum_{j=1}^p\mathbb{Z}_i^{*j}\gamma_j\right\|_2^2 + \lambda mn \sum_{j=1}^p\|\gamma_j\|_2\\
+&amp;=\underset{\gamma_j, j=1,2, \dots,p}{\text{argmin}} \sum_{i=1}^n\left\|\textbf{Y}_i-\sum_{j=1}^p\mathbb{Z}_i^{*j}\gamma_j\right\|_2^2 + mn \sum_{j=1}^pP_{\text{lasso}, \lambda}(\|\gamma_j\|_2)\\
+\end{align*}
+\]</span></p>
+</section>
+<section id="from-lasso-to-scad" class="slide level2">
+<h2>From Lasso to SCAD…</h2>
+<p>To perform group SCAD, we simply replace the group penalty with the SCAD penalty <span class="math display">\[
+\hat{\gamma} = \underset{\gamma_j, j=1,2, \dots,p}{\text{argmin}} \sum_{i=1}^n\left\|\textbf{Y}_i-\sum_{j=1}^p\mathbb{Z}_i^{*j}\gamma_j\right\|_2^2 + mn \sum_{j=1}^pP_{\text{SCAD}, \lambda, \phi}(\|\gamma_j\|_2)
+\]</span> Where: <span class="math display">\[
+P_{\text{SCAD}, \lambda, \phi}(\|\gamma_j\|_2) =
+\begin{cases}
+\lambda \|\gamma_j\|_2 &amp; \text{if } \|\gamma_j\|_2\leq\lambda\\
+\frac{\lambda\psi\|\gamma_j\|_2-0.5(\|\gamma_j\|_2^2 + \lambda^2)}{\phi-1} &amp; \text{if } \lambda &lt; \|\gamma_j\|_2 \leq \lambda\phi\\
+0.5\lambda^2(\phi+1) &amp; \text{if } \|\gamma_j\|_2&gt;\lambda\phi
+\end{cases}
+\]</span></p>
+<aside class="notes">
+<p>Why use non-convex penalties (i.e.&nbsp;SCAD, MCP)? They tend to produce sparser solutions, especially in the presence of many variables. They overcome the high bias problem of LASSO as they relax rate of penalization as coefficients grow in magnitude. Shown to have selection consistency and estimation consistency in scalar case, and enjoy oracle property, meaning they behave like an oracle MLE asymptotically (i.e.&nbsp;consistent and asymptotically normal and efficient). Unlike adaptive lasso, where each coefficient is given a separate penalization weight, they require no initial weight estimates.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="and-to-mcp" class="slide level2">
+<h2>… and to MCP</h2>
+<p>Similarly, to carry out group MCP we change penalty: <span class="math display">\[
+\hat{\gamma} = \underset{\gamma_j, j=1,2, \dots,p}{\text{argmin}} \sum_{i=1}^n\left\|\textbf{Y}_i-\sum_{j=1}^p\mathbb{Z}_i^{*j}\gamma_j\right\|_2^2 + mn \sum_{j=1}^pP_{\text{MCP}, \lambda, \phi}(\|\gamma_j\|_2)
+\]</span> Where:</p>
+<p><span class="math display">\[
+P_{\text{MCP}, \lambda, \phi}(\|\gamma_j\|_2) =
+\begin{cases}
+\lambda \|\gamma_j\|_2 - \frac{\|\gamma_j\|_2^2}{2\phi} &amp; \text{if } \|\gamma_j\|_2\leq\lambda\phi\\
+0.5\lambda^2\phi &amp; \text{if } \|\gamma_j\|_2&gt;\lambda\phi
+\end{cases}
+\]</span></p>
+</section></section>
+<section>
+<section id="generalizations" class="title-slide slide level1 center">
+<h1>Generalizations</h1>
+
+</section>
+<section id="limitations-of-the-selection-method" class="slide level2">
+<h2>Limitations of the Selection Method</h2>
+<ul>
+<li class="fragment">Does not allow account for correlation in the error process.</li>
+<li class="fragment">Assumes densely observed data observed without measurement error.</li>
+</ul>
+</section>
+<section id="accounting-for-covariance-structure-during-variable-selection-13" class="slide level2">
+<h2>Accounting for Covariance Structure during Variable Selection 1/3</h2>
+<p>Assume the error process is of the form <span class="math inline">\(\epsilon(t) = V(t) + w_t\)</span>, with <span class="math inline">\(V(t)\)</span> is a <span class="math inline">\(0\)</span> mean stochastic process with covariance kernel <span class="math inline">\(G(s,t)\)</span> and <span class="math inline">\(w_t\)</span> is white noise with variance <span class="math inline">\(\sigma^2\)</span>. The covariance for <span class="math inline">\(\epsilon(t)\)</span> is: <span class="math display">\[
+\Sigma(s,t) = \text{cov}\{\epsilon(s), \epsilon(t)\} = G(s,t) + \sigma^2 I(s=t)
+\]</span> For data observed on a dense regular grid, the covariance matrix is <span class="math display">\[\mathbb{\Sigma} = \text{diag}(\mathbb{\Sigma}_{m\times m}, \dots,\mathbb{\Sigma}_{m\times m}) \]</span></p>
+<aside class="notes">
+<p>Although using an independent working correlation structure still leads to consistent and unbiased estimates, incorporating the true covariance structure in the variable selection criterion can lead to definite gains in performance.</p>
+<p>Prewhitening procedure similar to the one proposed by Chen et al.&nbsp;and Kim et al.&nbsp;to account for covariance structure.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="accounting-for-covariance-structure-during-variable-selection-23" class="slide level2">
+<h2>Accounting for Covariance Structure during Variable Selection 2/3</h2>
+<p>If <span class="math inline">\(\mathbb{\Sigma}_{m\times m}\)</span> is known, variable selection can be carried out using the previously discussed methods by redefining: <span class="math display">\[
+\begin{align*}
+\textbf{Y}_i &amp;= {\mathbb{\Sigma}^{-1/2}_{m\times m}}\textbf{Y}_i\\
+\mathbb{Z}_i^{*j} &amp;= {\mathbb{\Sigma}^{-1/2}_{m\times m}}\mathbb{Z}_i^{*j}
+\end{align*}
+\]</span> However, in practice <span class="math inline">\(\mathbb{\Sigma}_{m\times m}\)</span> is <strong>not</strong> known</p>
+</section>
+<section id="accounting-for-covariance-structure-during-variable-selection-33" class="slide level2">
+<h2>Accounting for Covariance Structure during Variable Selection 3/3</h2>
+<p>To estimate <span class="math inline">\(\mathbb{\Sigma}_{m\times m}\)</span> non-parametrically, given the true residuals <span class="math inline">\(\epsilon(t_{ij}) = V(t_{ij}) + w_{ij}\)</span>, one could employ FPCA-based methods to obtain <span class="math inline">\(\hat{\phi}_k(.)\)</span>’s, <span class="math inline">\(\hat{\lambda}_k\)</span>’s, and <span class="math inline">\(\hat{\sigma}^2\)</span>, then use the following estimator: <span class="math display">\[
+\hat{\Sigma}(s,t)=\sum_{k=1}^K\hat{\lambda}_k\hat{\phi}_k(s)\hat{\phi}_k(t) + \hat{\sigma}^2I(s=t)
+\]</span> Since the <span class="math inline">\(\epsilon_{ij}\)</span>’s are not known either, we actually fit a LCRM, compute the residuals <span class="math inline">\(e_{ij} = Y_i(t_j) - \hat{Y}_i(t_j)\)</span> and use them in place of the true <span class="math inline">\(\epsilon_{ij}'s\)</span></p>
+<aside class="notes">
+<p>K must be chosen large enough to provide a good representation. In the code they fit the model with no selection and no penalty whatsoever.</p>
+<p>To model coefficients authors use cubic bspline basis with several knots to get a large number of basis functions and allow enough flexibility. To select psi, which controls smoothness, and lambda, which controls overall penalty, they use extended BIC. Extended BIC shown to be consistent and superior to cross-validation and AIC and BIC which overselect variables.</p>
+<p>EBIC vs BIC: EBIC tends to select sparser models since it does not penalize only on the parameters in the selected model but also on the complexity of search space (i.e.&nbsp;number of competing models of the same size available in our setting)</p>
+<p>For the tuning parameter phi use 4 for SCAD and 3 for MCP as proposed by authors.</p>
+<p>Variables should be standardized befor performing variable seletion to assure all are penalized equally and remove influence of measurement units. Standardization through euclidean norm or FPCA methods. Authors use standardization based on euclidean norm.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="handling-sparsely-observed-data-and-measurement-noise" class="slide level2">
+<h2>Handling Sparsely Observed Data and Measurement Noise</h2>
+<p>In sparse regimes we have responses <span class="math inline">\(\{(Y_i(t_{ij}),t_{ij}), j=1,2,\dots,m_i\}\)</span>, and observed covariates <span class="math inline">\(\{(U_k(t_{kij}), t_{kij}), j=1,2,\dots,m_{ki}\}\)</span> for <span class="math inline">\(k=1,2,\dots,p\)</span>.<br>
+<br>
+</p>
+<p>Where <span class="math inline">\(U_{ijk} = Z_k(t_{kij}) + e_{ijk}\)</span>, where <span class="math inline">\(e_{ijk}\)</span> is white noise with mean <span class="math inline">\(0\)</span> and variance <span class="math inline">\(\sigma_k^2\)</span><br>
+<br>
+</p>
+<p>Although the <span class="math inline">\(m_i\)</span> are small, if we assume <span class="math inline">\(\bigcup_{i=1}^n \bigcup_{j=1}^{m_i} t_{ij}\)</span> is dense over <span class="math inline">\([0,T]\)</span>, we can reconstruct original using FPCA-based methods.</p>
+<p>We then proceed as earlier using the reconstructed curves <span class="math inline">\(\hat{Z}_{ik}=\hat{\mu}_k(t) + \sum_{s=1}^S\hat{\zeta}_{isk}\hat{\psi}_{sk}(t)\)</span></p>
+<aside class="notes">
+<p>S chosen large enough to provide a good approximation (enough variance explained).</p>
+<p>Scores are estimated with the principal analysis by conditional expectation method by Yao et al. (Basically pooling approaches)</p>
+<p>One could also run multivariate FPCA rather than running FPCA on each predictor separately.</p>
+>>>>>>> gianluca
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -457,12 +714,21 @@ where \space \delta_j \sim \mathcal{N}(0, 0.75^2)
         // The "normal" size of the presentation, aspect ratio will be preserved
         // when the presentation is scaled to fit different resolutions. Can be
         // specified using percentage units.
+<<<<<<< HEAD
         width: 1050,
 
         height: 700,
 
         // Factor of the display size that should remain empty around the content
         margin: 0.1,
+=======
+        width: 1600,
+
+        height: 900,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 5.0e-2,
+>>>>>>> gianluca
 
         math: {
           mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',

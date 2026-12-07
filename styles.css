@@ -1,0 +1,11 @@
+.reveal mjx-container[display="true"] {
+    text-align: left !important;
+    margin-left: 0 !important;
+    font-size: 30% !important;
+  }
+  .reveal h2 {
+    color: #1a5fb4;
+  }
+  .reveal h1 {
+    color: #2d44a1;
+  }
