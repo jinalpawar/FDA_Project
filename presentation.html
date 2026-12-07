@@ -215,9 +215,10 @@ Variable selection through group LASSO or extensions (group SCAD, group MCP)</p>
 \beta_0(t) = 8\sin(\pi t/50) \newline
 \beta_1(t) = 5\sin(\pi t/100) \newline
 \beta_2(t) = 4\sin(\pi t/50) + 4\cos(\pi t/50) \newline
-\beta_3(t) = 25\exp(-t/20)
+\beta_3(t) = 25\exp(-t/20) \newline
+\beta_j(t) = 0 \space for \space j = 4, 5,..., 20
 \]</span> <strong>Error Process</strong> <span class="math display">\[\epsilon_i(t) = \xi_{i1}\cos(t) + \xi_{i2}\sin(t) + \mathrm{\textit{N}}(0,1) \newline
-where \space \xi_{i1} \sim^{IID} \mathcal{N}(0, 0.5^2), \space \xi_{i2} \sim^{IID} \mathcal{N}(0, 0.75^2)\]</span> <span class="math display">\[\beta_j(t) = 0 \space for \space j = 4, 5,..., 20\]</span></p>
+where \space \xi_{i1} \sim^{IID} \mathcal{N}(0, 0.5^2), \space \xi_{i2} \sim^{IID} \mathcal{N}(0, 0.75^2)\]</span></p>
 <aside class="notes">
 
 <style type="text/css">
@@ -243,8 +244,17 @@ a_j \sim \mathcal{N}(50, 2^2), \space b_j \sim \mathcal{N}(50, 2^2)
 \mathrm{\textit{U}}_{ij}(t) = Z_{ij}(t) + \delta_j \newline
 where \space \delta_j \sim \mathcal{N}(0, 0.75^2)
 \]</span></p>
-<p><strong>Sample Size</strong> <span class="math display">\[\mathcal{n} \in {100, 200, 400}\]</span></p>
-<aside class="notes">
+<p><strong>Sample Size</strong> <span class="math display">\[\mathcal{n} \in {100, 200, 400}\]</span> <strong>Preprocess</strong></p>
+<ul>
+<li>FPCA</li>
+<li>With and without prewhitening</li>
+</ul>
+</section>
+<section id="simulation-results-observation-1" class="slide level2">
+<h2>Simulation results: Observation 1</h2>
+<p><strong>FLASSO has higher false positive selection rate</strong></p>
+
+<img data-src="Images/simulation_result_1.png" class="r-stretch"><aside class="notes">
 <p>Section 3: Simulation 1. Setup: Model Coefficients Pseudo coeff: last 17 Original covariates Error 3 sample sizes 100, 200, 400 Each sample size: 500 generated data sets</p>
 <p>Preprocess with FPCA, PVE=99% Carry out with and w/o prewhitening Expectation: FLASSO will have higher false positive</p>
 <p>Evaluation 1: Result: FLASSO has high false positive SCAD &amp; MCP: 0.2-1% for nonprewhitened, 0% for prewhitened</p>
