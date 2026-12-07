@@ -5,22 +5,24 @@ library(fda)
 require(withr)
 library(fda)
 library(ggplot2)
+library(gridExtra)
 source('scripts/varselect.R')
 
 load("data/ca_weather.RData")
+set.seed(123)
 
-#Number of unique observations
+# Number of unique observations
 N <- length(unique(ca_weather_df$station))
 
-#### Visualization ####
-#Choosing some individuals to visualize at random
+#### PART ONE: DATA EXPLORATION ####
+
+# Choosing some individuals to visualize at random
 sample_ids <- withr::with_seed(1234, sample(ca_weather_df$station, 5))
 
-#Choosing some colors
+# Choosing some colors
 sample_colors <- c("#4477AA", "#EE6677", "#228833", "#CCBB44", "#AA3377")
 
-
-#Adding a color and an alpha column
+# Adding a color and an alpha column
 ca_weather_plot <- ca_weather_df |>
   mutate(
     color = as_factor(if_else(station %in% sample_ids, station, "Other"))
@@ -68,7 +70,8 @@ ggplot(
   ylab("log10precip") +
   ggtitle("(B)")
 
-#Preprocessing data
+
+# Preprocessing data
 ca_weather_processed <- ca_weather_df |>
   dplyr::select(!c(log10precip)) |>    # remove Y from preprocessing
   relocate(station, day) |>
@@ -81,10 +84,37 @@ ca_weather_processed <- ca_weather_df |>
   as.data.frame() |>
   preprocess()
 
-y <- ca_weather_processed$log10precip
-covs <- ca_weather_processed |>
-  dplyr::select(!c(log10precip, Precipitation.mm))
+### PART TWO: CHOOSING AMONGST PSEUDO & REAL COVARIATES ###
 
+# Adding 15 simulated covariates
+p=15
+A<-matrix(0,N,p)
+B<-matrix(0,N,p)
+
+for(i in 1:N) {
+  for(j in 1:p) {
+    A[i,j]<-rnorm(1,0,2)
+  }
+}
+
+for(i in 1:N) {
+  for(j in 1:p) {
+    B[i,j]<-rnorm(1,0,2)
+  }
+}
+
+X <- function(i,j,t){
+  A[i,j] * sqrt(2) * sin(pi*j*t/200) + B[i,j] * sqrt(2) * cos(pi*j*t/200)
+}
+
+for(i in 1:nrow(ca_weather_processed))
+  for(j in 5:19) {{
+    ca_weather_processed[i,j]<- X(ca_weather_processed$id[i],(j-4),ca_weather_processed$time[i])
+  }}
+
+y <- ca_weather_df$log10precip
+covs <- ca_weather_processed |>
+  dplyr::select(!c(Precipitation.mm))
 
 selection <- FLCM.select(
   y,
@@ -153,12 +183,21 @@ extract_flcm_coefs <- function(
 }
 
 # Extract curves (switch method = "mcp" for grMCP)
-df_coefs <- extract_flcm_coefs(
+df_coefs_mcp <- extract_flcm_coefs(
   selection,
   covs,
   method = "mcp",
   include_intercept = FALSE
 )
+
+df_coefs_scad <- extract_flcm_coefs(
+  selection,
+  covs,
+  method = "scad",
+  include_intercept = FALSE
+)
+
+
 
 # Option A: Plot all covariate curves in facets
 ggplot(df_coefs, aes(x = time, y = estimate)) +
@@ -185,45 +224,3 @@ ggplot(df_selected, aes(x = time, y = estimate)) +
     y = expression(hat(beta)[j](t))
   ) +
   theme_minimal()
-
-### PART TWO: CHOOSING AMONGST PSEUDO & REAL COVARIATES ###
-set.seed(1)
-
-# adding 15 simulated covariates
-p=15
-A<-matrix(0,N,p)
-B<-matrix(0,N,p)
-
-for(i in 1:N) {
-  for(j in 1:p) {
-    A[i,j]<-rnorm(1,0,2)
-  }
-}
-
-for(i in 1:N) {
-  for(j in 1:p) {
-    B[i,j]<-rnorm(1,0,2)
-  }
-}
-
-X <- function(i,j,t){
-  A[i,j] * sqrt(2) * sin(pi*j*t/200) + B[i,j] * sqrt(2) * cos(pi*j*t/200)
-}
-
-for(i in 1:nrow(ca_weather_processed))
-  for(j in 5:19) {{
-    ca_weather_processed[i,j]<- X(ca_weather_processed$id[i],(j-4),ca_weather_processed$time[i])
-  }}
-
-head(ca_weather_processed)
-
-y1 <- ca_weather_df$log10precip
-covs1 <- ca_weather_processed |>
-  dplyr::select(!c(Precipitation.mm))
-
-
-selection1 <- FLCM.select(
-  y1,
-  covs1)
-
-print(selection1$selected)
