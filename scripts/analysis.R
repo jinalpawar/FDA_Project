@@ -12,6 +12,8 @@ source('scripts/varselect.R')
 load("data/ca_weather.RData")
 set.seed(123)
 
+print(head(ca_weather_df))
+
 # Number of unique observations
 N <- length(unique(ca_weather_df$station))
 
@@ -243,16 +245,16 @@ df_coefs_scad_corr <- extract_flcm_coefs(
 )
 
 # Option A: Plot all covariate curves in facets
-ggplot(df_coefs, aes(x = time, y = estimate)) +
-  geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
-  geom_line(linewidth = 0.9, color = "#1f77b4") +
-  facet_wrap(~term, scales = "free_y") +
-  labs(
-    title = "Estimated Functional Coefficients (grSCAD)",
-    x = "Time",
-    y = expression(hat(beta)[j](t))
-  ) +
-  theme_minimal()
+# ggplot(df_coefs, aes(x = time, y = estimate)) +
+#   geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+#   geom_line(linewidth = 0.9, color = "#1f77b4") +
+#   facet_wrap(~term, scales = "free_y") +
+#   labs(
+#     title = "Estimated Functional Coefficients (grSCAD)",
+#     x = "Time",
+#     y = expression(hat(beta)[j](t))
+#   ) +
+#   theme_minimal()
 
 # Option B: Plot ONLY non-zero (selected) covariate curves
 df_selected <- subset(df_coefs_mcp, selected)
@@ -261,7 +263,7 @@ p1 <- ggplot(df_selected, aes(x = time, y = estimate)) +
   geom_line(linewidth = 1, color = "#d62728") +
   facet_wrap(~term, scales = "free_y") +
   labs(
-    title = "Selected Functional Coefficients (grSCAD)",
+    title = "Selected Functional Coefficients (MCP)",
     x = "Time",
     y = expression(hat(beta)[j](t))
   ) +
@@ -285,7 +287,8 @@ p3 <- ggplot(df_selected, aes(x = time, y = estimate)) +
   geom_line(linewidth = 1, color = "#d62728") +
   facet_wrap(~term, scales = "free_y") +
   labs(
-    title = "Selected Functional Coefficients (grSCAD)",
+    title = "Selected Functional Coefficients
+(MCP with corr. pseudocovariates)",
     x = "Time",
     y = expression(hat(beta)[j](t))
   ) +
@@ -297,7 +300,8 @@ p4 <- ggplot(df_selected, aes(x = time, y = estimate)) +
   geom_line(linewidth = 1, color = "#d62728") +
   facet_wrap(~term, scales = "free_y") +
   labs(
-    title = "Selected Functional Coefficients (grSCAD)",
+    title = "Selected Functional Coefficients 
+(grSCAD with corr. pseudocovariates)",
     x = "Time",
     y = expression(hat(beta)[j](t))
   ) +

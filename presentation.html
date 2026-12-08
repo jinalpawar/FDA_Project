@@ -518,8 +518,9 @@ where \space \delta_j \sim \mathcal{N}(0, 0.75^2)
 <li class="fragment"><p>With and without prewhitening</p></li>
 </ul>
 </section>
-<section id="simulation-results-false-positive-rate-is-higher-for-flasso" class="slide level2">
-<h2>Simulation results: False Positive Rate is higher for FLASSO</h2>
+<section id="simulation-results" class="slide level2">
+<h2>Simulation results</h2>
+<h3 id="false-positive-rate-is-higher-for-flasso">False Positive Rate is higher for FLASSO</h3>
 
 <img data-src="Images/simulated_results_1.png" class="quarto-figure quarto-figure-center r-stretch"><ul>
 <li class="fragment">FLASSO has higher false positive selection rate.</li>
@@ -539,8 +540,9 @@ where \space \delta_j \sim \mathcal{N}(0, 0.75^2)
           display:block!important;
       }</style></aside>
 </section>
-<section id="simulation-results-fscad-fmcp-offer-better-mc-mean-estimates" class="slide level2">
-<h2>Simulation results: FSCAD &amp; FMCP offer better MC Mean Estimates</h2>
+<section id="simulation-results-1" class="slide level2">
+<h2>Simulation results</h2>
+<h3 id="fscad-fmcp-offer-better-mc-mean-estimates">FSCAD &amp; FMCP offer better MC Mean Estimates</h3>
 <ul>
 <li class="fragment">Monte-Carlo Mean Estimates for <span class="math inline">\(\beta_1, \space \beta_2, \space \beta_3\)</span> over 500 replicates</li>
 </ul>
@@ -558,16 +560,17 @@ where \space \delta_j \sim \mathcal{N}(0, 0.75^2)
 </ul>
 </div></div>
 </section>
-<section id="simulation-results-fscad-fmcp-have-lower-absolute-bias-mse" class="slide level2">
-<h2>Simulation results: FSCAD &amp; FMCP have lower absolute bias &amp; MSE</h2>
+<section id="simulation-results-2" class="slide level2">
+<h2>Simulation results</h2>
+<h3 id="fscad-fmcp-have-lower-absolute-bias-mse">FSCAD &amp; FMCP have lower absolute bias &amp; MSE</h3>
 
 <img data-src="Images/simulated_results_3.png" class="quarto-figure quarto-figure-center r-stretch"><ul>
 <li class="fragment">FSCAD &amp; FMCP outperform FLASSO, with better results for higher sample size</li>
 <li class="fragment">Prewhitening adds marginal improvement</li>
 </ul>
 </section>
-<section id="dietary-calcium-absorption-study" class="slide level2">
-<h2>Dietary Calcium Absorption study</h2>
+<section id="dietary-calcium-absorption-study-setup" class="slide level2">
+<h2>Dietary Calcium Absorption study: Setup</h2>
 <ul>
 <li class="fragment"><p>Group of 188 patients aged between 35 to 45 are measured for:</p>
 <ul>
@@ -585,8 +588,9 @@ a_j \sim \mathcal{N}(0, 2^2), \space b_j \sim \mathcal{N}(0, 2^2)
 <li class="fragment"><p>We repeat the experiment many times and observe which variables are selected by different methods</p></li>
 </ul>
 </section>
-<section id="results-fscad-fmcp-outperform-everone" class="slide level2">
-<h2>Results: FSCAD &amp; FMCP outperform everone</h2>
+<section id="dietary-calcium-absorption-study-results" class="slide level2">
+<h2>Dietary Calcium Absorption study: Results</h2>
+<h3 id="fscad-fmcp-outperform-everone">FSCAD &amp; FMCP outperform everone</h3>
 <p>We use 4 variable selection methods: FSCAD, FMCP, BIC, Mallows <em><span class="math inline">\(C_p\)</span></em> (linear model), Penalized Generalized Estimating Equation (PGEE) with both Independent and Autoregressive structures.</p>
 
 <img data-src="Images/calcium_results_1.png" class="quarto-figure quarto-figure-center r-stretch"><ul>
@@ -636,19 +640,60 @@ for j = {4, 5, 6,...,18} \newline
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+</section></section>
+<section>
+<section id="our-implementation" class="title-slide slide level1 center">
+<h1>Our Implementation</h1>
+
 </section>
 <section id="demonstration" class="slide level2">
 <h2>Demonstration</h2>
-<p>We chose Canadian Weather dataset for 110 stations and conducted variable selection with FSCAD and FMCP with uncorrelated and correlated pseudovariables. :::: {.columns} ::: {.column width=“50%”} <img data-src="Images/canadian_temp.png" class="quarto-figure quarto-figure-left" alt="Temperature of selected stations"> :::</p>
+<p>We chose Canadian Weather dataset for 37 stations, collected over years, and conducted variable selection with FSCAD and FMCP with uncorrelated and correlated pseudovariables.</p>
+<div class="columns">
 <div class="column" style="width:50%;">
-<div class="quarto-figure quarto-figure-right">
+<div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="Images/canadian_precip.png"></p>
-<figcaption>Precipitation of selected stations</figcaption>
+<p><img data-src="Images/canadian_temp.png"></p>
+<figcaption>Temperature of select stations</figcaption>
 </figure>
 </div>
-</div><p>::::</p>
-<aside class="notes">
+</div><div class="column" style="width:50%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="Images/canadian_precip.png"></p>
+<figcaption>Log-Precipitation of select stations</figcaption>
+</figure>
+</div>
+</div></div>
+<ul>
+<li>Log-transformed Precipitation: <span class="math inline">\(Y(t)\)</span></li>
+<li>Temperature: <span class="math inline">\(Z_1(t)\)</span></li>
+</ul>
+</section>
+<section id="pseudo-covariates" class="slide level2">
+<h2>Pseudo-covariates</h2>
+<h3 id="experiment-a">Experiment A:</h3>
+<ul>
+<li class="fragment">15 Pseudocovariates are generated by: <span class="math display">\[ Z_j(t) = a_j\sqrt{2}\sin(\pi jt/200) + b_j\sqrt{2}\cos(\pi jt/200) \newline
+for \space j = \left\{5, 6,...,19\right\} \newline
+a_j \sim \mathcal{N}(0, 2^2), \space b_j \sim \mathcal{N}(0, 2^2)
+\]</span></li>
+</ul>
+<h3 id="experiment-b">Experiment B:</h3>
+<ul>
+<li class="fragment">15 Pseudocovariates correlated with Temperature variable are generated by: <span class="math display">\[ Z_j(t) \sim \mathcal{N}(\rho\left\{ Z_1(t) -a \right\}/b, \space 1 - \rho^2) \newline
+for j = \left\{5, 6,...,19\right\}\newline
+\rho = 0.9 \newline
+a = \frac{1}{N}\sum_{i=1}^{N}Z_{i1}(t) \newline
+b = (\frac{1}{N}\sum_{i=1}^{N}(Z_{i1}(t) - \bar{Z_1}(t))^2)^{1/2}
+\]</span></li>
+</ul>
+</section>
+<section id="result" class="slide level2">
+<h2>Result</h2>
+<h3 id="fscad-fmcp-choose-correct-variable-out-of-all-covariates-in-all-cases">FSCAD &amp; FMCP choose correct variable out of all covariates in all cases</h3>
+
+<img data-src="Images/canadian_results.png" class="r-stretch"><aside class="notes">
 <p>Section 4: Calcium</p>
 <p>Calcium example: Y - calcium absorption Z1 - calcium intake Z2 - BMI Z3 - Body surface area BSA At the beginning of the study patients aged between 35 and 45 years and subsequent observations were taken approximately every 5 years. The number of repeated measurements for each patient varies from 1 to 4. We are primarily interested in ﬁnding out which covariates inﬂuence the calcium absorption proﬁle of the patients We expect calcium intake is most relevant as it is the most statistically significant</p>
 <p>As data are observed very sparsely and the original covariates mightbe observed with measurement error, we apply FPCA methods (PVE = 95%) and obtain the denoised trajectories Ẑj .t/ for j = 1, 2, 3. We expect that calcium intake among the three covariates will be associated with calcium absorption Add 15 pseudocovariates More variable selection methods tested - BIC, Mallow’s Cp, penalized Generalized estimating equation (PGEE) (independent and autoregressive)</p>
