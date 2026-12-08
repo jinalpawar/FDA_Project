@@ -15,8 +15,6 @@ format:
     css: styles.css
 ---
 
-# Introduction
-
 ## Outline of the Paper
 
 :::{.incremental}
@@ -339,6 +337,33 @@ $$\mathcal{n} \in {100, 200, 400}$$
 ### False Positive Rate is higher for FLASSO
 
 :::{.incremental}
+```{=latex}
+
+\begin{landscape}
+\begin{table}
+\caption{\label{tab1} Comparison of selection percentages ($\%$) of different variables and average model size, without pre-whitening. }
+\centering
+\begin{adjustbox}{width=1.4\textwidth}
+\fontsize{60}{22}\selectfont
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+Sample Size            & Method & Var1 & Var2 & Var3 & Var4 & Var5 & Var6 & Var7 & Var8 & Var9 & Var10 & Var11 & Var12 & Var13 & Var14 & Var15 & Var16 & Var17 & Var18 & Var19 & Var20 & \begin{tabular}[c]{@{}c@{}}Avg Model\\      Size\end{tabular} \\ \hline
+\multirow{3}{*}{n=100} & FLASSO  & 100  & 100  & 100  & 16.4 & 18.4 & 16.6 & 10 & 14.4 & 15   & 15.6  & 17.2  & 15.2  & 13  & 14.2  & 17.8  & 16.4    & 15.4  & 16  & 14.4    & 13  & 5.59                                                         \\ \cline{2-23} 
+                       & FSCAD   & 100  & 100  & 100  & 0.6  & 0.4  & 0.2  & 1.0  & 1.2  & 0.4  & 0.4   & 0.8   & 0.4   & 0.2   & 0.4   & .8     & 0.2   & 0.2   & 0.6   & 0     & 1     & 3.088                                                         \\ \cline{2-23} 
+                       & FMCP    & 100  & 100  & 100  & 0.6  & 0.2  & 0.2  & 1.0  & 1.0  & 0.4  & 0.4   & 0.6   & 0.4   & 0.2   & 0.2   & 0.4   & 0.2   & 0.2   & 0.6   & 0     & 1     & 3.076                                                         \\ \hline
+\multirow{3}{*}{n=200} & FLASSO  & 100  & 100  & 100  & 15.8 & 14.6   & 16.8 & 14   & 13.4 & 15.4 & 11.6  & 14.2  & 14.8    & 14.4    & 15  & 14.4  & 14  & 11.2  & 14.6  & 10.8  & 15  & 5.4                                                         \\ \cline{2-23} 
+                       & FSCAD   & 100  & 100  & 100  & 0.2  & 0.6  & 1  & 0.6  & 0.4  & 0.8    & 0.8     & 1.2   & 0.2   & 0.2   & 0     & 0.4   & 0.2   & 0.4   & 0.8   & 0.4   & 1     & 3.092                                                         \\ \cline{2-23} 
+                       & FMCP    & 100  & 100  & 100  & 0.2  & 0.6  & 0.8  & 0.4  & 0.4  & 0.8    & 0.6   & 1   & 0.2   & 0.2   & 0     & 0.4   & 0.2   & 0.4   & 0.8   & 0.2   & 0.8     & 3.08                                                         \\ \hline
+\multirow{3}{*}{n=400} & FLASSO  & 100  & 100  & 100  & 13.8 & 13.4   & 14.8 & 11.2 & 12.6 & 12.8 & 10.8    & 13.4  & 11  & 12.4    & 12.4  & 15.2  & 11.2  & 12.8  & 13.2  & 12  & 13.6  & 5.176                                                         \\ \cline{2-23} 
+                       & FSCAD   & 100  & 100  & 100  & 0.4  & 0  & 0.2  & 0.4  & 0.4  & 0    & 0   & 0   & 0     & 0.4   & 0     & 0.2   & 0.2   & 0.2   & 0.2   & 0     & 0   & 3.026                                                          \\ \cline{2-23} 
+                       & FMCP    & 100  & 100  & 100  & 0.4  & 0  & 0.2  & 0.4  & 0.2  & 0    & 0   & 0   & 0     & 0.4   & 0     & 0.2   & 0.2   & 0.2   & 0.2   & 0     & 0   & 3.024                                                          \\ \hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+\end{landscape}
+```
+
+
 ![](Images/simulated_results_1.png){fig-align="center"}
 
 - FLASSO has higher false positive selection rate. 
