@@ -287,3 +287,243 @@ One could also run multivariate FPCA rather than running FPCA on each predictor 
 
 
 :::
+
+# Implementation and Verification
+
+## Simulated study - Setup
+:::{.incremental}
+- **Model**
+$$Y_i(t)=\beta_0(t) +  \sum_{j=1}^{20}Z_{ij}(t)\beta_j(t)+\epsilon_i(t)$$
+- **Covariates**
+$$
+\beta_0(t) = 8\sin(\pi t/50) \newline
+\beta_1(t) = 5\sin(\pi t/100) \newline
+\beta_2(t) = 4\sin(\pi t/50) + 4\cos(\pi t/50) \newline
+\beta_3(t) = 25\exp(-t/20) \newline
+\beta_j(t) = 0 \space for \space j = 4, 5,..., 20
+$$
+- **Error Process**
+$$\epsilon_i(t) = \xi_{i1}\cos(t) + \xi_{i2}\sin(t) + \mathrm{\textit{N}}(0,1) \newline
+where \space \xi_{i1} \sim^{IID} \mathcal{N}(0, 0.5^2), \space \xi_{i2} \sim^{IID} \mathcal{N}(0, 0.75^2)$$
+:::
+
+:::{.notes}
+:::
+
+## Simulated study - Setup
+:::{.incremental}
+- **Original Covariates**
+$$Z_{ij}(.) \sim ^{IID} Z_j(.)$$
+$$
+Z_j(t) = a_j\sqrt{2}\sin(\pi jt/400) + b_j\sqrt{2}\cos(\pi jt/400) \newline 
+for \space j = 1, 2,..., 20 \newline
+a_j \sim \mathcal{N}(50, 2^2), \space b_j \sim \mathcal{N}(50, 2^2)
+$$
+
+- **Observed with Error**
+$$
+\mathrm{\textit{U}}_{ij}(t) = Z_{ij}(t) + \delta_j \newline
+where \space \delta_j \sim \mathcal{N}(0, 0.75^2)
+$$
+
+- **Sample Size**
+$$\mathcal{n} \in {100, 200, 400}$$
+- **Preprocess**
+
+- FPCA
+- With and without prewhitening
+:::
+
+
+## Simulation results: False Positive Rate is higher for FLASSO
+:::{.incremental}
+![](Images/simulated_results_1.png){fig-align="center"}
+
+- FLASSO has higher false positive selection rate. 
+- FSCAD & FMCP have 0.2-1% for non-prewhitened and 0% for prewhitened. \newline
+
+:::
+:::{.notes}
+:::
+
+
+## Simulation results: FSCAD & FMCP offer better MC Mean Estimates
+:::{.incremental}
+- Monte-Carlo Mean Estimates for $\beta_1, \space \beta_2, \space \beta_3$ over 500 replicates
+
+:::: {.columns}
+
+::: {.column width="60%"}
+![](Images/simulated_results_2.png){fig-align="center"}
+:::
+
+::: {.column width="40%"}
+
+- FLASSO has higher basis
+- FSCAD & FMCP superimpose on true curve \newline
+:::
+::::
+
+:::
+
+## Simulation results: FSCAD & FMCP have lower absolute bias & MSE
+:::{.incremental}
+![](Images/simulated_results_3.png){fig-align="center"}
+
+- FSCAD & FMCP outperform FLASSO, with better results for higher sample size
+- Prewhitening adds marginal improvement
+:::
+
+## Dietary Calcium Absorption study
+:::{.incremental}
+- Group of 188 patients aged between 35 to 45 are measured for:
+  - Dietary Calcium Absorption: *$Y(t)$*
+  - Dietary calcium intake denoised (with FPCA) : *$\hat{Z}_1(t)$*
+  - body mass index (BMI) denoised (with FPCA) : *$\hat{Z}_2(t)$*
+  - body surface area (BSA) denoised (with FPCA) : *$\hat{Z}_3(t)$*
+
+- Out of all covariates, we expect *$Z_1(t)$* to be associated with *$Y(t)$*
+- We add 15 pseudocovariates generated as follows:
+$$Z_{ij}(.) \sim ^{IID} Z_j(.)$$
+$$
+Z_j(t) = a_j\sqrt{2}\sin(\pi(j-3)t/200) + b_j\sqrt{2}\cos(\pi(j-3)t/200) \newline 
+for \space j = 1, 2,..., 15 \newline
+a_j \sim \mathcal{N}(0, 2^2), \space b_j \sim \mathcal{N}(0, 2^2)
+$$
+
+- We repeat the experiment many times and observe which variables are selected by different methods
+:::
+
+## Results: FSCAD & FMCP outperform everone
+:::{.incremental}
+We use 4 variable selection methods: FSCAD, FMCP, BIC, Mallows *$C_p$* (linear model), Penalized Generalized Estimating Equation (PGEE) with both Independent and Autoregressive structures.
+
+![](Images/calcium_results_1.png){fig-align="center"}
+
+- FSCAD & FMCP select correct variable and ignore pseudocovariates 100% of the iterations
+- BIC, *$C_p$* & PGEE exhibit high false positive rate
+- Selection of BSA or BMI is overselection as they were not found to be statistically signiﬁcant
+:::
+
+:::{.notes}
+This demonstrates that, when the underlying model is functional, the use of naive variable-selection methods using scalar regression techniques can lead to wrong inference as they do not account for the functional nature of the data.
+:::
+
+
+## Correlated covariates
+:::{.incremental}
+We generate new covariates conditionally on ${Z}_1(t)$:
+
+$$
+Z_j(t) \sim \mathcal{N}(\rho\left\{ Z_1(t) -a \right\}/b, \space 1 - \rho^2) \newline
+for j = {4, 5, 6,...,18} \newline
+\rho = 0.9 \newline
+$$
+a & b are taken as scalar mean and standard deviation resp. of ${Z_{i1}(t), j = 1, 2,...,m_i}_{i=1}^{n}$
+
+## Results
+
+- FMCP achieves very low false positive rate (<0.07%)
+- FSCAD false positive rate rises to 10.8%
+
+:::
+
+:::{.notes}
+This illustrates that the FMCP method might be better suited to handle correlated predictors
+:::
+
+## Demonstration
+We chose Canadian Weather dataset for 110 stations and conducted variable selection with FSCAD and FMCP with uncorrelated and correlated pseudovariables.
+:::: {.columns}
+::: {.column width="50%"}
+![Temperature of selected stations](Images/canadian_temp.png){fig-align="left"}
+:::
+
+::: {.column width="50%"}
+![Precipitation of selected stations](Images/canadian_precip.png){fig-align="right"}
+:::
+::::
+
+
+
+:::{.notes}
+
+Section 4: Calcium
+
+Calcium example:
+Y - calcium absorption
+Z1 - calcium intake
+Z2 - BMI
+Z3 - Body surface area BSA
+At the beginning of the study
+patients aged between 35 and 45 years and subsequent observations were taken approximately
+every 5 years.
+The number of repeated measurements for each patient varies from 1 to 4.
+We are primarily interested in ﬁnding out which covariates inﬂuence the calcium absorption
+proﬁle of the patients
+We expect calcium intake is most relevant as it is the most statistically significant
+
+As data are observed very sparsely and the original covariates mightbe observed with measurement error, we apply FPCA methods (PVE = 95%) and obtain the denoised trajectories Ẑj .t/ for j = 1, 2, 3. We expect that calcium intake
+among the three covariates will be associated with calcium absorption
+Add 15 pseudocovariates
+More variable selection methods tested - BIC, Mallow's Cp, penalized Generalized estimating equation (PGEE) (independent and autoregressive)
+
+Result:
+FSCAD & FMCP perform correctly 100% of time. 
+BIC, Cp and the PGEE procedure exhibit a high false selection percentage for the pseudovariables
+
+when the underlying model is functional, the use of naive variable-selection
+methods using scalar regression techniques can lead to wrong inference as they do not account
+for the functional nature of the data
+
+Note on calcium absorption above 60
+Above age 60
+years, the estimate appears to have high variability associated with it, which is primarily because
+we have very few observations (5:62%) above this mark (illustrated in Fig. 4). The uncertainty
+in estimating ˆ by using FPCA and the uncertainty due to the bootstrap are reﬂected in its
+variability. Hence, some care should be taken in interpreting the estimated regression curve
+beyond 60 years because of such high uncertainty
+
+Correlated covariates:
+Reframe covariates to be correlated
+FMCP false positive rate 0.07%, FSCAD increases to 10%
+This illustrates that the FMCP method might be better suited to handle
+correlated predictors.
+
+
+Section 3: Simulation
+1. Setup:
+Model
+Coefficients
+Pseudo coeff: last 17
+Original covariates
+Error
+3 sample sizes 100, 200, 400
+Each sample size: 500 generated data sets
+
+Preprocess with FPCA, PVE=99%
+Carry out with and w/o prewhitening
+Expectation: FLASSO will have higher false positive
+
+Evaluation 1:
+Result:
+FLASSO has high false positive
+SCAD & MCP: 0.2-1% for nonprewhitened, 0% for prewhitened
+
+Illustrates benefits of prewhitening + SCAD MCP over LASSO
+
+Evaluation 2:
+To check accuracy of estimates
+plot three main covariates with their MC mean estimate with 95% conf interval for 500 replicates
+LASSO has higher bias, as expected since LASSO has higher bias when coeff is large
+SCAD and MCP have identical acc and variability and superimpose on true curve
+
+Evaluation 3:
+MC MSE and MC absolute bias averaged for 100 points
+MSE appears to be converging to 0 as sample szie increases for all methods indicating consistency in estimators
+SCAD, MCP outperform LASSO, with better performance for higher sample size
+
+
+
+Expand on Fisheries
+:::

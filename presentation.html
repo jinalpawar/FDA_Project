@@ -38,10 +38,7 @@
     }
   </style>
   <link rel="stylesheet" href="presentation_files/libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
-<<<<<<< HEAD
-=======
   <link rel="stylesheet" href="styles.css">
->>>>>>> gianluca
   <link href="presentation_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="presentation_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="presentation_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -165,11 +162,7 @@ Jinal Pawar
 <h2>Outline of the Paper</h2>
 <ul>
 <li class="fragment"><p><strong>Motivation</strong><br>
-<<<<<<< HEAD
-Identify important time-varying variables influencing seafood consumption and fisheries footprint</p></li>
-=======
 Identifying important time-varying variables influencing seafood consumption and fisheries footprint</p></li>
->>>>>>> gianluca
 <li class="fragment"><p><strong>Problem</strong><br>
 Developing a variable selection method for functional linear concurrent regression</p></li>
 <li class="fragment"><p><strong>Proposed Solution</strong><br>
@@ -192,26 +185,16 @@ Variable selection through group LASSO or extensions (group SCAD, group MCP)</p>
           display:block!important;
       }</style></aside>
 </section>
-<<<<<<< HEAD
-<section id="functional-linear-concurrent-regression" class="slide level2">
-<h2>Functional Linear Concurrent Regression</h2>
-<p><span class="math display">\[Y_i(t)=\sum_{j=1}^{p}Z_{ij}(t)\beta_j(t)+\epsilon_i(t)\]</span></p>
-=======
 <section id="functional-linear-concurrent-regression-flcr" class="slide level2">
 <h2>Functional Linear Concurrent Regression (FLCR)</h2>
 <p><span class="math display">\[
 Y_i(t) = \sum_{j=1}^{p} Z_{ij}(t)\beta_j(t) + \epsilon_i(t)
 \]</span></p>
->>>>>>> gianluca
 <p><strong>Key assumptions</strong>:<br>
 </p>
 <ol type="1">
 <li><p>Dependent variable only impacted <em>linearly</em> by the <em>current</em> value of the independent variable</p></li>
-<<<<<<< HEAD
-<li><p>Coefficients of covariates are <em>smooth</em> functions over time</p></li>
-=======
 <li><p>Coefficients of covariates are <em>smooth</em> functions over time with finite 2<sup>nd</sup> derivative</p></li>
->>>>>>> gianluca
 <li><p><span class="math inline">\(Z_{ij}(.)\)</span> <em>iid</em> copies of a <em>smooth</em> stochastic process <span class="math inline">\(Z_j(.)\)</span></p></li>
 <li><p><span class="math inline">\(\epsilon_{i}(.)\)</span> <em>iid</em> copies of a <em>mean</em> <span class="math inline">\(0\)</span> stochastic process <span class="math inline">\(\epsilon(.)\)</span></p></li>
 </ol>
@@ -229,20 +212,6 @@ Y_i(t) = \sum_{j=1}^{p} Z_{ij}(t)\beta_j(t) + \epsilon_i(t)
           display:block!important;
       }</style></aside>
 </section>
-<<<<<<< HEAD
-<section id="simulated-study---setup" class="slide level2">
-<h2>Simulated study - Setup</h2>
-<p><strong>Model</strong> <span class="math display">\[Y_i(t)=\beta_0(t) +  \sum_{j=1}^{20}Z_{ij}(t)\beta_j(t)+\epsilon_i(t)\]</span> <strong>Covariates</strong> <span class="math display">\[
-\beta_0(t) = 8\sin(\pi t/50) \newline
-\beta_1(t) = 5\sin(\pi t/100) \newline
-\beta_2(t) = 4\sin(\pi t/50) + 4\cos(\pi t/50) \newline
-\beta_3(t) = 25\exp(-t/20) \newline
-\beta_j(t) = 0 \space for \space j = 4, 5,..., 20
-\]</span> <strong>Error Process</strong> <span class="math display">\[\epsilon_i(t) = \xi_{i1}\cos(t) + \xi_{i2}\sin(t) + \mathrm{\textit{N}}(0,1) \newline
-where \space \xi_{i1} \sim^{IID} \mathcal{N}(0, 0.5^2), \space \xi_{i2} \sim^{IID} \mathcal{N}(0, 0.75^2)\]</span></p>
-<aside class="notes">
-
-=======
 <section id="functional-linear-concurrent-regression-flcr-1" class="slide level2">
 <h2>Functional Linear Concurrent Regression (FLCR)</h2>
 <p><span class="math display">\[
@@ -263,7 +232,6 @@ Y_i(t) = \sum_{j=1}^{p} Z_{ij}(t)\beta_j(t) + \epsilon_i(t)
 <p><span class="math display">\[\text{SSE}(\beta) = \int r(t)^\text{T}r(t)\text{d}t + \sum_{j=1}^{p}\lambda_j\int \{L_j\beta_j(t)\}^2 \text{d}t\]</span> Where <span class="math inline">\(r(t) = Y(t) - Z(t)\beta(t)\)</span>.</p>
 <aside class="notes">
 <p><span class="math inline">\(L_j\)</span> is a generic penalty matrix. E.g., for <span class="math inline">\(L_j = I\)</span> you get a ridge-like penalty.</p>
->>>>>>> gianluca
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -276,38 +244,6 @@ Y_i(t) = \sum_{j=1}^{p} Z_{ij}(t)\beta_j(t) + \epsilon_i(t)
           display:block!important;
       }</style></aside>
 </section>
-<<<<<<< HEAD
-<section id="simulated-study---setup-1" class="slide level2">
-<h2>Simulated study - Setup</h2>
-<p><strong>Original Covariates</strong> <span class="math display">\[Z_{ij}(.) \sim ^{IID} Z_j(.)\]</span> <span class="math display">\[
-Z_j(t) = a_j\sqrt{2}\sin(\pi jt/400) + b_j\sqrt{2}\cos(\pi jt/400) \newline
-for \space j = 1, 2,..., 20 \newline
-a_j \sim \mathcal{N}(50, 2^2), \space b_j \sim \mathcal{N}(50, 2^2)
-\]</span></p>
-<p><strong>Observed with Error</strong> <span class="math display">\[
-\mathrm{\textit{U}}_{ij}(t) = Z_{ij}(t) + \delta_j \newline
-where \space \delta_j \sim \mathcal{N}(0, 0.75^2)
-\]</span></p>
-<p><strong>Sample Size</strong> <span class="math display">\[\mathcal{n} \in {100, 200, 400}\]</span> <strong>Preprocess</strong></p>
-<ul>
-<li>FPCA</li>
-<li>With and without prewhitening</li>
-</ul>
-</section>
-<section id="simulation-results-observation-1" class="slide level2">
-<h2>Simulation results: Observation 1</h2>
-<p><strong>FLASSO has higher false positive selection rate</strong></p>
-
-<img data-src="Images/simulation_result_1.png" class="r-stretch"><aside class="notes">
-<p>Section 3: Simulation 1. Setup: Model Coefficients Pseudo coeff: last 17 Original covariates Error 3 sample sizes 100, 200, 400 Each sample size: 500 generated data sets</p>
-<p>Preprocess with FPCA, PVE=99% Carry out with and w/o prewhitening Expectation: FLASSO will have higher false positive</p>
-<p>Evaluation 1: Result: FLASSO has high false positive SCAD &amp; MCP: 0.2-1% for nonprewhitened, 0% for prewhitened</p>
-<p>Illustrates benefits of prewhitening + SCAD MCP over LASSO</p>
-<p>Evaluation 2: To check accuracy of estimates plot three main covariates with their MC mean estimate with 95% conf interval for 500 replicates LASSO has higher bias, as expected since LASSO has higher bias when coeff is large SCAD and MCP have identical acc and variability and superimpose on true curve</p>
-<p>Evaluation 3: MC MSE and MC absolute bias averaged for 100 points MSE appears to be converging to 0 as sample szie increases for all methods indicating consistency in estimators SCAD, MCP outperform LASSO, with better performance for higher sample size</p>
-<p>Calcium example: Footnotes only One slide - discuss results + correlated covariate presence.</p>
-<p>Expand on Fisheries</p>
-=======
 <section id="estimation-in-flcr-22" class="slide level2">
 <h2>Estimation in FLCR 2/2</h2>
 <p>Given known basis functions <span class="math inline">\({\theta_{kj},k=1,2,\dots,k_j}\)</span> for <span class="math inline">\(j=1,2,\dots,p\)</span>, one can write</p>
@@ -519,7 +455,214 @@ P_{\text{MCP}, \lambda, \phi}(\|\gamma_j\|_2) =
 <p>S chosen large enough to provide a good approximation (enough variance explained).</p>
 <p>Scores are estimated with the principal analysis by conditional expectation method by Yao et al. (Basically pooling approaches)</p>
 <p>One could also run multivariate FPCA rather than running FPCA on each predictor separately.</p>
->>>>>>> gianluca
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="implementation-and-verification" class="title-slide slide level1 center">
+<h1>Implementation and Verification</h1>
+
+</section>
+<section id="simulated-study---setup" class="slide level2">
+<h2>Simulated study - Setup</h2>
+<ul>
+<li class="fragment"><strong>Model</strong> <span class="math display">\[Y_i(t)=\beta_0(t) +  \sum_{j=1}^{20}Z_{ij}(t)\beta_j(t)+\epsilon_i(t)\]</span></li>
+<li class="fragment"><strong>Covariates</strong> <span class="math display">\[
+\beta_0(t) = 8\sin(\pi t/50) \newline
+\beta_1(t) = 5\sin(\pi t/100) \newline
+\beta_2(t) = 4\sin(\pi t/50) + 4\cos(\pi t/50) \newline
+\beta_3(t) = 25\exp(-t/20) \newline
+\beta_j(t) = 0 \space for \space j = 4, 5,..., 20
+\]</span></li>
+<li class="fragment"><strong>Error Process</strong> <span class="math display">\[\epsilon_i(t) = \xi_{i1}\cos(t) + \xi_{i2}\sin(t) + \mathrm{\textit{N}}(0,1) \newline
+where \space \xi_{i1} \sim^{IID} \mathcal{N}(0, 0.5^2), \space \xi_{i2} \sim^{IID} \mathcal{N}(0, 0.75^2)\]</span></li>
+</ul>
+<aside class="notes">
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="simulated-study---setup-1" class="slide level2">
+<h2>Simulated study - Setup</h2>
+<ul>
+<li class="fragment"><p><strong>Original Covariates</strong> <span class="math display">\[Z_{ij}(.) \sim ^{IID} Z_j(.)\]</span> <span class="math display">\[
+Z_j(t) = a_j\sqrt{2}\sin(\pi jt/400) + b_j\sqrt{2}\cos(\pi jt/400) \newline
+for \space j = 1, 2,..., 20 \newline
+a_j \sim \mathcal{N}(50, 2^2), \space b_j \sim \mathcal{N}(50, 2^2)
+\]</span></p></li>
+<li class="fragment"><p><strong>Observed with Error</strong> <span class="math display">\[
+\mathrm{\textit{U}}_{ij}(t) = Z_{ij}(t) + \delta_j \newline
+where \space \delta_j \sim \mathcal{N}(0, 0.75^2)
+\]</span></p></li>
+<li class="fragment"><p><strong>Sample Size</strong> <span class="math display">\[\mathcal{n} \in {100, 200, 400}\]</span></p></li>
+<li class="fragment"><p><strong>Preprocess</strong></p></li>
+<li class="fragment"><p>FPCA</p></li>
+<li class="fragment"><p>With and without prewhitening</p></li>
+</ul>
+</section>
+<section id="simulation-results-false-positive-rate-is-higher-for-flasso" class="slide level2">
+<h2>Simulation results: False Positive Rate is higher for FLASSO</h2>
+
+<img data-src="Images/simulated_results_1.png" class="quarto-figure quarto-figure-center r-stretch"><ul>
+<li class="fragment">FLASSO has higher false positive selection rate.</li>
+<li class="fragment">FSCAD &amp; FMCP have 0.2-1% for non-prewhitened and 0% for prewhitened. </li>
+</ul>
+<aside class="notes">
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="simulation-results-fscad-fmcp-offer-better-mc-mean-estimates" class="slide level2">
+<h2>Simulation results: FSCAD &amp; FMCP offer better MC Mean Estimates</h2>
+<ul>
+<li class="fragment">Monte-Carlo Mean Estimates for <span class="math inline">\(\beta_1, \space \beta_2, \space \beta_3\)</span> over 500 replicates</li>
+</ul>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="Images/simulated_results_2.png" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div><div class="column" style="width:40%;">
+<ul>
+<li class="fragment">FLASSO has higher basis</li>
+<li class="fragment">FSCAD &amp; FMCP superimpose on true curve </li>
+</ul>
+</div></div>
+</section>
+<section id="simulation-results-fscad-fmcp-have-lower-absolute-bias-mse" class="slide level2">
+<h2>Simulation results: FSCAD &amp; FMCP have lower absolute bias &amp; MSE</h2>
+
+<img data-src="Images/simulated_results_3.png" class="quarto-figure quarto-figure-center r-stretch"><ul>
+<li class="fragment">FSCAD &amp; FMCP outperform FLASSO, with better results for higher sample size</li>
+<li class="fragment">Prewhitening adds marginal improvement</li>
+</ul>
+</section>
+<section id="dietary-calcium-absorption-study" class="slide level2">
+<h2>Dietary Calcium Absorption study</h2>
+<ul>
+<li class="fragment"><p>Group of 188 patients aged between 35 to 45 are measured for:</p>
+<ul>
+<li class="fragment">Dietary Calcium Absorption: <em><span class="math inline">\(Y(t)\)</span></em></li>
+<li class="fragment">Dietary calcium intake denoised (with FPCA) : <em><span class="math inline">\(\hat{Z}_1(t)\)</span></em></li>
+<li class="fragment">body mass index (BMI) denoised (with FPCA) : <em><span class="math inline">\(\hat{Z}_2(t)\)</span></em></li>
+<li class="fragment">body surface area (BSA) denoised (with FPCA) : <em><span class="math inline">\(\hat{Z}_3(t)\)</span></em></li>
+</ul></li>
+<li class="fragment"><p>Out of all covariates, we expect <em><span class="math inline">\(Z_1(t)\)</span></em> to be associated with <em><span class="math inline">\(Y(t)\)</span></em></p></li>
+<li class="fragment"><p>We add 15 pseudocovariates generated as follows: <span class="math display">\[Z_{ij}(.) \sim ^{IID} Z_j(.)\]</span> <span class="math display">\[
+Z_j(t) = a_j\sqrt{2}\sin(\pi(j-3)t/200) + b_j\sqrt{2}\cos(\pi(j-3)t/200) \newline
+for \space j = 1, 2,..., 15 \newline
+a_j \sim \mathcal{N}(0, 2^2), \space b_j \sim \mathcal{N}(0, 2^2)
+\]</span></p></li>
+<li class="fragment"><p>We repeat the experiment many times and observe which variables are selected by different methods</p></li>
+</ul>
+</section>
+<section id="results-fscad-fmcp-outperform-everone" class="slide level2">
+<h2>Results: FSCAD &amp; FMCP outperform everone</h2>
+<p>We use 4 variable selection methods: FSCAD, FMCP, BIC, Mallows <em><span class="math inline">\(C_p\)</span></em> (linear model), Penalized Generalized Estimating Equation (PGEE) with both Independent and Autoregressive structures.</p>
+
+<img data-src="Images/calcium_results_1.png" class="quarto-figure quarto-figure-center r-stretch"><ul>
+<li class="fragment">FSCAD &amp; FMCP select correct variable and ignore pseudocovariates 100% of the iterations</li>
+<li class="fragment">BIC, <em><span class="math inline">\(C_p\)</span></em> &amp; PGEE exhibit high false positive rate</li>
+<li class="fragment">Selection of BSA or BMI is overselection as they were not found to be statistically signiﬁcant</li>
+</ul>
+<aside class="notes">
+<p>This demonstrates that, when the underlying model is functional, the use of naive variable-selection methods using scalar regression techniques can lead to wrong inference as they do not account for the functional nature of the data.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="correlated-covariates" class="slide level2">
+<h2>Correlated covariates</h2>
+<p>We generate new covariates conditionally on <span class="math inline">\({Z}_1(t)\)</span>:</p>
+<p><span class="math display">\[
+Z_j(t) \sim \mathcal{N}(\rho\left\{ Z_1(t) -a \right\}/b, \space 1 - \rho^2) \newline
+for j = {4, 5, 6,...,18} \newline
+\rho = 0.9 \newline
+\]</span> a &amp; b are taken as scalar mean and standard deviation resp. of <span class="math inline">\({Z_{i1}(t), j = 1, 2,...,m_i}_{i=1}^{n}\)</span></p>
+<section id="results" class="slide level2">
+<h2>Results</h2>
+<ul>
+<li class="fragment">FMCP achieves very low false positive rate (&lt;0.07%)</li>
+<li class="fragment">FSCAD false positive rate rises to 10.8%</li>
+</ul>
+</section>
+<aside class="notes">
+<p>This illustrates that the FMCP method might be better suited to handle correlated predictors</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="demonstration" class="slide level2">
+<h2>Demonstration</h2>
+<p>We chose Canadian Weather dataset for 110 stations and conducted variable selection with FSCAD and FMCP with uncorrelated and correlated pseudovariables. :::: {.columns} ::: {.column width=“50%”} <img data-src="Images/canadian_temp.png" class="quarto-figure quarto-figure-left" alt="Temperature of selected stations"> :::</p>
+<div class="column" style="width:50%;">
+<div class="quarto-figure quarto-figure-right">
+<figure>
+<p><img data-src="Images/canadian_precip.png"></p>
+<figcaption>Precipitation of selected stations</figcaption>
+</figure>
+</div>
+</div><p>::::</p>
+<aside class="notes">
+<p>Section 4: Calcium</p>
+<p>Calcium example: Y - calcium absorption Z1 - calcium intake Z2 - BMI Z3 - Body surface area BSA At the beginning of the study patients aged between 35 and 45 years and subsequent observations were taken approximately every 5 years. The number of repeated measurements for each patient varies from 1 to 4. We are primarily interested in ﬁnding out which covariates inﬂuence the calcium absorption proﬁle of the patients We expect calcium intake is most relevant as it is the most statistically significant</p>
+<p>As data are observed very sparsely and the original covariates mightbe observed with measurement error, we apply FPCA methods (PVE = 95%) and obtain the denoised trajectories Ẑj .t/ for j = 1, 2, 3. We expect that calcium intake among the three covariates will be associated with calcium absorption Add 15 pseudocovariates More variable selection methods tested - BIC, Mallow’s Cp, penalized Generalized estimating equation (PGEE) (independent and autoregressive)</p>
+<p>Result: FSCAD &amp; FMCP perform correctly 100% of time. BIC, Cp and the PGEE procedure exhibit a high false selection percentage for the pseudovariables</p>
+<p>when the underlying model is functional, the use of naive variable-selection methods using scalar regression techniques can lead to wrong inference as they do not account for the functional nature of the data</p>
+<p>Note on calcium absorption above 60 Above age 60 years, the estimate appears to have high variability associated with it, which is primarily because we have very few observations (5:62%) above this mark (illustrated in Fig. 4). The uncertainty in estimating ˆ by using FPCA and the uncertainty due to the bootstrap are reﬂected in its variability. Hence, some care should be taken in interpreting the estimated regression curve beyond 60 years because of such high uncertainty</p>
+<p>Correlated covariates: Reframe covariates to be correlated FMCP false positive rate 0.07%, FSCAD increases to 10% This illustrates that the FMCP method might be better suited to handle correlated predictors.</p>
+<p>Section 3: Simulation 1. Setup: Model Coefficients Pseudo coeff: last 17 Original covariates Error 3 sample sizes 100, 200, 400 Each sample size: 500 generated data sets</p>
+<p>Preprocess with FPCA, PVE=99% Carry out with and w/o prewhitening Expectation: FLASSO will have higher false positive</p>
+<p>Evaluation 1: Result: FLASSO has high false positive SCAD &amp; MCP: 0.2-1% for nonprewhitened, 0% for prewhitened</p>
+<p>Illustrates benefits of prewhitening + SCAD MCP over LASSO</p>
+<p>Evaluation 2: To check accuracy of estimates plot three main covariates with their MC mean estimate with 95% conf interval for 500 replicates LASSO has higher bias, as expected since LASSO has higher bias when coeff is large SCAD and MCP have identical acc and variability and superimpose on true curve</p>
+<p>Evaluation 3: MC MSE and MC absolute bias averaged for 100 points MSE appears to be converging to 0 as sample szie increases for all methods indicating consistency in estimators SCAD, MCP outperform LASSO, with better performance for higher sample size</p>
+<p>Expand on Fisheries</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -714,21 +857,12 @@ P_{\text{MCP}, \lambda, \phi}(\|\gamma_j\|_2) =
         // The "normal" size of the presentation, aspect ratio will be preserved
         // when the presentation is scaled to fit different resolutions. Can be
         // specified using percentage units.
-<<<<<<< HEAD
-        width: 1050,
-
-        height: 700,
-
-        // Factor of the display size that should remain empty around the content
-        margin: 0.1,
-=======
         width: 1600,
 
         height: 900,
 
         // Factor of the display size that should remain empty around the content
         margin: 5.0e-2,
->>>>>>> gianluca
 
         math: {
           mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',

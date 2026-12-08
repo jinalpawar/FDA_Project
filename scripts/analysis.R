@@ -6,6 +6,7 @@ require(withr)
 library(fda)
 library(ggplot2)
 library(gridExtra)
+library(data.table)
 source('scripts/varselect.R')
 
 load("data/ca_weather.RData")
@@ -13,6 +14,9 @@ set.seed(123)
 
 # Number of unique observations
 N <- length(unique(ca_weather_df$station))
+
+# dependent function
+y <- ca_weather_df$log10precip
 
 #### PART ONE: DATA EXPLORATION ####
 
@@ -84,9 +88,10 @@ ca_weather_processed <- ca_weather_df |>
   as.data.frame() |>
   preprocess()
 
-### PART TWO: CHOOSING AMONGST PSEUDO & REAL COVARIATES ###
+#### PART TWO: CHOOSING AMONGST PSEUDO & REAL COVARIATES ###
 
 # Adding 15 simulated covariates
+ca_weather_processed_c1 <- copy(ca_weather_processed) 
 p=15
 A<-matrix(0,N,p)
 B<-matrix(0,N,p)
@@ -103,25 +108,51 @@ for(i in 1:N) {
   }
 }
 
-X <- function(i,j,t){
+add_pseudocovariates <- function(i,j,t){
   A[i,j] * sqrt(2) * sin(pi*j*t/200) + B[i,j] * sqrt(2) * cos(pi*j*t/200)
 }
 
-for(i in 1:nrow(ca_weather_processed))
+for(i in 1:nrow(ca_weather_processed_c1))
   for(j in 5:19) {{
-    ca_weather_processed[i,j]<- X(ca_weather_processed$id[i],(j-4),ca_weather_processed$time[i])
+    ca_weather_processed_c1[i,j]<- add_pseudocovariates(ca_weather_processed_c1$id[i], (j-4),ca_weather_processed_c1$Temperature.C[i])
   }}
 
-y <- ca_weather_df$log10precip
-covs <- ca_weather_processed |>
+
+covs1 <- ca_weather_processed_c1 |>
   dplyr::select(!c(Precipitation.mm))
 
-selection <- FLCM.select(
+selection1 <- FLCM.select(
   y,
-  covs
+  covs1
 )
 
-print(selection$selected)
+print("Amongst Uncorrelated Pseudocovariates:")
+print(selection1$selected)
+
+#### PART THREE: CORRELATED COVARIATES
+ca_weather_processed_c2 <- copy(ca_weather_processed) 
+rho <- 0.9
+
+add_corr_pseudocovariates <- function(a,b,Z1){
+  rnorm(1, rho*(Z1 - a)/b, 1 - rho^2)
+  }
+
+for(i in 1:nrow(ca_weather_processed))
+  for(j in 5:19) {{
+    ca_weather_processed_c2[i,j]<- add_corr_pseudocovariates(mean(ca_weather_processed_c2$Temperature.C), sd(ca_weather_processed_c2$Temperature.C),ca_weather_processed_c2$Temperature.C[i])
+  }}
+
+covs2 <- ca_weather_processed_c2 |>
+  dplyr::select(!c(Precipitation.mm))
+
+selection2 <- FLCM.select(
+  y,
+  covs2
+)
+print("Amongst Correlated Pseudocovariates:")
+print(selection2$selected)
+
+#### PART FOUR: DISPLAY RESULTS
 
 extract_flcm_coefs <- function(
   out,
@@ -184,20 +215,32 @@ extract_flcm_coefs <- function(
 
 # Extract curves (switch method = "mcp" for grMCP)
 df_coefs_mcp <- extract_flcm_coefs(
-  selection,
-  covs,
+  selection1,
+  covs1,
   method = "mcp",
   include_intercept = FALSE
 )
 
 df_coefs_scad <- extract_flcm_coefs(
-  selection,
-  covs,
+  selection1,
+  covs1,
   method = "scad",
   include_intercept = FALSE
 )
 
+df_coefs_mcp_corr <- extract_flcm_coefs(
+  selection2,
+  covs2,
+  method = "mcp",
+  include_intercept = FALSE
+)
 
+df_coefs_scad_corr <- extract_flcm_coefs(
+  selection2,
+  covs2,
+  method = "scad",
+  include_intercept = FALSE
+)
 
 # Option A: Plot all covariate curves in facets
 ggplot(df_coefs, aes(x = time, y = estimate)) +
@@ -212,9 +255,8 @@ ggplot(df_coefs, aes(x = time, y = estimate)) +
   theme_minimal()
 
 # Option B: Plot ONLY non-zero (selected) covariate curves
-df_selected <- subset(df_coefs, selected)
-
-ggplot(df_selected, aes(x = time, y = estimate)) +
+df_selected <- subset(df_coefs_mcp, selected)
+p1 <- ggplot(df_selected, aes(x = time, y = estimate)) +
   geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
   geom_line(linewidth = 1, color = "#d62728") +
   facet_wrap(~term, scales = "free_y") +
@@ -224,3 +266,41 @@ ggplot(df_selected, aes(x = time, y = estimate)) +
     y = expression(hat(beta)[j](t))
   ) +
   theme_minimal()
+
+df_selected <- subset(df_coefs_scad, selected)
+p2 <- ggplot(df_selected, aes(x = time, y = estimate)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+  geom_line(linewidth = 1, color = "#d62728") +
+  facet_wrap(~term, scales = "free_y") +
+  labs(
+    title = "Selected Functional Coefficients (grSCAD)",
+    x = "Time",
+    y = expression(hat(beta)[j](t))
+  ) +
+  theme_minimal()
+
+df_selected <- subset(df_coefs_mcp_corr, selected)
+p3 <- ggplot(df_selected, aes(x = time, y = estimate)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+  geom_line(linewidth = 1, color = "#d62728") +
+  facet_wrap(~term, scales = "free_y") +
+  labs(
+    title = "Selected Functional Coefficients (grSCAD)",
+    x = "Time",
+    y = expression(hat(beta)[j](t))
+  ) +
+  theme_minimal()
+
+df_selected <- subset(df_coefs_scad_corr, selected)
+p4 <- ggplot(df_selected, aes(x = time, y = estimate)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+  geom_line(linewidth = 1, color = "#d62728") +
+  facet_wrap(~term, scales = "free_y") +
+  labs(
+    title = "Selected Functional Coefficients (grSCAD)",
+    x = "Time",
+    y = expression(hat(beta)[j](t))
+  ) +
+  theme_minimal()
+
+gridExtra::grid.arrange(p1, p2, p3, p4, nrow=2)
