@@ -1,0 +1,302 @@
+\begin{thebibliography}{54}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL: }\fi
+
+\bibitem[{Breheny(2019)}]{breheny2019package}
+Breheny, P. (2019) Regularization paths for regression models with grouped
+  covariates.
+
+\bibitem[{Breheny and Huang(2015)}]{breheny2015group}
+Breheny, P. and Huang, J. (2015) Group descent algorithms for nonconvex
+  penalized linear and logistic regression models with grouped predictors.
+\newblock \textit{Statistics and computing}, \textbf{25}, 173--187.
+
+\bibitem[{Chen and Chen(2008)}]{chen2008extended}
+Chen, J. and Chen, Z. (2008) Extended bayesian information criteria for model
+  selection with large model spaces.
+\newblock \textit{Biometrika}, \textbf{95}, 759--771.
+
+\bibitem[{Chen et~al.(2016)Chen, Goldsmith and Ogden}]{chen2016variable}
+Chen, Y., Goldsmith, J. and Ogden, R.~T. (2016) Variable selection in
+  function-on-scalar regression.
+\newblock \textit{Stat}, \textbf{5}, 88--101.
+
+\bibitem[{Chiang et~al.(2001)Chiang, Rice and Wu}]{chiang2001smoothing}
+Chiang, C.-T., Rice, J.~A. and Wu, C.~O. (2001) Smoothing spline estimation for
+  varying coefficient models with repeatedly measured dependent variables.
+\newblock \textit{Journal of the American Statistical Association},
+  \textbf{96}, 605--619.
+
+\bibitem[{Clark and Longo(2019)}]{doi:10.1177/0020715219869976}
+Clark, T.~P. and Longo, S.~B. (2019) Examining the effect of economic
+  development, region, and time period on the fisheries footprints of nations
+  (1961–2010).
+\newblock \textit{International Journal of Comparative Sociology},
+  0020715219869976.
+\newblock \urlprefix\url{https://doi.org/10.1177/0020715219869976}.
+
+\bibitem[{Clark et~al.(2018)Clark, Longo, Clark and Jorgenson}]{clark2018socio}
+Clark, T.~P., Longo, S.~B., Clark, B. and Jorgenson, A.~K. (2018)
+  Socio-structural drivers, fisheries footprints, and seafood consumption: A
+  comparative international study, 1961-2012.
+\newblock \textit{Journal of rural studies}, \textbf{57}, 140--146.
+
+\bibitem[{Cohen and Garrett(2010)}]{cohen2010food}
+Cohen, M.~J. and Garrett, J.~L. (2010) The food price crisis and urban food
+  (in) security.
+\newblock \textit{Environment and Urbanization}, \textbf{22}, 467--482.
+
+\bibitem[{Davis(2002)}]{davis2002statistical}
+Davis, C.~S. (2002) \textit{Statistical methods for the analysis of repeated
+  measurements}.
+\newblock Springer Science \& Business Media.
+
+\bibitem[{Dietz and Jorgenson(2013)}]{dietz2013structural}
+Dietz, T. and Jorgenson, A. (2013) \textit{Structural human ecology: new essays
+  in risk, energy, and sustainability}.
+\newblock Washington State University Press.
+
+\bibitem[{Eubank et~al.(2004)Eubank, Huang, Maldonado, Wang, Wang and
+  Buchanan}]{eubank2004smoothing}
+Eubank, R., Huang, C., Maldonado, Y.~M., Wang, N., Wang, S. and Buchanan, R.
+  (2004) Smoothing spline estimation in varying-coefficient models.
+\newblock \textit{Journal of the Royal Statistical Society: Series B
+  (Statistical Methodology)}, \textbf{66}, 653--667.
+
+\bibitem[{Fan and Li(2001)}]{fan2001variable}
+Fan, J. and Li, R. (2001) Variable selection via nonconcave penalized
+  likelihood and its oracle properties.
+\newblock \textit{Journal of the American statistical Association},
+  \textbf{96}, 1348--1360.
+
+\bibitem[{Fan and Zhang(1999)}]{fan1999statistical}
+Fan, J. and Zhang, W. (1999) Statistical estimation in varying coefficient
+  models.
+\newblock \textit{Annals of Statistics}, 1491--1518.
+
+\bibitem[{Fan et~al.(2015)Fan, James, Radchenko et~al.}]{fan2015functional}
+Fan, Y., James, G.~M., Radchenko, P. et~al. (2015) Functional additive
+  regression.
+\newblock \textit{The Annals of Statistics}, \textbf{43}, 2296--2325.
+
+\bibitem[{{FAO}(2016)}]{FAO2016}
+{FAO} (2016) State of the world’s fisheries and aquaculture.
+
+\bibitem[{Gertheiss et~al.(2013)Gertheiss, Maity and
+  Staicu}]{gertheiss2013variable}
+Gertheiss, J., Maity, A. and Staicu, A.-M. (2013) Variable selection in
+  generalized functional linear models.
+\newblock \textit{Stat}, \textbf{2}, 86--101.
+
+\bibitem[{Goldsmith and Schwartz(2017)}]{goldsmith2017variable}
+Goldsmith, J. and Schwartz, J.~E. (2017) Variable selection in the functional
+  linear concurrent model.
+\newblock \textit{Statistics in medicine}, \textbf{36}, 2237--2250.
+
+\bibitem[{Happ and Greven(2018)}]{doi:10.1080/01621459.2016.1273115}
+Happ, C. and Greven, S. (2018) Multivariate functional principal component
+  analysis for data observed on different (dimensional) domains.
+\newblock \textit{Journal of the American Statistical Association},
+  \textbf{113}, 649--659.
+\newblock \urlprefix\url{https://doi.org/10.1080/01621459.2016.1273115}.
+
+\bibitem[{Hastie and Tibshirani(1993)}]{hastie1993varying}
+Hastie, T. and Tibshirani, R. (1993) Varying-coefficient models.
+\newblock \textit{Journal of the Royal Statistical Society. Series B
+  (Methodological)}, 757--796.
+
+\bibitem[{Hoover et~al.(1998)Hoover, Rice, Wu and
+  Yang}]{hoover1998nonparametric}
+Hoover, D.~R., Rice, J.~A., Wu, C.~O. and Yang, L.-P. (1998) Nonparametric
+  smoothing estimates of time-varying coefficient models with longitudinal
+  data.
+\newblock \textit{Biometrika}, \textbf{85}, 809--822.
+
+\bibitem[{Huang et~al.(2002)Huang, Wu and Zhou}]{huang2002varying}
+Huang, J.~Z., Wu, C.~O. and Zhou, L. (2002) Varying-coefficient models and
+  basis function approximations for the analysis of repeated measurements.
+\newblock \textit{Biometrika}, \textbf{89}, 111--128.
+
+\bibitem[{Huang et~al.(2004)Huang, Wu and Zhou}]{huang2004polynomial}
+--- (2004) Polynomial spline estimation and inference for varying coefficient
+  models with longitudinal data.
+\newblock \textit{Statistica Sinica}, 763--788.
+
+\bibitem[{Inan and Wang(2017)}]{inan2017pgee}
+Inan, G. and Wang, L. (2017) Pgee: An r package for analysis of longitudinal
+  data with high-dimensional covariates.
+\newblock \textit{The R Journal}, \textbf{9}, 393--402.
+
+\bibitem[{Jorgenson and Clark(2010)}]{jorgenson2010assessing}
+Jorgenson, A.~K. and Clark, B. (2010) Assessing the temporal stability of the
+  population/environment relationship in comparative perspective: a
+  cross-national panel study of carbon dioxide emissions, 1960--2005.
+\newblock \textit{Population and Environment}, \textbf{32}, 27--41.
+
+\bibitem[{Jorgenson et~al.(2005)Jorgenson, Rice and
+  Crowe}]{jorgenson2005unpacking}
+Jorgenson, A.~K., Rice, J. and Crowe, J. (2005) Unpacking the ecological
+  footprint of nations.
+\newblock \textit{International Journal of Comparative Sociology}, \textbf{46},
+  241--260.
+
+\bibitem[{Kauermann and Tutz(1999)}]{kauermann1999model}
+Kauermann, G. and Tutz, G. (1999) On model diagnostics using varying
+  coefficient models.
+\newblock \textit{Biometrika}, \textbf{86}, 119--128.
+
+\bibitem[{Kim et~al.(2018)Kim, Maity and Staicu}]{kim2016general}
+Kim, J., Maity, A. and Staicu, A.-M. (2018) Additive nonlinear functional
+  concurrent model.
+\newblock \textit{Statistics and Its Interface}, \textbf{11}, 669--685.
+
+\bibitem[{Kroodsma et~al.(2018)Kroodsma, Mayorga, Hochberg, Miller, Boerder,
+  Ferretti, Wilson, Bergman, White, Block et~al.}]{kroodsma2018tracking}
+Kroodsma, D.~A., Mayorga, J., Hochberg, T., Miller, N.~A., Boerder, K.,
+  Ferretti, F., Wilson, A., Bergman, B., White, T.~D., Block, B.~A. et~al.
+  (2018) Tracking the global footprint of fisheries.
+\newblock \textit{Science}, \textbf{359}, 904--908.
+
+\bibitem[{Li and Hsing(2010)}]{li2010uniform}
+Li, Y. and Hsing, T. (2010) Uniform convergence rates for nonparametric
+  regression and principal component analysis in functional/longitudinal data.
+\newblock \textit{The Annals of Statistics}, \textbf{38}, 3321--3351.
+
+\bibitem[{Liu et~al.(2017)Liu, Wang and Cao}]{liu2017estimating}
+Liu, B., Wang, L. and Cao, J. (2017) Estimating functional linear mixed-effects
+  regression models.
+\newblock \textit{Computational Statistics \& Data Analysis}, \textbf{106},
+  153--164.
+
+\bibitem[{Longo and Clark(2016)}]{longo2016ocean}
+Longo, S.~B. and Clark, B. (2016) An ocean of troubles: advancing marine
+  sociology.
+\newblock \textit{Social Problems}, \textbf{63}, 463--479.
+
+\bibitem[{Longo et~al.(2019)Longo, Clark, York and
+  Jorgenson}]{longo2019aquaculture}
+Longo, S.~B., Clark, B., York, R. and Jorgenson, A.~K. (2019) Aquaculture and
+  the displacement of fisheries captures.
+\newblock \textit{Conservation Biology}.
+
+\bibitem[{Maity(2017)}]{maity2017nonparametric}
+Maity, A. (2017) Nonparametric functional concurrent regression models.
+\newblock \textit{Wiley Interdisciplinary Reviews: Computational Statistics},
+  \textbf{9}, e1394.
+
+\bibitem[{Malfait and Ramsay(2003)}]{malfait2003historical}
+Malfait, N. and Ramsay, J.~O. (2003) The historical functional linear model.
+\newblock \textit{Canadian Journal of Statistics}, \textbf{31}, 115--128.
+
+\bibitem[{Mazumder et~al.(2011)Mazumder, Friedman and
+  Hastie}]{mazumder2011sparsenet}
+Mazumder, R., Friedman, J.~H. and Hastie, T. (2011) Sparsenet: Coordinate
+  descent with nonconvex penalties.
+\newblock \textit{Journal of the American Statistical Association},
+  \textbf{106}, 1125--1138.
+
+\bibitem[{Meier et~al.(2009)Meier, Van~de Geer, B{\"u}hlmann
+  et~al.}]{meier2009high}
+Meier, L., Van~de Geer, S., B{\"u}hlmann, P. et~al. (2009) High-dimensional
+  additive modeling.
+\newblock \textit{The Annals of Statistics}, \textbf{37}, 3779--3821.
+
+\bibitem[{Mercer(1909)}]{j1909xvi}
+Mercer, J. (1909) Functions of positive and negative type, and their connection
+  with the theory of integral equations.
+\newblock \textit{Phil. Trans. R. Soc. Lond. A}, \textbf{209}, 415--446.
+
+\bibitem[{Miller(2002)}]{miller2002subset}
+Miller, A. (2002) \textit{Subset selection in regression}.
+\newblock Chapman and Hall/CRC.
+
+\bibitem[{Ramsay and Silverman(2005)}]{Ramsay05functionaldata}
+Ramsay, J. and Silverman, B. (2005) Functional data analysis.
+
+\bibitem[{Satterthwaite et~al.(2010)Satterthwaite, McGranahan and
+  Tacoli}]{satterthwaite2010urbanization}
+Satterthwaite, D., McGranahan, G. and Tacoli, C. (2010) Urbanization and its
+  implications for food and farming.
+\newblock \textit{Philosophical transactions of the royal society B: biological
+  sciences}, \textbf{365}, 2809--2820.
+
+\bibitem[{Steffen et~al.(2011)Steffen, Persson, Deutsch, Zalasiewicz, Williams,
+  Richardson, Crumley, Crutzen, Folke, Gordon et~al.}]{steffen2011anthropocene}
+Steffen, W., Persson, {\AA}., Deutsch, L., Zalasiewicz, J., Williams, M.,
+  Richardson, K., Crumley, C., Crutzen, P., Folke, C., Gordon, L. et~al. (2011)
+  The anthropocene: From global change to planetary stewardship.
+\newblock \textit{Ambio}, \textbf{40}, 739.
+
+\bibitem[{Tibshirani(1996)}]{tibshirani1996regression}
+Tibshirani, R. (1996) Regression shrinkage and selection via the lasso.
+\newblock \textit{Journal of the Royal Statistical Society. Series B
+  (Methodological)}, 267--288.
+
+\bibitem[{Torres-Reyna(2007)}]{torres2007panel}
+Torres-Reyna, O. (2007) Panel data analysis fixed and random effects using
+  stata (v. 4.2).
+\newblock \textit{Data \& Statistical Services, Priceton University}.
+
+\bibitem[{Valderrama and Anderson(2010)}]{valderrama2010market}
+Valderrama, D. and Anderson, J.~L. (2010) Market interactions between
+  aquaculture and common-property fisheries: Recent evidence from the bristol
+  bay sockeye salmon fishery in alaska.
+\newblock \textit{Journal of Environmental Economics and Management},
+  \textbf{59}, 115--128.
+
+\bibitem[{Wang et~al.(2008)Wang, Li and Huang}]{wang2008variable}
+Wang, L., Li, H. and Huang, J.~Z. (2008) Variable selection in nonparametric
+  varying-coefficient models for analysis of repeated measurements.
+\newblock \textit{Journal of the American Statistical Association},
+  \textbf{103}, 1556--1569.
+
+\bibitem[{Wang et~al.(2012)Wang, Zhou and Qu}]{wang2012penalized}
+Wang, L., Zhou, J. and Qu, A. (2012) Penalized generalized estimating equations
+  for high-dimensional longitudinal data analysis.
+\newblock \textit{Biometrics}, \textbf{68}, 353--360.
+
+\bibitem[{{World Bank}(2007)}]{world2007}
+{World Bank} (2007) Changing the face of waters: the promise and challenge of
+  sustainable aquaculture.
+
+\bibitem[{Wu et~al.(1998)Wu, Chiang and Hoover}]{wu1998asymptotic}
+Wu, C.~O., Chiang, C.-T. and Hoover, D.~R. (1998) Asymptotic confidence regions
+  for kernel smoothing of a varying-coefficient model with longitudinal data.
+\newblock \textit{Journal of the American statistical Association},
+  \textbf{93}, 1388--1402.
+
+\bibitem[{Wu et~al.(2007)Wu, Boos and Stefanski}]{wu2007controlling}
+Wu, Y., Boos, D.~D. and Stefanski, L.~A. (2007) Controlling variable selection
+  by the addition of pseudovariables.
+\newblock \textit{Journal of the American Statistical Association},
+  \textbf{102}, 235--243.
+
+\bibitem[{Yao et~al.(2005)Yao, M{\"u}ller and Wang}]{yao2005functional2}
+Yao, F., M{\"u}ller, H.-G. and Wang, J.-L. (2005) Functional data analysis for
+  sparse longitudinal data.
+\newblock \textit{Journal of the American Statistical Association},
+  \textbf{100}, 577--590.
+
+\bibitem[{York et~al.(2003)York, Rosa, Dietz et~al.}]{york2003footprints}
+York, R., Rosa, E.~A., Dietz, T. et~al. (2003) Footprints on the earth: The
+  environmental consequences of modernity.
+\newblock \textit{American sociological review}, \textbf{68}, 279--300.
+
+\bibitem[{Yuan and Lin(2006)}]{yuan2006model}
+Yuan, M. and Lin, Y. (2006) Model selection and estimation in regression with
+  grouped variables.
+\newblock \textit{Journal of the Royal Statistical Society: Series B
+  (Statistical Methodology)}, \textbf{68}, 49--67.
+
+\bibitem[{Zhang(2010)}]{zhang2010nearly}
+Zhang, C.-H. (2010) Nearly unbiased variable selection under minimax concave
+  penalty.
+\newblock \textit{The Annals of statistics}, \textbf{38}, 894--942.
+
+\bibitem[{Zhang and Chen(2007)}]{zhang2007statistical}
+Zhang, J.-T. and Chen, J. (2007) Statistical inferences for functional data.
+\newblock \textit{The Annals of Statistics}, \textbf{35}, 1052--1079.
+
+\end{thebibliography}
