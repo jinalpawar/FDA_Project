@@ -492,7 +492,10 @@ $$
 ![](Images/canadian_results.png)
 
 :::{.notes}
+:::
 
+
+:::{.notes}
 Section 4: Calcium
 
 Calcium example:
