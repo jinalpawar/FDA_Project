@@ -1,8 +1,8 @@
 ---
 title: "Variable Selection in Functional Linear Concurrent Regression"
 author: 
-  - "Gianluca Fiorini"
-  - "Jinal Pawar"
+  - "Gianluca Fiorini,  "
+  - "  Jinal Pawar"
 date: "2026-12-11"
 format: 
   revealjs:
@@ -46,7 +46,7 @@ Advantages w.r.t. LASSO:
 SCAD vs MCP: MCP reduces penalization rate immediately and smoothly, whereas SCAD holds initial rate flat for a while (like LASSO) before reducing it towards 0. MCP tends to lead to more aggressive selection (tends to yeald sparser models faster as the penalty is increased)
 :::
 
-## Functional Linear Concurrent Regression (FLCR)
+## Functional Linear Concurrent Regression (FLCR) 1/2
 
 $$
 Y_i(t) = \sum_{j=1}^{p} Z_{ij}(t)\beta_j(t) + \epsilon_i(t)
@@ -62,45 +62,22 @@ $$
 
 4.  $\epsilon_{i}(.)$ *iid* copies of a *mean* $0$ stochastic process $\epsilon(.)$
 
+Assuming data are observed on a *fine, regular grid of points* $S=\{t_1, t_2, \dots, t_m\} \subset S = [0,T]$ and *no measurement error on the covariates*, we minimize:
+
+$$\text{SSE}(\beta) = \int r(t)^\text{T}r(t)\text{d}t + \sum_{j=1}^{p}\lambda_j\int \{L_j\beta_j(t)\}^2 \text{d}t, \quad r(t) = Y(t) - Z(t)\beta(t)$$
+
 
 :::{.notes}
 Linearity: value Y_i(t) is a linear combination of value of dependent variables at time t. 
-:::
 
-## Functional Linear Concurrent Regression (FLCR)
-
-$$
-Y_i(t) = \sum_{j=1}^{p} Z_{ij}(t)\beta_j(t) + \epsilon_i(t)
-$$
-
-
-
-**Potential extensions**:\
-
-1.  Sparsely observed data
-
-2.  Measurement error
-
-3.  Temporal dependence within functions
-
-## Estimation in FLCR 1/2
-Assuming data are observed on a *fine, regular grid of points* $S=\{t_1, t_2, \dots, t_m\} \subset S = [0,T]$ and *no measurement error*, the model
-
-$$Y(t) = Z(t)\beta(t)+\epsilon(t)$$
-Is estimated by minimizing w.r.t. $\beta$
-
-$$\text{SSE}(\beta) = \int r(t)^\text{T}r(t)\text{d}t + \sum_{j=1}^{p}\lambda_j\int \{L_j\beta_j(t)\}^2 \text{d}t$$
-Where $r(t) = Y(t) - Z(t)\beta(t)$.
-
-:::{.notes}
 $L_j$ is a generic penalty matrix. E.g., for $L_j = I$ you get a ridge-like penalty.
 :::
 
-## Estimation in FLCR 2/2
+## Functional Linear Concurrent Regression (FLCR) 2/2
 Given known basis functions ${\theta_{kj},k=1,2,\dots,k_j}$ for $j=1,2,\dots,p$, one can write
 
 $$\beta_j(t) = \sum_{k=1}^{k_j}b_{kj}\theta_{kj}(t)=\boldsymbol{\theta}_j(t)^\text{T}\textbf{b}_j$$
-And estimation amounts to minimizing the following w.r.t. the unknown $\textbf{b}_j$'s:
+And minimize w.r.t. the unknown $\textbf{b}_j$'s:
 
 $$
 \int (Y(t)-Z(t)\Theta(t)\textbf{b})^\text{T}(Y(t)-Z(t)\Theta(t)\textbf{b})\text{d}t + \textbf{b}^\text{T}\mathbb{R}\textbf{b}
@@ -140,6 +117,7 @@ Assuming the data are observed on a dense equispaced grid, the following equival
 $$
 \sum_{i=1}^n \sum_{l=1}^m [Y_i(t_l) - \sum_{j=1}^pZ_{ij}(t_l)\{\sum_{k=1}^{k_j}b_{kj}\theta_{kj}(t_l)\}]^2 + \lambda mn \sum_{j=1}^p(\textbf{b}_j^\text{T}\mathbb{K}_{\psi,j}\textbf{b}_j)^{1/2}
 $$
+
 
 ## Recognizing Group LASSO in Penalized Estimation 1/2
 Considering the Cholesky decomposition $\mathbb{K}_{\psi,j} = \mathbb{L}_{\psi,j}\mathbb{L}_{\psi,j}^\text{T}$ and denoting $\gamma_j=\mathbb{L}_{\psi,j}^\text{T}\textbf{b}_j$ the penalized sum of squared residuals can be reformulated as:
@@ -218,12 +196,6 @@ $$
 
 # Generalizations {.dark background-color="#0A2540"}
 
-## Limitations of the Selection Method
-:::{.incremental}
--  Does not allow account for correlation in the error process.
--  Assumes densely observed data observed without measurement error.
-:::
-
 ## Accounting for Covariance Structure during Variable Selection 1/3
 Assume the error process is of the form $\epsilon(t) = V(t) + w_t$, with $V(t)$ is a $0$ mean stochastic process with covariance kernel $G(s,t)$ and $w_t$ is white noise with variance $\sigma^2$. The covariance for $\epsilon(t)$ is:
 $$
@@ -250,7 +222,7 @@ However, in practice $\mathbb{\Sigma}_{m\times m}$ is **not** known
 
 ## Accounting for Covariance Structure during Variable Selection 3/3
 
-To estimate $\mathbb{\Sigma}_{m\times m}$ non-parametrically, given the true residuals $\epsilon(t_{ij}) = V(t_{ij}) + w_{ij}$, one could employ FPCA-based methods to obtain $\hat{\phi}_k(.)$'s, $\hat{\lambda}_k$'s, and $\hat{\sigma}^2$, then use the following estimator:
+To estimate $\mathbb{\Sigma}_{m\times m}$ non-parametrically, given the true errors $\epsilon(t_{ij}) = V(t_{ij}) + w_{ij}$, one could employ FPCA-based methods to obtain $\hat{\phi}_k(.)$'s, $\hat{\lambda}_k$'s, and $\hat{\sigma}^2$, then use the following estimator:
 $$
 \hat{\Sigma}(s,t)=\sum_{k=1}^K\hat{\lambda}_k\hat{\phi}_k(s)\hat{\phi}_k(t) + \hat{\sigma}^2I(s=t)
 $$
@@ -266,7 +238,7 @@ EBIC vs BIC: EBIC tends to select sparser models since it does not penalize only
 
 For the tuning parameter phi use 4 for SCAD and 3 for MCP as proposed by authors.
 
-Variables should be standardized befor performing variable seletion to assure all are penalized equally and remove influence of measurement units. Standardization through euclidean norm or FPCA methods. Authors use standardization based on euclidean norm. 
+Variables should be standardized before performing variable seletion to assure all are penalized equally and remove influence of measurement units. Standardization through euclidean norm or FPCA methods. Authors use standardization based on euclidean norm. 
 :::
 
 ## Handling Sparsely Observed Data and Measurement Noise
@@ -276,7 +248,7 @@ In sparse regimes we have responses $\{(Y_i(t_{ij}),t_{ij}), j=1,2,\dots,m_i\}$,
 Where $U_{ijk} = Z_k(t_{kij}) + e_{ijk}$, where $e_{ijk}$ is white noise with mean $0$ and variance $\sigma_k^2$\
 \
 
-Although the $m_i$ are small, if we assume $\bigcup_{i=1}^n \bigcup_{j=1}^{m_i} t_{ij}$ is dense over $[0,T]$, we can reconstruct original using FPCA-based methods. 
+Although the $m_i$ are small, if we assume $\bigcup_{i=1}^n \bigcup_{j=1}^{m_i} t_{ij}$ is dense over $[0,T]$, we can reconstruct the original curves using FPCA-based methods. 
 
 We then proceed as earlier using the reconstructed curves $\hat{Z}_{ik}=\hat{\mu}_k(t) + \sum_{s=1}^S\hat{\zeta}_{isk}\hat{\psi}_{sk}(t)$
 
