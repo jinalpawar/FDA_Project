@@ -18,8 +18,6 @@ format:
       data-background-color: "#0A2540"
 ---
 
-# Introduction {.dark background-color="#0A2540"}
-
 ## Outline of the Paper
 
 :::{.incremental}
