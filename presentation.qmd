@@ -16,11 +16,15 @@ format:
     # css: styles.css   # disabled: re-enable only if it still applies on top of the sea theme
     title-slide-attributes:
       data-background-color: "#0A2540"
+  pptx:
+    default-image-extension: eps
+filters: 
+  - parse-latex
 ---
 
-# Introduction {.dark background-color="#0A2540"}
 
-## Outline of the Paper
+
+## Outline of the Paper { .no-stretch}
 
 :::{.incremental}
 - **Motivation**\
@@ -266,64 +270,77 @@ One could also run multivariate FPCA rather than running FPCA on each predictor 
 # Implementation and Verification
 
 ## Simulated study - Setup
-:::{.incremental}
-- **Model**
+### Model
 $$Y_i(t)=\beta_0(t) +  \sum_{j=1}^{20}Z_{ij}(t)\beta_j(t)+\epsilon_i(t)$$
-- **Covariates**
+
+### Coefficients
+
+::::{.columns}
+
+:::{.column width="50%"}
 $$
-\beta_0(t) = 8\sin(\pi t/50) \newline
-\beta_1(t) = 5\sin(\pi t/100) \newline
-\beta_2(t) = 4\sin(\pi t/50) + 4\cos(\pi t/50) \newline
-\beta_3(t) = 25\exp(-t/20) \newline
-\beta_j(t) = 0 \space for \space j = 4, 5,..., 20
+\begin{align*}
+&\beta_0(t) = 8\sin(\pi t/50) \newline
+&\beta_1(t) = 5\sin(\pi t/100) \newline
+&\beta_2(t) = 4\sin(\pi t/50) + 4\cos(\pi t/50) \newline
+\end{align*}
 $$
-- **Error Process**
+:::
+
+:::{.column width="50%"}
+$$
+\begin{align*}
+&\beta_3(t) = 25\exp(-t/20) \newline
+&\beta_j(t) = 0 \space \text{for} \space j = 4, 5,..., 20
+\end{align*}
+$$
+:::
+::::
+
+### Error Process
 $$\epsilon_i(t) = \xi_{i1}\cos(t) + \xi_{i2}\sin(t) + \mathrm{\textit{N}}(0,1) \newline
 where \space \xi_{i1} \sim^{IID} \mathcal{N}(0, 0.5^2), \space \xi_{i2} \sim^{IID} \mathcal{N}(0, 0.75^2)$$
-:::
+
 
 :::{.notes}
 :::
 
 ## Simulated study - Setup
-:::{.incremental}
-- **Original Covariates**
-$$Z_{ij}(.) \sim ^{IID} Z_j(.)$$
+### Original Covariates
 $$
-Z_j(t) = a_j\sqrt{2}\sin(\pi jt/400) + b_j\sqrt{2}\cos(\pi jt/400) \newline 
-for \space j = 1, 2,..., 20 \newline
+Z_{ij}(.) \sim ^{IID} Z_j(.) \newline
+Z_j(t) = a_j\sqrt{2}\sin(\pi jt/400) + b_j\sqrt{2}\cos(\pi jt/400) \space
+\text{for} \space j = 1, 2,..., 20 \newline
 a_j \sim \mathcal{N}(50, 2^2), \space b_j \sim \mathcal{N}(50, 2^2)
 $$
 
-- **Observed with Error**
+### Observed with Error
 $$
-\mathrm{\textit{U}}_{ij}(t) = Z_{ij}(t) + \delta_j \newline
-where \space \delta_j \sim \mathcal{N}(0, 0.75^2)
+\mathrm{\textit{U}}_{ij}(t) = Z_{ij}(t) + \delta_j \space
+\text{where} \space \delta_j \sim \mathcal{N}(0, 0.75^2)
 $$
 
-- **Sample Size**
-$$\mathcal{n} \in {100, 200, 400}$$
-- **Preprocess**
+:::: {.columns}
+
+::: {.column width="50%"}
+### Sample Size
+- $$\mathcal{n} \in {100, 200, 400}$$
+:::
+
+::: {.column width="50%"}
+### Preprocess
 
 - FPCA
 - With and without prewhitening
 :::
+::::
 
 
-## Simulation results
-### False Positive Rate is higher for FLASSO
-
+## Simulation results without prewhitening
 :::{.incremental}
-```{=latex}
 
-\begin{landscape}
-\begin{table}
-\caption{\label{tab1} Comparison of selection percentages ($\%$) of different variables and average model size, without pre-whitening. }
-\centering
-\begin{adjustbox}{width=1.4\textwidth}
-\fontsize{60}{22}\selectfont
+```{=latex}
 \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
-\hline
 Sample Size            & Method & Var1 & Var2 & Var3 & Var4 & Var5 & Var6 & Var7 & Var8 & Var9 & Var10 & Var11 & Var12 & Var13 & Var14 & Var15 & Var16 & Var17 & Var18 & Var19 & Var20 & \begin{tabular}[c]{@{}c@{}}Avg Model\\      Size\end{tabular} \\ \hline
 \multirow{3}{*}{n=100} & FLASSO  & 100  & 100  & 100  & 16.4 & 18.4 & 16.6 & 10 & 14.4 & 15   & 15.6  & 17.2  & 15.2  & 13  & 14.2  & 17.8  & 16.4    & 15.4  & 16  & 14.4    & 13  & 5.59                                                         \\ \cline{2-23} 
                        & FSCAD   & 100  & 100  & 100  & 0.6  & 0.4  & 0.2  & 1.0  & 1.2  & 0.4  & 0.4   & 0.8   & 0.4   & 0.2   & 0.4   & .8     & 0.2   & 0.2   & 0.6   & 0     & 1     & 3.088                                                         \\ \cline{2-23} 
@@ -335,88 +352,139 @@ Sample Size            & Method & Var1 & Var2 & Var3 & Var4 & Var5 & Var6 & Var7
                        & FSCAD   & 100  & 100  & 100  & 0.4  & 0  & 0.2  & 0.4  & 0.4  & 0    & 0   & 0   & 0     & 0.4   & 0     & 0.2   & 0.2   & 0.2   & 0.2   & 0     & 0   & 3.026                                                          \\ \cline{2-23} 
                        & FMCP    & 100  & 100  & 100  & 0.4  & 0  & 0.2  & 0.4  & 0.2  & 0    & 0   & 0   & 0     & 0.4   & 0     & 0.2   & 0.2   & 0.2   & 0.2   & 0     & 0   & 3.024                                                          \\ \hline
 \end{tabular}
-\end{adjustbox}
-\end{table}
-\end{landscape}
 ```
-
-
-![](Images/simulated_results_1.png){fig-align="center"}
-
-- FLASSO has higher false positive selection rate. 
-- FSCAD & FMCP have 0.2-1% for non-prewhitened and 0% for prewhitened. \newline
 
 :::
 
 :::{.notes}
+- FLASSO has higher false positive selection rate. 
+- FSCAD & FMCP have 0.2-1% for non-prewhitened and 0% for prewhitened. \newline
 :::
 
 
-## Simulation results
-### FSCAD & FMCP offer better MC Mean Estimates
+## Simulation results with prewhitening
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+Sample Size            & Method & Var1 & Var2 & Var3 & Var4 & Var5 & Var6 & Var7 & Var8 & Var9 & Var10 & Var11 & Var12 & Var13 & Var14 & Var15 & Var16 & Var17 & Var18 & Var19 & Var20 & \begin{tabular}[c]{@{}c@{}}Avg Model\\      Size\end{tabular} \\ \hline
+\multirow{3}{*}{n=100} & FLASSO  & 100  & 100  & 100  & 6.2 & 7.8 & 7.6 & 6 & 7.8 & 6.4   & 6.6  & 7.4  & 5.8  & 5.4  & 6.4  & 6.4  & 7.4    & 4.8  & 6  & 6    & 6.2  & 4.112                                                         \\ \cline{2-23} 
+                       & FSCAD   & 100  & 100  & 100  & 0  & 0  & 0  & 0  & 0  & 0  & 0   & 0   & 0   & 0   & 0   & 0    & 0   & 0   & 0   & 0     & 0     & 3                                                         \\ \cline{2-23} 
+                       & FMCP    & 100  & 100  & 100  & 0  & 0  & 0  & 0  & 0  & 0  & 0   & 0   & 0   & 0   & 0   & 0    & 0   & 0   & 0   & 0     & 0     & 3                                                       \\ \hline
+\multirow{3}{*}{n=200} & FLASSO  & 100  & 100  & 100  & 5.8 & 3 & 6   & 4.4 & 5.2   & 4.8 & 5.6 & 4.2  & 7.6  & 4.4    & 4.8    & 3.2  & 3.4  & 2.8  & 5.6  & 4.4  & 16  & 3.932                                                         \\ \cline{2-23} 
+                       & FSCAD   & 100  & 100  & 100  & 0  & 0  & 0  & 0  & 0  & 0  & 0   & 0   & 0   & 0   & 0   & 0    & 0   & 0   & 0   & 0     & 0     & 3                                                      \\ \cline{2-23} 
+                       & FMCP   & 100  & 100  & 100  & 0  & 0  & 0  & 0  & 0  & 0  & 0   & 0   & 0   & 0   & 0   & 0    & 0   & 0   & 0   & 0     & 0     & 3                                                     \\ \hline
+\multirow{3}{*}{n=400} & FLASSO  & 100  & 100  & 100  & 4.2 & 2.6   & 4.6 & 3.8 & 3.6 & 3 & 2.6    & 3.4  & 5  & 5.2    & 5.4  & 3.6  & 3.4  & 3.4  & 4.6  & 4.8  & 29  & 3.922                                                         \\ \cline{2-23} 
+                       & FSCAD   & 100  & 100  & 100  & 0  & 0  & 0  & 0  & 0  & 0  & 0   & 0   & 0   & 0   & 0   & 0    & 0   & 0   & 0   & 0     & 0     & 3                                                           \\ \cline{2-23} 
+                       & FMCP    & 100  & 100  & 100  & 0  & 0  & 0  & 0  & 0  & 0  & 0   & 0   & 0   & 0   & 0   & 0    & 0   & 0   & 0   & 0     & 0     & 3                                                           \\ \hline
+\end{tabular}
 
-:::{.incremental}
-- Monte-Carlo Mean Estimates for $\beta_1, \space \beta_2, \space \beta_3$ over 500 replicates
+
+## Simulation results for Monte-carlo estimates
+Monte-Carlo Mean Estimates for $\beta_1, \space \beta_2, \space \beta_3$ over 500 replicates 
 
 :::: {.columns}
 
-::: {.column width="60%"}
-![](Images/simulated_results_2.png){fig-align="center"}
+::: {.column width="50%"}
+![](Images/beta1newp.png){fig-align="center" width="40%"}
 :::
 
-::: {.column width="40%"}
+::: {.column width="50%"}
+![](Images/beta2newp.png){fig-align="center" width="40%"}
+:::
 
-- FLASSO has higher basis
-- FSCAD & FMCP superimpose on true curve \newline
+::::
+
+:::: {.columns}
+::: {.column width="50%"}
+![](Images/beta3newp.png){fig-align="center" width="40%"}
 :::
 ::::
 
+
+:::{.notes}
+- FLASSO has higher basis
+- FSCAD & FMCP superimpose on true curve \newline
 :::
 
-## Simulation results
-### FSCAD & FMCP have lower absolute bias & MSE
 
-:::{.incremental}
-![](Images/simulated_results_3.png){fig-align="center"}
+## Simulation results for absolute bias and MSE
+```{=latex}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}
+Sample Size\end{tabular}} & \multirow{2}{*}{Method} & \multicolumn{2}{c|}{$\hat{\beta}_1(t)$} & \multicolumn{2}{c|}{$\hat{\beta}_2(t)$} & \multicolumn{2}{c|}{$\hat{\beta}_3(t)$} \\ \cline{3-8} 
+                                                                       &                         & Bias               & MSE                & Bias               & MSE                & Bias               & MSE                \\ \hline
+\multirow{3}{*}{n=100}                                                 & FLASSO                   & 0.083              & 0.033              & 0.092              & 0.048              & 0.112              & 0.191              \\ \cline{2-8} 
+                                                                       & FSCAD                    & 0.011              & 0.025              & 0.015              & 0.038              & 0.022              & 0.165              \\ \cline{2-8} 
+                                                                       & FMCP                     & 0.011              & 0.025              & 0.015              & 0.038              & 0.022              & 0.165              \\ \hline
+\multirow{3}{*}{n=200}                                                 & FLASSO                   & 0.061              & 0.017              & 0.069              & 0.024              & 0.092              & 0.109              \\ \cline{2-8} 
+                                                                       & FSCAD                    & 0.007              & 0.013              & 0.008              & 0.019              & 0.010              & 0.091              \\ \cline{2-8} 
+                                                                       & FMCP                     & 0.007              & 0.013              & 0.008              & 0.019              & 0.010              & 0.091              \\ \hline
+\multirow{3}{*}{n=400}                                                 & FLASSO                   & 0.047              & 0.009              & 0.051              & 0.013              & 0.070              & 0.063              \\ \cline{2-8} 
+                                                                       & FSCAD                    & 0.004              & 0.007              & 0.004              & 0.010              & 0.010              & 0.050              \\ \cline{2-8} 
+                                                                       & FMCP                     & 0.004              & 0.007              & 0.004              & 0.010              & 0.010              & 0.050              \\ \hline
+\end{tabular}
+```
 
+:::{.notes}
 - FSCAD & FMCP outperform FLASSO, with better results for higher sample size
 - Prewhitening adds marginal improvement
 :::
 
 ## Dietary Calcium Absorption study: Setup
-:::{.incremental}
-- Group of 188 patients aged between 35 to 45 are measured for:
-  - Dietary Calcium Absorption: *$Y(t)$*
-  - Dietary calcium intake denoised (with FPCA) : *$\hat{Z}_1(t)$*
-  - body mass index (BMI) denoised (with FPCA) : *$\hat{Z}_2(t)$*
-  - body surface area (BSA) denoised (with FPCA) : *$\hat{Z}_3(t)$*
 
-- Out of all covariates, we expect *$Z_1(t)$* to be associated with *$Y(t)$*
-- We add 15 pseudocovariates generated as follows:
+:::: {.columns}
+
+#### Variables
+::: {.column width="50%"}
+- Dietary Calcium Absorption: *$Y(t)$*
+- Dietary calcium intake : *$\hat{Z}_1(t)$*
+:::
+
+::: {.column width="50%"}
+- Body mass index (BMI) : *$\hat{Z}_2(t)$*
+- Body surface area (BSA) : *$\hat{Z}_3(t)$*
+:::
+
+::::
+
+#### Preprocess
+- *$\hat{Z}_1(t)$*, *$\hat{Z}_2(t)$* & *$\hat{Z}_3(t)$* are denoised with FPCA
+
+#### 15 Pseudocovariates
 $$Z_{ij}(.) \sim ^{IID} Z_j(.)$$
 $$
-Z_j(t) = a_j\sqrt{2}\sin(\pi(j-3)t/200) + b_j\sqrt{2}\cos(\pi(j-3)t/200) \newline 
-for \space j = 1, 2,..., 15 \newline
+Z_j(t) = a_j\sqrt{2}\sin(\pi(j-3)t/200) + b_j\sqrt{2}\cos(\pi(j-3)t/200) \space 
+\text{for} \space j = 1, 2,..., 15 \newline
 a_j \sim \mathcal{N}(0, 2^2), \space b_j \sim \mathcal{N}(0, 2^2)
 $$
 
+:::{.notes}
 - We repeat the experiment many times and observe which variables are selected by different methods
 :::
 
 ## Dietary Calcium Absorption study: Results
 ### FSCAD & FMCP outperform everone
 
-:::{.incremental}
 We use 4 variable selection methods: FSCAD, FMCP, BIC, Mallows *$C_p$* (linear model), Penalized Generalized Estimating Equation (PGEE) with both Independent and Autoregressive structures.
 
-![](Images/calcium_results_1.png){fig-align="center"}
+```{=latex}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Method & Var 1(Calcium Intake) & Var 2 (BSA) & Var 3(BMI) & Max Var (4-18) \\ \hline
+FSCAD    & 100                   & 0           & 0          & 0   \\ \hline
+FMCP     & 100                   & 0           & 0          & 0     \\ \hline
+BIC (LM)    & 100                   & 100           & 0          & 9     \\ \hline
+Cp (LM)    & 100                   & 100           & 2          & 33     \\ \hline
+PGEE (ind)    & 100                   & 0           & 100          & 31     \\ \hline
+ PGEE (AR-1)    & 100                   & 0           & 100         & 31     \\ \hline
+\end{tabular}
+
+```
+
+
+:::{.notes}
 
 - FSCAD & FMCP select correct variable and ignore pseudocovariates 100% of the iterations
 - BIC, *$C_p$* & PGEE exhibit high false positive rate
 - Selection of BSA or BMI is overselection as they were not found to be statistically signiﬁcant
-:::
-
-:::{.notes}
 This demonstrates that, when the underlying model is functional, the use of naive variable-selection methods using scalar regression techniques can lead to wrong inference as they do not account for the functional nature of the data.
 :::
 
@@ -426,17 +494,16 @@ This demonstrates that, when the underlying model is functional, the use of naiv
 We generate new covariates conditionally on ${Z}_1(t)$:
 
 $$
-Z_j(t) \sim \mathcal{N}(\rho\left\{ Z_1(t) -a \right\}/b, \space 1 - \rho^2) \newline
-for j = {4, 5, 6,...,18} \newline
+Z_j(t) \sim \mathcal{N}(\rho\left\{ Z_1(t) -a \right\}/b, \space 1 - \rho^2) \space
+\text{for} \space j = {4, 5, 6,...,18} \newline
 \rho = 0.9 \newline
 $$
 a & b are taken as scalar mean and standard deviation resp. of ${Z_{i1}(t), j = 1, 2,...,m_i}_{i=1}^{n}$
 
-## Results
+- ### Results
 
 - FMCP achieves very low false positive rate (<0.07%)
 - FSCAD false positive rate rises to 10.8%
-
 :::
 
 :::{.notes}
@@ -447,7 +514,7 @@ This illustrates that the FMCP method might be better suited to handle correlate
 
 ## Demonstration
 
-We chose Canadian Weather dataset for 37 stations, collected over years, and conducted variable selection with FSCAD and FMCP with uncorrelated and correlated pseudovariables.
+We chose Canadian Weather dataset for 35 stations, collected over years, and conducted variable selection with FSCAD and FMCP with uncorrelated and correlated pseudovariables.
 
 :::: {.columns}
 
@@ -470,8 +537,8 @@ We chose Canadian Weather dataset for 37 stations, collected over years, and con
 
 ### Experiment A:
 - 15 Pseudocovariates are generated by:
-$$ Z_j(t) = a_j\sqrt{2}\sin(\pi jt/200) + b_j\sqrt{2}\cos(\pi jt/200) \newline 
-for \space j = \left\{5, 6,...,19\right\} \newline
+$$ Z_j(t) = a_j\sqrt{2}\sin(\pi jt/200) + b_j\sqrt{2}\cos(\pi jt/200) \space 
+\text{for} \space j = \left\{5, 6,...,19\right\} \newline
 a_j \sim \mathcal{N}(0, 2^2), \space b_j \sim \mathcal{N}(0, 2^2)
  $$
 
@@ -479,9 +546,8 @@ a_j \sim \mathcal{N}(0, 2^2), \space b_j \sim \mathcal{N}(0, 2^2)
 
 - 15 Pseudocovariates correlated with Temperature variable are generated by:
 $$ Z_j(t) \sim \mathcal{N}(\rho\left\{ Z_1(t) -a \right\}/b, \space 1 - \rho^2) \space
-for \space j = \left\{5, 6,...,19\right\}\newline
-\rho = 0.9 \newline
-a = \frac{1}{N}\sum_{i=1}^{N}Z_{i1}(t), \quad b = (\frac{1}{N}\sum_{i=1}^{N}(Z_{i1}(t) - \bar{Z_1}(t))^2)^{1/2}
+\text{for} \space j = \left\{5, 6,...,19\right\}\newline
+\rho = 0.9, \space a = mean(Z_1(t)), \quad b = std(Z_1(t))
 $$
 :::
 
@@ -489,13 +555,222 @@ $$
 
 ### FSCAD & FMCP choose correct variable out of all covariates in all cases
 
-![](Images/canadian_results.png)
+![](Images/canadian_results.png){fig-align="center"}
 
 :::{.notes}
 :::
 
+# Real-data exploration
+
+## Fisheries Footprint Study
+
+### Goal
+- Identify relevant socio-economic drivers that influence fisheries footprint
+- Capture their time-varying effects
+
+### Dataset
+- Acquired from *World Bank, Fish StatJ of the United Nations Food and Agriculture Organization and the Ecological Footprint Network* 
+- Duration: 1970 and 2009 
+- 136 nations
+
+### Preprocessing
+- Log-scale transformed, FPCA, Prewhitened.
+
+## Fisheries Footprint Study
+
+### Covariates
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- agriculture value added
+- arable land hectares
+- exportsofgoodsandservicesofgdpn
+- FDI inﬂow
+- foodimportsofmerchandiseimprtst
+- manufacturing value pctGDP
+- population 15 64 pct
+- populationtotalsppoptotl
+- tractors
+- urban pop
+:::
+
+::: {.column width="50%"}
+- aquaculture production tons
+- arable land pct
+- fao livestock
+- foodexportsofmerchandiseexprtst
+- gdp pc 2010
+- meat consumption FAO
+- population density
+- services value growth pct
+- trade pct GDP
+- urban pop pct
+:::
+::::
+
+## Results
+
+### <span style="color:Indigo;">FMCP</span> & <span style="color:Indigo;">FSCAD</span> select same 2 covariates
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- agriculture value added
+- arable land hectares
+- exportsofgoodsandservicesofgdpn
+- FDI inﬂow
+- foodimportsofmerchandiseimprtst
+- manufacturing value pctGDP
+- population 15 64 pct
+- populationtotalsppoptotl
+- tractors
+- <span style="color:Indigo; font-weight: bold;">urban pop</span>
+:::
+
+::: {.column width="50%"}
+- aquaculture production tons
+- arable land pct
+- fao livestock
+- foodexportsofmerchandiseexprtst
+- <span style="color:Indigo; font-weight: bold;">gdp pc 2010</span>
+- meat consumption FAO
+- population density
+- services value growth pct
+- trade pct GDP
+- urban pop pct
+:::
+::::
+
+## Estimated linear concurrent effect of GDP per capita & Urban Population
+:::{.incremental}
+
+:::: {.columns} 
+::: {.column width="50%"}
+![](Images/scadgdp.png){fig-align="center"}
+:::
+
+:::{.column width="50%"}
+![](Images/scadurbanarxiv.png){fig-align="center"}
+:::
+
+::::
+
+- ### Why GDP?
+    - Associated with primary aspects of economic growth, consumer behaviour and trade
+
+- ### Why Urban Population?
+    - Urban population is a key market. A change here can influence food security, farming.
+
+- Countries with high GDP per capita and/or urban population (e.g. USA, Australia) have higher fisheries footprint
+:::
+
+
+##  Variable selection with lagging predictors: 1 year lag
+:::{.incremental}
+- ### FSCAD chose an additional variable
+
+  - urban pop
+  - gdp pc 2010
+  - services value growth pct
+:::
+
+##  Variable selection with lagging predictors: 3 year lag
+:::{.incremental}
+
+- ### FSCAD replaces one variable
+  - ~~urban pop~~ urban population lag
+  - gdp pc 2010
+
+- ### FMCP selects 2 more
+  - urban pop
+  - gdp pc 2010
+  - aquaculture production tons 
+  - services value growth pct lag
+:::
+
+## Future Scope
+
+- Non-linear applications via non-parametric models
+- Address possible heterogenity in covariates via interaction term
+
+
 
 :::{.notes}
+Section 5: Fisheries
+
+ﬁsheries footprint basically represents the coastal and marine area that
+is required to sustain the amount of seafood products that a nation consumes
+
+The goal of this study, therefore, is to identify the relevant socio-economic drivers such as
+levels of economic development, population size and transformations in food system dynamics
+that influence the fisheries footprint of nations over time and also to capture their time-varying
+effects. 
+
+Why functional regression: Generally panel data methods like ﬁxed effects or random-effects modelling are used for analysing such data where the effects of the covariates are taken to be constant. since we are interested in dynamic effects of the covariates, the functional linear concurrent model can be seen as a generalization of this approach with time-varying effects of predictors.
+
+Preprocessing: Large predictors are log-scale transformed and percentage ones arent. FPCA with PVE 95% is performed. Prewhitening is performed. 
+
+20 covariates
+
+Out of 20 covariates, the proposed FSCAD and FMCP method
+both identify GDP per capita and urban population as the two signiﬁcant predictors.
+
+We observe the net effect of GDP per capita on the ﬁsheries footprint to be positive and linear, although the magnitude of the effect has decreased over time.
+
+As urban population is the key market, it also plays a crucial role in the total seafood consump-
+tion of nations and therefore inﬂuences the ﬁsheries footprint. A change in urban population
+reﬂects urbanization and urbanization has important effects on food security and farming
+
+Here also we note that the net effect of urban population on the ﬁsheries footprint is positive, although the effect appears to be virtually constant with a very marginal decrease
+
+Here, it is important to note that the ﬁsheries footprint represents the metabolic potential of an
+ecosystem to reproduce itself ecologically. According to the Food and Agriculture Organization
+of the United Nations (Food and Agriculture Organization, 2016), about 58% of global ﬁsh
+stocks are currently fully exploited, and about 55% of ocean territory (conservatively) was
+subjected to industrial ﬁshing in the past year (Kroodsma et al., 2018). Thus, there is declining
+metabolic potential for the expansion of capture ﬁsheries, which probably helps to account for
+why variable effects were stronger in earlier, more ecologically productive decades
+
+they represent the primary indicators in
+economics, food consumption, population dynamics, trade, etc., which directly interact with a
+nation’s need for seafood and therefore should inﬂuence the ﬁsheries footprint. It is therefore
+not surprising that countries having high GDP per capita and/or high urban populations, e.g.
+the USA, Australia and Singapore, also have a high ﬁsheries footprint.
+
+It is very plausible that there might be country- or region-speciﬁc effects on the ﬁsheries footprint as
+revealed in the study by Clark and Longo (2019), and one might be interested in estimating these
+effects. The proposed variable-selection method for the functional linear concurrent model can
+be extended to handle such region-speciﬁc effects in its existing form
+
+We applied our variable-selection method with lagged predictors present along with the original predictors (with lag windows 1 and 3 years). We found that, for lag 1 year, the proposed FMCP and FSCAD methods select almost identical models with the FSCAD method selecting ‘services value growth pct’ as an additional variable. Considering a lag window of 3 years, the FSCAD method selects an urban population lag instead of urban population whereas the FMCP method additionally selects ‘aquaculture production tons’ and ‘services value growth pct lag’ as inﬂuential covariates. These results indicate that some of the predictors could have reverberating effects and a more general framework like the historical
+functional regression model (Malfait and Ramsay, 2003) might be more suitable to model past
+effects of covariates on the response at the current time poin
+
+Conclusion:
+
+We have shown that the problem can be addressed as a group lasso and their
+natural extensions the group SCAD or group MCP problem. We have used a prewhitening pro-
+cedure to take into account the temporal dependence within functions and, through numerical
+simulations, have illustrated that our proposed selection method with group SCAD or group
+MCP penalty can select the true underlying variables with high accuracy and has minuscule
+false positive and false negative rate even when data are observed sparsely, are contaminated
+with measurement error and the error process is highly non-stationary.
+
+Future scope:
+In real data, the
+dynamic effects of the predictors might always not be linear. In future, we would like to extend our
+variable-selection method to a non-parametric functional concurrent regression model (Maity,
+2017), which is a more general and ﬂexible model to capture complex relationships between the
+response and covariates.
+
+In developing our method we assumed that the covariates are independent and identically
+distributed. In many cases this might not be a reasonable assumption. The
+heterogeneity among the subjects can be addressed by using the interaction effect of covariates
+with regions, which can be clustered on the basis of the level of afﬂuence.
+
+
+
 Section 4: Calcium
 
 Calcium example:
@@ -538,40 +813,4 @@ FMCP false positive rate 0.07%, FSCAD increases to 10%
 This illustrates that the FMCP method might be better suited to handle
 correlated predictors.
 
-
-Section 3: Simulation
-1. Setup:
-Model
-Coefficients
-Pseudo coeff: last 17
-Original covariates
-Error
-3 sample sizes 100, 200, 400
-Each sample size: 500 generated data sets
-
-Preprocess with FPCA, PVE=99%
-Carry out with and w/o prewhitening
-Expectation: FLASSO will have higher false positive
-
-Evaluation 1:
-Result:
-FLASSO has high false positive
-SCAD & MCP: 0.2-1% for nonprewhitened, 0% for prewhitened
-
-Illustrates benefits of prewhitening + SCAD MCP over LASSO
-
-Evaluation 2:
-To check accuracy of estimates
-plot three main covariates with their MC mean estimate with 95% conf interval for 500 replicates
-LASSO has higher bias, as expected since LASSO has higher bias when coeff is large
-SCAD and MCP have identical acc and variability and superimpose on true curve
-
-Evaluation 3:
-MC MSE and MC absolute bias averaged for 100 points
-MSE appears to be converging to 0 as sample szie increases for all methods indicating consistency in estimators
-SCAD, MCP outperform LASSO, with better performance for higher sample size
-
-
-
-Expand on Fisheries
 :::

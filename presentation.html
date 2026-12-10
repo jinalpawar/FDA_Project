@@ -152,12 +152,7 @@ Jinal Pawar
 
   <p class="date">2026-12-11</p>
 </section>
-<section>
-<section id="introduction" class="title-slide slide level1 dark center" data-background-color="#0A2540">
-<h1>Introduction</h1>
-
-</section>
-<section id="outline-of-the-paper" class="slide level2">
+<section id="outline-of-the-paper" class="slide level2 no-stretch">
 <h2>Outline of the Paper</h2>
 <ul>
 <li class="fragment"><p><strong>Motivation</strong><br>
@@ -222,7 +217,7 @@ Y_i(t) = \sum_{j=1}^{p} Z_{ij}(t)\beta_j(t) + \epsilon_i(t)
 \int (Y(t)-Z(t)\Theta(t)\textbf{b})^\text{T}(Y(t)-Z(t)\Theta(t)\textbf{b})\text{d}t + \textbf{b}^\text{T}\mathbb{R}\textbf{b}
 \]</span></p>
 <p>With penalty matrix <span class="math inline">\(\mathbb{R} = \text{diag}(\mathbb{R}_1, \mathbb{R}_2, \dots, \mathbb{R}_3)\)</span>, where <span class="math inline">\(\mathbb{R}_j=\lambda_j\textbf{b}^\text{T}(\int \theta_j(t)\theta_j(t)^\text{T}\text{d}t)\textbf{b}_j\)</span></p>
-</section></section>
+</section>
 <section>
 <section id="variable-selection" class="title-slide slide level1 dark center" data-background-color="#0A2540">
 <h1>Variable Selection</h1>
@@ -437,18 +432,29 @@ P_{\text{MCP}, \lambda, \phi}(\|\gamma_j\|_2) =
 </section>
 <section id="simulated-study---setup" class="slide level2">
 <h2>Simulated study - Setup</h2>
-<ul>
-<li class="fragment"><strong>Model</strong> <span class="math display">\[Y_i(t)=\beta_0(t) +  \sum_{j=1}^{20}Z_{ij}(t)\beta_j(t)+\epsilon_i(t)\]</span></li>
-<li class="fragment"><strong>Covariates</strong> <span class="math display">\[
-\beta_0(t) = 8\sin(\pi t/50) \newline
-\beta_1(t) = 5\sin(\pi t/100) \newline
-\beta_2(t) = 4\sin(\pi t/50) + 4\cos(\pi t/50) \newline
-\beta_3(t) = 25\exp(-t/20) \newline
-\beta_j(t) = 0 \space for \space j = 4, 5,..., 20
-\]</span></li>
-<li class="fragment"><strong>Error Process</strong> <span class="math display">\[\epsilon_i(t) = \xi_{i1}\cos(t) + \xi_{i2}\sin(t) + \mathrm{\textit{N}}(0,1) \newline
-where \space \xi_{i1} \sim^{IID} \mathcal{N}(0, 0.5^2), \space \xi_{i2} \sim^{IID} \mathcal{N}(0, 0.75^2)\]</span></li>
-</ul>
+<h3 id="model">Model</h3>
+<p><span class="math display">\[Y_i(t)=\beta_0(t) +  \sum_{j=1}^{20}Z_{ij}(t)\beta_j(t)+\epsilon_i(t)\]</span></p>
+<h3 id="coefficients">Coefficients</h3>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><span class="math display">\[
+\begin{align*}
+&amp;\beta_0(t) = 8\sin(\pi t/50) \newline
+&amp;\beta_1(t) = 5\sin(\pi t/100) \newline
+&amp;\beta_2(t) = 4\sin(\pi t/50) + 4\cos(\pi t/50) \newline
+\end{align*}
+\]</span></p>
+</div><div class="column" style="width:50%;">
+<p><span class="math display">\[
+\begin{align*}
+&amp;\beta_3(t) = 25\exp(-t/20) \newline
+&amp;\beta_j(t) = 0 \space \text{for} \space j = 4, 5,..., 20
+\end{align*}
+\]</span></p>
+</div></div>
+<h3 id="error-process">Error Process</h3>
+<p><span class="math display">\[\epsilon_i(t) = \xi_{i1}\cos(t) + \xi_{i2}\sin(t) + \mathrm{\textit{N}}(0,1) \newline
+where \space \xi_{i1} \sim^{IID} \mathcal{N}(0, 0.5^2), \space \xi_{i2} \sim^{IID} \mathcal{N}(0, 0.75^2)\]</span></p>
 <aside class="notes">
 
 <style type="text/css">
@@ -465,32 +471,299 @@ where \space \xi_{i1} \sim^{IID} \mathcal{N}(0, 0.5^2), \space \xi_{i2} \sim^{II
 </section>
 <section id="simulated-study---setup-1" class="slide level2">
 <h2>Simulated study - Setup</h2>
-<ul>
-<li class="fragment"><p><strong>Original Covariates</strong> <span class="math display">\[Z_{ij}(.) \sim ^{IID} Z_j(.)\]</span> <span class="math display">\[
-Z_j(t) = a_j\sqrt{2}\sin(\pi jt/400) + b_j\sqrt{2}\cos(\pi jt/400) \newline
-for \space j = 1, 2,..., 20 \newline
+<h3 id="original-covariates">Original Covariates</h3>
+<p><span class="math display">\[
+Z_{ij}(.) \sim ^{IID} Z_j(.) \newline
+Z_j(t) = a_j\sqrt{2}\sin(\pi jt/400) + b_j\sqrt{2}\cos(\pi jt/400) \space
+\text{for} \space j = 1, 2,..., 20 \newline
 a_j \sim \mathcal{N}(50, 2^2), \space b_j \sim \mathcal{N}(50, 2^2)
-\]</span></p></li>
-<li class="fragment"><p><strong>Observed with Error</strong> <span class="math display">\[
-\mathrm{\textit{U}}_{ij}(t) = Z_{ij}(t) + \delta_j \newline
-where \space \delta_j \sim \mathcal{N}(0, 0.75^2)
-\]</span></p></li>
-<li class="fragment"><p><strong>Sample Size</strong> <span class="math display">\[\mathcal{n} \in {100, 200, 400}\]</span></p></li>
-<li class="fragment"><p><strong>Preprocess</strong></p></li>
-<li class="fragment"><p>FPCA</p></li>
-<li class="fragment"><p>With and without prewhitening</p></li>
+\]</span></p>
+<h3 id="observed-with-error">Observed with Error</h3>
+<p><span class="math display">\[
+\mathrm{\textit{U}}_{ij}(t) = Z_{ij}(t) + \delta_j \space
+\text{where} \space \delta_j \sim \mathcal{N}(0, 0.75^2)
+\]</span></p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="sample-size">Sample Size</h3>
+<ul>
+<li><span class="math display">\[\mathcal{n} \in {100, 200, 400}\]</span></li>
 </ul>
+</div><div class="column" style="width:50%;">
+<h3 id="preprocess">Preprocess</h3>
+<ul>
+<li>FPCA</li>
+<li>With and without prewhitening</li>
+</ul>
+</div></div>
 </section>
-<section id="simulation-results" class="slide level2">
-<h2>Simulation results</h2>
-<h3 id="false-positive-rate-is-higher-for-flasso">False Positive Rate is higher for FLASSO</h3>
-
-<img data-src="Images/simulated_results_1.png" class="quarto-figure quarto-figure-center r-stretch"><ul>
-<li class="fragment">FLASSO has higher false positive selection rate.</li>
-<li class="fragment">FSCAD &amp; FMCP have 0.2-1% for non-prewhitened and 0% for prewhitened. </li>
-</ul>
+<section id="simulation-results-without-prewhitening" class="slide level2">
+<h2>Simulation results without prewhitening</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Sample Size</th>
+<th style="text-align: center;">Method</th>
+<th style="text-align: center;">Var1</th>
+<th style="text-align: center;">Var2</th>
+<th style="text-align: center;">Var3</th>
+<th style="text-align: center;">Var4</th>
+<th style="text-align: center;">Var5</th>
+<th style="text-align: center;">Var6</th>
+<th style="text-align: center;">Var7</th>
+<th style="text-align: center;">Var8</th>
+<th style="text-align: center;">Var9</th>
+<th style="text-align: center;">Var10</th>
+<th style="text-align: center;">Var11</th>
+<th style="text-align: center;">Var12</th>
+<th style="text-align: center;">Var13</th>
+<th style="text-align: center;">Var14</th>
+<th style="text-align: center;">Var15</th>
+<th style="text-align: center;">Var16</th>
+<th style="text-align: center;">Var17</th>
+<th style="text-align: center;">Var18</th>
+<th style="text-align: center;">Var19</th>
+<th style="text-align: center;">Var20</th>
+<th style="text-align: center;"><table class="caption-top">
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Avg Model</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Size</td>
+</tr>
+</tbody>
+</table></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td rowspan="3" style="text-align: center;">n=100</td>
+<td style="text-align: center;">FLASSO</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">16.4</td>
+<td style="text-align: center;">18.4</td>
+<td style="text-align: center;">16.6</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">14.4</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">15.6</td>
+<td style="text-align: center;">17.2</td>
+<td style="text-align: center;">15.2</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">14.2</td>
+<td style="text-align: center;">17.8</td>
+<td style="text-align: center;">16.4</td>
+<td style="text-align: center;">15.4</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">14.4</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">5.59</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">FSCAD</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">1.0</td>
+<td style="text-align: center;">1.2</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.8</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">.8</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3.088</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">FMCP</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">1.0</td>
+<td style="text-align: center;">1.0</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3.076</td>
+</tr>
+<tr class="even">
+<td rowspan="3" style="text-align: center;">n=200</td>
+<td style="text-align: center;">FLASSO</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">15.8</td>
+<td style="text-align: center;">14.6</td>
+<td style="text-align: center;">16.8</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">13.4</td>
+<td style="text-align: center;">15.4</td>
+<td style="text-align: center;">11.6</td>
+<td style="text-align: center;">14.2</td>
+<td style="text-align: center;">14.8</td>
+<td style="text-align: center;">14.4</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">14.4</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">11.2</td>
+<td style="text-align: center;">14.6</td>
+<td style="text-align: center;">10.8</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">5.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">FSCAD</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.8</td>
+<td style="text-align: center;">0.8</td>
+<td style="text-align: center;">1.2</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.8</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3.092</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">FMCP</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">0.8</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.8</td>
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.8</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.8</td>
+<td style="text-align: center;">3.08</td>
+</tr>
+<tr class="odd">
+<td rowspan="3" style="text-align: center;">n=400</td>
+<td style="text-align: center;">FLASSO</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">13.8</td>
+<td style="text-align: center;">13.4</td>
+<td style="text-align: center;">14.8</td>
+<td style="text-align: center;">11.2</td>
+<td style="text-align: center;">12.6</td>
+<td style="text-align: center;">12.8</td>
+<td style="text-align: center;">10.8</td>
+<td style="text-align: center;">13.4</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">12.4</td>
+<td style="text-align: center;">12.4</td>
+<td style="text-align: center;">15.2</td>
+<td style="text-align: center;">11.2</td>
+<td style="text-align: center;">12.8</td>
+<td style="text-align: center;">13.2</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">13.6</td>
+<td style="text-align: center;">5.176</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">FSCAD</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3.026</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">FMCP</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3.024</td>
+</tr>
+</tbody>
+</table>
 <aside class="notes">
-
+<ul>
+<li>FLASSO has higher false positive selection rate.</li>
+<li>FSCAD &amp; FMCP have 0.2-1% for non-prewhitened and 0% for prewhitened. <br>
+</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -503,66 +776,549 @@ where \space \delta_j \sim \mathcal{N}(0, 0.75^2)
           display:block!important;
       }</style></aside>
 </section>
-<section id="simulation-results-1" class="slide level2">
-<h2>Simulation results</h2>
-<h3 id="fscad-fmcp-offer-better-mc-mean-estimates">FSCAD &amp; FMCP offer better MC Mean Estimates</h3>
-<ul>
-<li class="fragment">Monte-Carlo Mean Estimates for <span class="math inline">\(\beta_1, \space \beta_2, \space \beta_3\)</span> over 500 replicates</li>
-</ul>
+<section id="simulation-results-with-prewhitening" class="slide level2">
+<h2>Simulation results with prewhitening</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Sample Size</th>
+<th style="text-align: center;">Method</th>
+<th style="text-align: center;">Var1</th>
+<th style="text-align: center;">Var2</th>
+<th style="text-align: center;">Var3</th>
+<th style="text-align: center;">Var4</th>
+<th style="text-align: center;">Var5</th>
+<th style="text-align: center;">Var6</th>
+<th style="text-align: center;">Var7</th>
+<th style="text-align: center;">Var8</th>
+<th style="text-align: center;">Var9</th>
+<th style="text-align: center;">Var10</th>
+<th style="text-align: center;">Var11</th>
+<th style="text-align: center;">Var12</th>
+<th style="text-align: center;">Var13</th>
+<th style="text-align: center;">Var14</th>
+<th style="text-align: center;">Var15</th>
+<th style="text-align: center;">Var16</th>
+<th style="text-align: center;">Var17</th>
+<th style="text-align: center;">Var18</th>
+<th style="text-align: center;">Var19</th>
+<th style="text-align: center;">Var20</th>
+<th style="text-align: center;"><table class="caption-top">
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Avg Model</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Size</td>
+</tr>
+</tbody>
+</table></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td rowspan="3" style="text-align: center;">n=100</td>
+<td style="text-align: center;">FLASSO</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">6.2</td>
+<td style="text-align: center;">7.8</td>
+<td style="text-align: center;">7.6</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">7.8</td>
+<td style="text-align: center;">6.4</td>
+<td style="text-align: center;">6.6</td>
+<td style="text-align: center;">7.4</td>
+<td style="text-align: center;">5.8</td>
+<td style="text-align: center;">5.4</td>
+<td style="text-align: center;">6.4</td>
+<td style="text-align: center;">6.4</td>
+<td style="text-align: center;">7.4</td>
+<td style="text-align: center;">4.8</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">6.2</td>
+<td style="text-align: center;">4.112</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">FSCAD</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">FMCP</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="even">
+<td rowspan="3" style="text-align: center;">n=200</td>
+<td style="text-align: center;">FLASSO</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">5.8</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">4.4</td>
+<td style="text-align: center;">5.2</td>
+<td style="text-align: center;">4.8</td>
+<td style="text-align: center;">5.6</td>
+<td style="text-align: center;">4.2</td>
+<td style="text-align: center;">7.6</td>
+<td style="text-align: center;">4.4</td>
+<td style="text-align: center;">4.8</td>
+<td style="text-align: center;">3.2</td>
+<td style="text-align: center;">3.4</td>
+<td style="text-align: center;">2.8</td>
+<td style="text-align: center;">5.6</td>
+<td style="text-align: center;">4.4</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">3.932</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">FSCAD</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">FMCP</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="odd">
+<td rowspan="3" style="text-align: center;">n=400</td>
+<td style="text-align: center;">FLASSO</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">4.2</td>
+<td style="text-align: center;">2.6</td>
+<td style="text-align: center;">4.6</td>
+<td style="text-align: center;">3.8</td>
+<td style="text-align: center;">3.6</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2.6</td>
+<td style="text-align: center;">3.4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5.2</td>
+<td style="text-align: center;">5.4</td>
+<td style="text-align: center;">3.6</td>
+<td style="text-align: center;">3.4</td>
+<td style="text-align: center;">3.4</td>
+<td style="text-align: center;">4.6</td>
+<td style="text-align: center;">4.8</td>
+<td style="text-align: center;">29</td>
+<td style="text-align: center;">3.922</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">FSCAD</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">FMCP</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="simulation-results-for-monte-carlo-estimates" class="slide level2">
+<h2>Simulation results for Monte-carlo estimates</h2>
+<p>Monte-Carlo Mean Estimates for <span class="math inline">\(\beta_1, \space \beta_2, \space \beta_3\)</span> over 500 replicates</p>
 <div class="columns">
-<div class="column" style="width:60%;">
+<div class="column" style="width:50%;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="Images/simulated_results_2.png" class="quarto-figure quarto-figure-center"></p>
+<p><img data-src="Images/beta1newp.png" class="quarto-figure quarto-figure-center" style="width:40.0%"></p>
 </figure>
 </div>
-</div><div class="column" style="width:40%;">
-<ul>
-<li class="fragment">FLASSO has higher basis</li>
-<li class="fragment">FSCAD &amp; FMCP superimpose on true curve </li>
-</ul>
+</div><div class="column" style="width:50%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="Images/beta2newp.png" class="quarto-figure quarto-figure-center" style="width:40.0%"></p>
+</figure>
+</div>
 </div></div>
-</section>
-<section id="simulation-results-2" class="slide level2">
-<h2>Simulation results</h2>
-<h3 id="fscad-fmcp-have-lower-absolute-bias-mse">FSCAD &amp; FMCP have lower absolute bias &amp; MSE</h3>
-
-<img data-src="Images/simulated_results_3.png" class="quarto-figure quarto-figure-center r-stretch"><ul>
-<li class="fragment">FSCAD &amp; FMCP outperform FLASSO, with better results for higher sample size</li>
-<li class="fragment">Prewhitening adds marginal improvement</li>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="Images/beta3newp.png" class="quarto-figure quarto-figure-center" style="width:40.0%"></p>
+</figure>
+</div>
+</div></div>
+<aside class="notes">
+<ul>
+<li>FLASSO has higher basis</li>
+<li>FSCAD &amp; FMCP superimpose on true curve <br>
+</li>
 </ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="simulation-results-for-absolute-bias-and-mse" class="slide level2">
+<h2>Simulation results for absolute bias and MSE</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><table class="caption-top">
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Sample Size</td>
+</tr>
+</tbody>
+</table></th>
+<th style="text-align: center;">Method</th>
+<th colspan="2" style="text-align: center;"><span class="math inline">\(\hat{\beta}_1(t)\)</span></th>
+<th colspan="2" style="text-align: center;"><span class="math inline">\(\hat{\beta}_2(t)\)</span></th>
+<th colspan="2" style="text-align: center;"><span class="math inline">\(\hat{\beta}_3(t)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span>3-8</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Bias</td>
+<td style="text-align: center;">MSE</td>
+<td style="text-align: center;">Bias</td>
+<td style="text-align: center;">MSE</td>
+<td style="text-align: center;">Bias</td>
+<td style="text-align: center;">MSE</td>
+</tr>
+<tr class="even">
+<td rowspan="3" style="text-align: center;">n=100</td>
+<td style="text-align: center;">FLASSO</td>
+<td style="text-align: center;">0.083</td>
+<td style="text-align: center;">0.033</td>
+<td style="text-align: center;">0.092</td>
+<td style="text-align: center;">0.048</td>
+<td style="text-align: center;">0.112</td>
+<td style="text-align: center;">0.191</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">FSCAD</td>
+<td style="text-align: center;">0.011</td>
+<td style="text-align: center;">0.025</td>
+<td style="text-align: center;">0.015</td>
+<td style="text-align: center;">0.038</td>
+<td style="text-align: center;">0.022</td>
+<td style="text-align: center;">0.165</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">FMCP</td>
+<td style="text-align: center;">0.011</td>
+<td style="text-align: center;">0.025</td>
+<td style="text-align: center;">0.015</td>
+<td style="text-align: center;">0.038</td>
+<td style="text-align: center;">0.022</td>
+<td style="text-align: center;">0.165</td>
+</tr>
+<tr class="odd">
+<td rowspan="3" style="text-align: center;">n=200</td>
+<td style="text-align: center;">FLASSO</td>
+<td style="text-align: center;">0.061</td>
+<td style="text-align: center;">0.017</td>
+<td style="text-align: center;">0.069</td>
+<td style="text-align: center;">0.024</td>
+<td style="text-align: center;">0.092</td>
+<td style="text-align: center;">0.109</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">FSCAD</td>
+<td style="text-align: center;">0.007</td>
+<td style="text-align: center;">0.013</td>
+<td style="text-align: center;">0.008</td>
+<td style="text-align: center;">0.019</td>
+<td style="text-align: center;">0.010</td>
+<td style="text-align: center;">0.091</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">FMCP</td>
+<td style="text-align: center;">0.007</td>
+<td style="text-align: center;">0.013</td>
+<td style="text-align: center;">0.008</td>
+<td style="text-align: center;">0.019</td>
+<td style="text-align: center;">0.010</td>
+<td style="text-align: center;">0.091</td>
+</tr>
+<tr class="even">
+<td rowspan="3" style="text-align: center;">n=400</td>
+<td style="text-align: center;">FLASSO</td>
+<td style="text-align: center;">0.047</td>
+<td style="text-align: center;">0.009</td>
+<td style="text-align: center;">0.051</td>
+<td style="text-align: center;">0.013</td>
+<td style="text-align: center;">0.070</td>
+<td style="text-align: center;">0.063</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">FSCAD</td>
+<td style="text-align: center;">0.004</td>
+<td style="text-align: center;">0.007</td>
+<td style="text-align: center;">0.004</td>
+<td style="text-align: center;">0.010</td>
+<td style="text-align: center;">0.010</td>
+<td style="text-align: center;">0.050</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">FMCP</td>
+<td style="text-align: center;">0.004</td>
+<td style="text-align: center;">0.007</td>
+<td style="text-align: center;">0.004</td>
+<td style="text-align: center;">0.010</td>
+<td style="text-align: center;">0.010</td>
+<td style="text-align: center;">0.050</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<ul>
+<li>FSCAD &amp; FMCP outperform FLASSO, with better results for higher sample size</li>
+<li>Prewhitening adds marginal improvement</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="dietary-calcium-absorption-study-setup" class="slide level2">
 <h2>Dietary Calcium Absorption study: Setup</h2>
+<div class="columns">
+<h4 id="variables">Variables</h4>
+<div class="column" style="width:50%;">
 <ul>
-<li class="fragment"><p>Group of 188 patients aged between 35 to 45 are measured for:</p>
-<ul>
-<li class="fragment">Dietary Calcium Absorption: <em><span class="math inline">\(Y(t)\)</span></em></li>
-<li class="fragment">Dietary calcium intake denoised (with FPCA) : <em><span class="math inline">\(\hat{Z}_1(t)\)</span></em></li>
-<li class="fragment">body mass index (BMI) denoised (with FPCA) : <em><span class="math inline">\(\hat{Z}_2(t)\)</span></em></li>
-<li class="fragment">body surface area (BSA) denoised (with FPCA) : <em><span class="math inline">\(\hat{Z}_3(t)\)</span></em></li>
-</ul></li>
-<li class="fragment"><p>Out of all covariates, we expect <em><span class="math inline">\(Z_1(t)\)</span></em> to be associated with <em><span class="math inline">\(Y(t)\)</span></em></p></li>
-<li class="fragment"><p>We add 15 pseudocovariates generated as follows: <span class="math display">\[Z_{ij}(.) \sim ^{IID} Z_j(.)\]</span> <span class="math display">\[
-Z_j(t) = a_j\sqrt{2}\sin(\pi(j-3)t/200) + b_j\sqrt{2}\cos(\pi(j-3)t/200) \newline
-for \space j = 1, 2,..., 15 \newline
-a_j \sim \mathcal{N}(0, 2^2), \space b_j \sim \mathcal{N}(0, 2^2)
-\]</span></p></li>
-<li class="fragment"><p>We repeat the experiment many times and observe which variables are selected by different methods</p></li>
+<li>Dietary Calcium Absorption: <em><span class="math inline">\(Y(t)\)</span></em></li>
+<li>Dietary calcium intake : <em><span class="math inline">\(\hat{Z}_1(t)\)</span></em></li>
 </ul>
+</div><div class="column" style="width:50%;">
+<ul>
+<li>Body mass index (BMI) : <em><span class="math inline">\(\hat{Z}_2(t)\)</span></em></li>
+<li>Body surface area (BSA) : <em><span class="math inline">\(\hat{Z}_3(t)\)</span></em></li>
+</ul>
+</div></div>
+<h4 id="preprocess-1">Preprocess</h4>
+<ul>
+<li><em><span class="math inline">\(\hat{Z}_1(t)\)</span></em>, <em><span class="math inline">\(\hat{Z}_2(t)\)</span></em> &amp; <em><span class="math inline">\(\hat{Z}_3(t)\)</span></em> are denoised with FPCA</li>
+</ul>
+<h4 id="pseudocovariates">15 Pseudocovariates</h4>
+<p><span class="math display">\[Z_{ij}(.) \sim ^{IID} Z_j(.)\]</span> <span class="math display">\[
+Z_j(t) = a_j\sqrt{2}\sin(\pi(j-3)t/200) + b_j\sqrt{2}\cos(\pi(j-3)t/200) \space
+\text{for} \space j = 1, 2,..., 15 \newline
+a_j \sim \mathcal{N}(0, 2^2), \space b_j \sim \mathcal{N}(0, 2^2)
+\]</span></p>
+<aside class="notes">
+<ul>
+<li>We repeat the experiment many times and observe which variables are selected by different methods</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="dietary-calcium-absorption-study-results" class="slide level2">
 <h2>Dietary Calcium Absorption study: Results</h2>
 <h3 id="fscad-fmcp-outperform-everone">FSCAD &amp; FMCP outperform everone</h3>
 <p>We use 4 variable selection methods: FSCAD, FMCP, BIC, Mallows <em><span class="math inline">\(C_p\)</span></em> (linear model), Penalized Generalized Estimating Equation (PGEE) with both Independent and Autoregressive structures.</p>
-
-<img data-src="Images/calcium_results_1.png" class="quarto-figure quarto-figure-center r-stretch"><ul>
-<li class="fragment">FSCAD &amp; FMCP select correct variable and ignore pseudocovariates 100% of the iterations</li>
-<li class="fragment">BIC, <em><span class="math inline">\(C_p\)</span></em> &amp; PGEE exhibit high false positive rate</li>
-<li class="fragment">Selection of BSA or BMI is overselection as they were not found to be statistically signiﬁcant</li>
-</ul>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Method</th>
+<th style="text-align: center;">Var 1(Calcium Intake)</th>
+<th style="text-align: center;">Var 2 (BSA)</th>
+<th style="text-align: center;">Var 3(BMI)</th>
+<th style="text-align: center;">Max Var (4-18)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">FSCAD</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">FMCP</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">BIC (LM)</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Cp (LM)</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">33</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">PGEE (ind)</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">31</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">PGEE (AR-1)</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">31</td>
+</tr>
+</tbody>
+</table>
 <aside class="notes">
-<p>This demonstrates that, when the underlying model is functional, the use of naive variable-selection methods using scalar regression techniques can lead to wrong inference as they do not account for the functional nature of the data.</p>
+<ul>
+<li>FSCAD &amp; FMCP select correct variable and ignore pseudocovariates 100% of the iterations</li>
+<li>BIC, <em><span class="math inline">\(C_p\)</span></em> &amp; PGEE exhibit high false positive rate</li>
+<li>Selection of BSA or BMI is overselection as they were not found to be statistically signiﬁcant This demonstrates that, when the underlying model is functional, the use of naive variable-selection methods using scalar regression techniques can lead to wrong inference as they do not account for the functional nature of the data.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -579,17 +1335,15 @@ a_j \sim \mathcal{N}(0, 2^2), \space b_j \sim \mathcal{N}(0, 2^2)
 <h2>Correlated covariates</h2>
 <p>We generate new covariates conditionally on <span class="math inline">\({Z}_1(t)\)</span>:</p>
 <p><span class="math display">\[
-Z_j(t) \sim \mathcal{N}(\rho\left\{ Z_1(t) -a \right\}/b, \space 1 - \rho^2) \newline
-for j = {4, 5, 6,...,18} \newline
+Z_j(t) \sim \mathcal{N}(\rho\left\{ Z_1(t) -a \right\}/b, \space 1 - \rho^2) \space
+\text{for} \space j = {4, 5, 6,...,18} \newline
 \rho = 0.9 \newline
 \]</span> a &amp; b are taken as scalar mean and standard deviation resp. of <span class="math inline">\({Z_{i1}(t), j = 1, 2,...,m_i}_{i=1}^{n}\)</span></p>
-<section id="results" class="slide level2">
-<h2>Results</h2>
 <ul>
+<li class="fragment"><h3 id="results">Results</h3></li>
 <li class="fragment">FMCP achieves very low false positive rate (&lt;0.07%)</li>
 <li class="fragment">FSCAD false positive rate rises to 10.8%</li>
 </ul>
-</section>
 <aside class="notes">
 <p>This illustrates that the FMCP method might be better suited to handle correlated predictors</p>
 <style type="text/css">
@@ -611,7 +1365,7 @@ for j = {4, 5, 6,...,18} \newline
 </section>
 <section id="demonstration" class="slide level2">
 <h2>Demonstration</h2>
-<p>We chose Canadian Weather dataset for 37 stations, collected over years, and conducted variable selection with FSCAD and FMCP with uncorrelated and correlated pseudovariables.</p>
+<p>We chose Canadian Weather dataset for 35 stations, collected over years, and conducted variable selection with FSCAD and FMCP with uncorrelated and correlated pseudovariables.</p>
 <div class="columns">
 <div class="column" style="width:50%;">
 <div class="quarto-figure quarto-figure-center">
@@ -637,17 +1391,16 @@ for j = {4, 5, 6,...,18} \newline
 <h2>Pseudo-covariates</h2>
 <h3 id="experiment-a">Experiment A:</h3>
 <ul>
-<li class="fragment">15 Pseudocovariates are generated by: <span class="math display">\[ Z_j(t) = a_j\sqrt{2}\sin(\pi jt/200) + b_j\sqrt{2}\cos(\pi jt/200) \newline
-for \space j = \left\{5, 6,...,19\right\} \newline
+<li class="fragment">15 Pseudocovariates are generated by: <span class="math display">\[ Z_j(t) = a_j\sqrt{2}\sin(\pi jt/200) + b_j\sqrt{2}\cos(\pi jt/200) \space
+\text{for} \space j = \left\{5, 6,...,19\right\} \newline
 a_j \sim \mathcal{N}(0, 2^2), \space b_j \sim \mathcal{N}(0, 2^2)
 \]</span></li>
 </ul>
 <h3 id="experiment-b">Experiment B:</h3>
 <ul>
 <li class="fragment">15 Pseudocovariates correlated with Temperature variable are generated by: <span class="math display">\[ Z_j(t) \sim \mathcal{N}(\rho\left\{ Z_1(t) -a \right\}/b, \space 1 - \rho^2) \space
-for \space j = \left\{5, 6,...,19\right\}\newline
-\rho = 0.9 \newline
-a = \frac{1}{N}\sum_{i=1}^{N}Z_{i1}(t), \quad b = (\frac{1}{N}\sum_{i=1}^{N}(Z_{i1}(t) - \bar{Z_1}(t))^2)^{1/2}
+\text{for} \space j = \left\{5, 6,...,19\right\}\newline
+\rho = 0.9, \space a = mean(Z_1(t)), \quad b = std(Z_1(t))
 \]</span></li>
 </ul>
 </section>
@@ -655,7 +1408,7 @@ a = \frac{1}{N}\sum_{i=1}^{N}Z_{i1}(t), \quad b = (\frac{1}{N}\sum_{i=1}^{N}(Z_{
 <h2>Result</h2>
 <h3 id="fscad-fmcp-choose-correct-variable-out-of-all-covariates-in-all-cases">FSCAD &amp; FMCP choose correct variable out of all covariates in all cases</h3>
 
-<img data-src="Images/canadian_results.png" class="r-stretch"><aside class="notes">
+<img data-src="Images/canadian_results.png" class="quarto-figure quarto-figure-center r-stretch"><aside class="notes">
 
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -668,7 +1421,175 @@ a = \frac{1}{N}\sum_{i=1}^{N}Z_{i1}(t), \quad b = (\frac{1}{N}\sum_{i=1}^{N}(Z_{
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+</section></section>
+<section>
+<section id="real-data-exploration" class="title-slide slide level1 center">
+<h1>Real-data exploration</h1>
+
+</section>
+<section id="fisheries-footprint-study" class="slide level2">
+<h2>Fisheries Footprint Study</h2>
+<h3 id="goal">Goal</h3>
+<ul>
+<li>Identify relevant socio-economic drivers that influence fisheries footprint</li>
+<li>Capture their time-varying effects</li>
+</ul>
+<h3 id="dataset">Dataset</h3>
+<ul>
+<li>Acquired from <em>World Bank, Fish StatJ of the United Nations Food and Agriculture Organization and the Ecological Footprint Network</em></li>
+<li>Duration: 1970 and 2009</li>
+<li>136 nations</li>
+</ul>
+<h3 id="preprocessing">Preprocessing</h3>
+<ul>
+<li>Log-scale transformed, FPCA, Prewhitened.</li>
+</ul>
+</section>
+<section id="fisheries-footprint-study-1" class="slide level2">
+<h2>Fisheries Footprint Study</h2>
+<h3 id="covariates">Covariates</h3>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li>agriculture value added</li>
+<li>arable land hectares</li>
+<li>exportsofgoodsandservicesofgdpn</li>
+<li>FDI inﬂow</li>
+<li>foodimportsofmerchandiseimprtst</li>
+<li>manufacturing value pctGDP</li>
+<li>population 15 64 pct</li>
+<li>populationtotalsppoptotl</li>
+<li>tractors</li>
+<li>urban pop</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<ul>
+<li>aquaculture production tons</li>
+<li>arable land pct</li>
+<li>fao livestock</li>
+<li>foodexportsofmerchandiseexprtst</li>
+<li>gdp pc 2010</li>
+<li>meat consumption FAO</li>
+<li>population density</li>
+<li>services value growth pct</li>
+<li>trade pct GDP</li>
+<li>urban pop pct</li>
+</ul>
+</div></div>
+</section>
+<section id="results-1" class="slide level2">
+<h2>Results</h2>
+<h3 id="fmcp-fscad-select-same-2-covariates"><span style="color:Indigo;">FMCP</span> &amp; <span style="color:Indigo;">FSCAD</span> select same 2 covariates</h3>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li>agriculture value added</li>
+<li>arable land hectares</li>
+<li>exportsofgoodsandservicesofgdpn</li>
+<li>FDI inﬂow</li>
+<li>foodimportsofmerchandiseimprtst</li>
+<li>manufacturing value pctGDP</li>
+<li>population 15 64 pct</li>
+<li>populationtotalsppoptotl</li>
+<li>tractors</li>
+<li><span style="color:Indigo; font-weight: bold;">urban pop</span></li>
+</ul>
+</div><div class="column" style="width:50%;">
+<ul>
+<li>aquaculture production tons</li>
+<li>arable land pct</li>
+<li>fao livestock</li>
+<li>foodexportsofmerchandiseexprtst</li>
+<li><span style="color:Indigo; font-weight: bold;">gdp pc 2010</span></li>
+<li>meat consumption FAO</li>
+<li>population density</li>
+<li>services value growth pct</li>
+<li>trade pct GDP</li>
+<li>urban pop pct</li>
+</ul>
+</div></div>
+</section>
+<section id="estimated-linear-concurrent-effect-of-gdp-per-capita-urban-population" class="slide level2">
+<h2>Estimated linear concurrent effect of GDP per capita &amp; Urban Population</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="Images/scadgdp.png" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="Images/scadurbanarxiv.png" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+<ul>
+<li class="fragment"><h3 id="why-gdp">Why GDP?</h3>
+<ul>
+<li class="fragment">Associated with primary aspects of economic growth, consumer behaviour and trade</li>
+</ul></li>
+<li class="fragment"><h3 id="why-urban-population">Why Urban Population?</h3>
+<ul>
+<li class="fragment">Urban population is a key market. A change here can influence food security, farming.</li>
+</ul></li>
+<li class="fragment">Countries with high GDP per capita and/or urban population (e.g.&nbsp;USA, Australia) have higher fisheries footprint</li>
+</ul>
+</section>
+<section id="variable-selection-with-lagging-predictors-1-year-lag" class="slide level2">
+<h2>Variable selection with lagging predictors: 1 year lag</h2>
+<ul>
+<li class="fragment"><h3 id="fscad-chose-an-additional-variable">FSCAD chose an additional variable</h3>
+<ul>
+<li class="fragment">urban pop</li>
+<li class="fragment">gdp pc 2010</li>
+<li class="fragment">services value growth pct</li>
+</ul></li>
+</ul>
+</section>
+<section id="variable-selection-with-lagging-predictors-3-year-lag" class="slide level2">
+<h2>Variable selection with lagging predictors: 3 year lag</h2>
+<ul>
+<li class="fragment"><h3 id="fscad-replaces-one-variable">FSCAD replaces one variable</h3>
+<ul>
+<li class="fragment"><del>urban pop</del> urban population lag</li>
+<li class="fragment">gdp pc 2010</li>
+</ul></li>
+<li class="fragment"><h3 id="fmcp-selects-2-more">FMCP selects 2 more</h3>
+<ul>
+<li class="fragment">urban pop</li>
+<li class="fragment">gdp pc 2010</li>
+<li class="fragment">aquaculture production tons</li>
+<li class="fragment">services value growth pct lag</li>
+</ul></li>
+</ul>
+</section>
+<section id="future-scope" class="slide level2">
+<h2>Future Scope</h2>
+<ul>
+<li>Non-linear applications via non-parametric models</li>
+<li>Address possible heterogenity in covariates via interaction term</li>
+</ul>
 <aside class="notes">
+<p>Section 5: Fisheries</p>
+<p>ﬁsheries footprint basically represents the coastal and marine area that is required to sustain the amount of seafood products that a nation consumes</p>
+<p>The goal of this study, therefore, is to identify the relevant socio-economic drivers such as levels of economic development, population size and transformations in food system dynamics that influence the fisheries footprint of nations over time and also to capture their time-varying effects.</p>
+<p>Why functional regression: Generally panel data methods like ﬁxed effects or random-effects modelling are used for analysing such data where the effects of the covariates are taken to be constant. since we are interested in dynamic effects of the covariates, the functional linear concurrent model can be seen as a generalization of this approach with time-varying effects of predictors.</p>
+<p>Preprocessing: Large predictors are log-scale transformed and percentage ones arent. FPCA with PVE 95% is performed. Prewhitening is performed.</p>
+<p>20 covariates</p>
+<p>Out of 20 covariates, the proposed FSCAD and FMCP method both identify GDP per capita and urban population as the two signiﬁcant predictors.</p>
+<p>We observe the net effect of GDP per capita on the ﬁsheries footprint to be positive and linear, although the magnitude of the effect has decreased over time.</p>
+<p>As urban population is the key market, it also plays a crucial role in the total seafood consump- tion of nations and therefore inﬂuences the ﬁsheries footprint. A change in urban population reﬂects urbanization and urbanization has important effects on food security and farming</p>
+<p>Here also we note that the net effect of urban population on the ﬁsheries footprint is positive, although the effect appears to be virtually constant with a very marginal decrease</p>
+<p>Here, it is important to note that the ﬁsheries footprint represents the metabolic potential of an ecosystem to reproduce itself ecologically. According to the Food and Agriculture Organization of the United Nations (Food and Agriculture Organization, 2016), about 58% of global ﬁsh stocks are currently fully exploited, and about 55% of ocean territory (conservatively) was subjected to industrial ﬁshing in the past year (Kroodsma et al., 2018). Thus, there is declining metabolic potential for the expansion of capture ﬁsheries, which probably helps to account for why variable effects were stronger in earlier, more ecologically productive decades</p>
+<p>they represent the primary indicators in economics, food consumption, population dynamics, trade, etc., which directly interact with a nation’s need for seafood and therefore should inﬂuence the ﬁsheries footprint. It is therefore not surprising that countries having high GDP per capita and/or high urban populations, e.g. the USA, Australia and Singapore, also have a high ﬁsheries footprint.</p>
+<p>It is very plausible that there might be country- or region-speciﬁc effects on the ﬁsheries footprint as revealed in the study by Clark and Longo (2019), and one might be interested in estimating these effects. The proposed variable-selection method for the functional linear concurrent model can be extended to handle such region-speciﬁc effects in its existing form</p>
+<p>We applied our variable-selection method with lagged predictors present along with the original predictors (with lag windows 1 and 3 years). We found that, for lag 1 year, the proposed FMCP and FSCAD methods select almost identical models with the FSCAD method selecting ‘services value growth pct’ as an additional variable. Considering a lag window of 3 years, the FSCAD method selects an urban population lag instead of urban population whereas the FMCP method additionally selects ‘aquaculture production tons’ and ‘services value growth pct lag’ as inﬂuential covariates. These results indicate that some of the predictors could have reverberating effects and a more general framework like the historical functional regression model (Malfait and Ramsay, 2003) might be more suitable to model past effects of covariates on the response at the current time poin</p>
+<p>Conclusion:</p>
+<p>We have shown that the problem can be addressed as a group lasso and their natural extensions the group SCAD or group MCP problem. We have used a prewhitening pro- cedure to take into account the temporal dependence within functions and, through numerical simulations, have illustrated that our proposed selection method with group SCAD or group MCP penalty can select the true underlying variables with high accuracy and has minuscule false positive and false negative rate even when data are observed sparsely, are contaminated with measurement error and the error process is highly non-stationary.</p>
+<p>Future scope: In real data, the dynamic effects of the predictors might always not be linear. In future, we would like to extend our variable-selection method to a non-parametric functional concurrent regression model (Maity, 2017), which is a more general and ﬂexible model to capture complex relationships between the response and covariates.</p>
+<p>In developing our method we assumed that the covariates are independent and identically distributed. In many cases this might not be a reasonable assumption. The heterogeneity among the subjects can be addressed by using the interaction effect of covariates with regions, which can be clustered on the basis of the level of afﬂuence.</p>
 <p>Section 4: Calcium</p>
 <p>Calcium example: Y - calcium absorption Z1 - calcium intake Z2 - BMI Z3 - Body surface area BSA At the beginning of the study patients aged between 35 and 45 years and subsequent observations were taken approximately every 5 years. The number of repeated measurements for each patient varies from 1 to 4. We are primarily interested in ﬁnding out which covariates inﬂuence the calcium absorption proﬁle of the patients We expect calcium intake is most relevant as it is the most statistically significant</p>
 <p>As data are observed very sparsely and the original covariates mightbe observed with measurement error, we apply FPCA methods (PVE = 95%) and obtain the denoised trajectories Ẑj .t/ for j = 1, 2, 3. We expect that calcium intake among the three covariates will be associated with calcium absorption Add 15 pseudocovariates More variable selection methods tested - BIC, Mallow’s Cp, penalized Generalized estimating equation (PGEE) (independent and autoregressive)</p>
@@ -676,13 +1597,6 @@ a = \frac{1}{N}\sum_{i=1}^{N}Z_{i1}(t), \quad b = (\frac{1}{N}\sum_{i=1}^{N}(Z_{
 <p>when the underlying model is functional, the use of naive variable-selection methods using scalar regression techniques can lead to wrong inference as they do not account for the functional nature of the data</p>
 <p>Note on calcium absorption above 60 Above age 60 years, the estimate appears to have high variability associated with it, which is primarily because we have very few observations (5:62%) above this mark (illustrated in Fig. 4). The uncertainty in estimating ˆ by using FPCA and the uncertainty due to the bootstrap are reﬂected in its variability. Hence, some care should be taken in interpreting the estimated regression curve beyond 60 years because of such high uncertainty</p>
 <p>Correlated covariates: Reframe covariates to be correlated FMCP false positive rate 0.07%, FSCAD increases to 10% This illustrates that the FMCP method might be better suited to handle correlated predictors.</p>
-<p>Section 3: Simulation 1. Setup: Model Coefficients Pseudo coeff: last 17 Original covariates Error 3 sample sizes 100, 200, 400 Each sample size: 500 generated data sets</p>
-<p>Preprocess with FPCA, PVE=99% Carry out with and w/o prewhitening Expectation: FLASSO will have higher false positive</p>
-<p>Evaluation 1: Result: FLASSO has high false positive SCAD &amp; MCP: 0.2-1% for nonprewhitened, 0% for prewhitened</p>
-<p>Illustrates benefits of prewhitening + SCAD MCP over LASSO</p>
-<p>Evaluation 2: To check accuracy of estimates plot three main covariates with their MC mean estimate with 95% conf interval for 500 replicates LASSO has higher bias, as expected since LASSO has higher bias when coeff is large SCAD and MCP have identical acc and variability and superimpose on true curve</p>
-<p>Evaluation 3: MC MSE and MC absolute bias averaged for 100 points MSE appears to be converging to 0 as sample szie increases for all methods indicating consistency in estimators SCAD, MCP outperform LASSO, with better performance for higher sample size</p>
-<p>Expand on Fisheries</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
