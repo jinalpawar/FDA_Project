@@ -308,3 +308,8 @@ p4 <- ggplot(df_selected, aes(x = time, y = estimate)) +
   theme_minimal()
 
 gridExtra::grid.arrange(p1, p2, p3, p4, nrow=2)
+
+ggsave("sim_p1.svg", plot = p1)
+ggsave("sim_p2.svg", plot = p2)
+ggsave("sim_p3.svg", plot = p3)
+ggsave("sim_p4.svg", plot = p4)
