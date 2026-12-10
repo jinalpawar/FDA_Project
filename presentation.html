@@ -563,116 +563,119 @@ a_j \sim \mathcal{N}(50, 2^2), \space b_j \sim \mathcal{N}(50, 2^2)
 </section>
 <section id="simulation-results-for-absolute-bias-and-mse" class="slide level2">
 <h2>Simulation results for absolute bias and MSE</h2>
-<table class="caption-top">
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: center;"><table class="caption-top">
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">Sample Size</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;">Method</th>
-<th colspan="2" style="text-align: center;"><span class="math inline">\(\hat{\beta}_1(t)\)</span></th>
-<th colspan="2" style="text-align: center;"><span class="math inline">\(\hat{\beta}_2(t)\)</span></th>
-<th colspan="2" style="text-align: center;"><span class="math inline">\(\hat{\beta}_3(t)\)</span></th>
+<th>Sample Size</th>
+<th>Method</th>
+<th style="text-align: right;"><span class="math inline">\(\hat{\beta}_1(t)\)</span> Bias</th>
+<th style="text-align: right;"><span class="math inline">\(\hat{\beta}_1(t)\)</span> MSE</th>
+<th style="text-align: right;"><span class="math inline">\(\hat{\beta}_2(t)\)</span> Bias</th>
+<th style="text-align: right;"><span class="math inline">\(\hat{\beta}_2(t)\)</span> MSE</th>
+<th style="text-align: right;"><span class="math inline">\(\hat{\beta}_3(t)\)</span> Bias</th>
+<th style="text-align: right;"><span class="math inline">\(\hat{\beta}_3(t)\)</span> MSE</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: center;"><span>3-8</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">Bias</td>
-<td style="text-align: center;">MSE</td>
-<td style="text-align: center;">Bias</td>
-<td style="text-align: center;">MSE</td>
-<td style="text-align: center;">Bias</td>
-<td style="text-align: center;">MSE</td>
+<td>n=100</td>
+<td>FLASSO</td>
+<td style="text-align: right;">0.083</td>
+<td style="text-align: right;">0.033</td>
+<td style="text-align: right;">0.092</td>
+<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">0.112</td>
+<td style="text-align: right;">0.191</td>
 </tr>
 <tr class="even">
-<td rowspan="3" style="text-align: center;">n=100</td>
-<td style="text-align: center;">FLASSO</td>
-<td style="text-align: center;">0.083</td>
-<td style="text-align: center;">0.033</td>
-<td style="text-align: center;">0.092</td>
-<td style="text-align: center;">0.048</td>
-<td style="text-align: center;">0.112</td>
-<td style="text-align: center;">0.191</td>
+<td></td>
+<td>FSCAD</td>
+<td style="text-align: right;">0.011</td>
+<td style="text-align: right;">0.025</td>
+<td style="text-align: right;">0.015</td>
+<td style="text-align: right;">0.038</td>
+<td style="text-align: right;">0.022</td>
+<td style="text-align: right;">0.165</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">FSCAD</td>
-<td style="text-align: center;">0.011</td>
-<td style="text-align: center;">0.025</td>
-<td style="text-align: center;">0.015</td>
-<td style="text-align: center;">0.038</td>
-<td style="text-align: center;">0.022</td>
-<td style="text-align: center;">0.165</td>
+<td></td>
+<td>FMCP</td>
+<td style="text-align: right;">0.011</td>
+<td style="text-align: right;">0.025</td>
+<td style="text-align: right;">0.015</td>
+<td style="text-align: right;">0.038</td>
+<td style="text-align: right;">0.022</td>
+<td style="text-align: right;">0.165</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">FMCP</td>
-<td style="text-align: center;">0.011</td>
-<td style="text-align: center;">0.025</td>
-<td style="text-align: center;">0.015</td>
-<td style="text-align: center;">0.038</td>
-<td style="text-align: center;">0.022</td>
-<td style="text-align: center;">0.165</td>
+<td>n=200</td>
+<td>FLASSO</td>
+<td style="text-align: right;">0.061</td>
+<td style="text-align: right;">0.017</td>
+<td style="text-align: right;">0.069</td>
+<td style="text-align: right;">0.024</td>
+<td style="text-align: right;">0.092</td>
+<td style="text-align: right;">0.109</td>
 </tr>
 <tr class="odd">
-<td rowspan="3" style="text-align: center;">n=200</td>
-<td style="text-align: center;">FLASSO</td>
-<td style="text-align: center;">0.061</td>
-<td style="text-align: center;">0.017</td>
-<td style="text-align: center;">0.069</td>
-<td style="text-align: center;">0.024</td>
-<td style="text-align: center;">0.092</td>
-<td style="text-align: center;">0.109</td>
+<td></td>
+<td>FSCAD</td>
+<td style="text-align: right;">0.007</td>
+<td style="text-align: right;">0.013</td>
+<td style="text-align: right;">0.008</td>
+<td style="text-align: right;">0.019</td>
+<td style="text-align: right;">0.010</td>
+<td style="text-align: right;">0.091</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">FSCAD</td>
-<td style="text-align: center;">0.007</td>
-<td style="text-align: center;">0.013</td>
-<td style="text-align: center;">0.008</td>
-<td style="text-align: center;">0.019</td>
-<td style="text-align: center;">0.010</td>
-<td style="text-align: center;">0.091</td>
+<td></td>
+<td>FMCP</td>
+<td style="text-align: right;">0.007</td>
+<td style="text-align: right;">0.013</td>
+<td style="text-align: right;">0.008</td>
+<td style="text-align: right;">0.019</td>
+<td style="text-align: right;">0.010</td>
+<td style="text-align: right;">0.091</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">FMCP</td>
-<td style="text-align: center;">0.007</td>
-<td style="text-align: center;">0.013</td>
-<td style="text-align: center;">0.008</td>
-<td style="text-align: center;">0.019</td>
-<td style="text-align: center;">0.010</td>
-<td style="text-align: center;">0.091</td>
+<td>n=400</td>
+<td>FLASSO</td>
+<td style="text-align: right;">0.047</td>
+<td style="text-align: right;">0.009</td>
+<td style="text-align: right;">0.051</td>
+<td style="text-align: right;">0.013</td>
+<td style="text-align: right;">0.070</td>
+<td style="text-align: right;">0.063</td>
 </tr>
 <tr class="even">
-<td rowspan="3" style="text-align: center;">n=400</td>
-<td style="text-align: center;">FLASSO</td>
-<td style="text-align: center;">0.047</td>
-<td style="text-align: center;">0.009</td>
-<td style="text-align: center;">0.051</td>
-<td style="text-align: center;">0.013</td>
-<td style="text-align: center;">0.070</td>
-<td style="text-align: center;">0.063</td>
+<td></td>
+<td>FSCAD</td>
+<td style="text-align: right;">0.004</td>
+<td style="text-align: right;">0.007</td>
+<td style="text-align: right;">0.004</td>
+<td style="text-align: right;">0.010</td>
+<td style="text-align: right;">0.010</td>
+<td style="text-align: right;">0.050</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">FSCAD</td>
-<td style="text-align: center;">0.004</td>
-<td style="text-align: center;">0.007</td>
-<td style="text-align: center;">0.004</td>
-<td style="text-align: center;">0.010</td>
-<td style="text-align: center;">0.010</td>
-<td style="text-align: center;">0.050</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">FMCP</td>
-<td style="text-align: center;">0.004</td>
-<td style="text-align: center;">0.007</td>
-<td style="text-align: center;">0.004</td>
-<td style="text-align: center;">0.010</td>
-<td style="text-align: center;">0.010</td>
-<td style="text-align: center;">0.050</td>
+<td></td>
+<td>FMCP</td>
+<td style="text-align: right;">0.004</td>
+<td style="text-align: right;">0.007</td>
+<td style="text-align: right;">0.004</td>
+<td style="text-align: right;">0.010</td>
+<td style="text-align: right;">0.010</td>
+<td style="text-align: right;">0.050</td>
 </tr>
 </tbody>
 </table>
@@ -720,6 +723,7 @@ a_j \sim \mathcal{N}(0, 2^2), \space b_j \sim \mathcal{N}(0, 2^2)
 \]</span></p>
 <aside class="notes">
 <ul>
+<li>We expect calcium intake is most relevant as it is the most statistically significant</li>
 <li>We repeat the experiment many times and observe which variables are selected by different methods</li>
 </ul>
 <style type="text/css">
@@ -799,6 +803,7 @@ a_j \sim \mathcal{N}(0, 2^2), \space b_j \sim \mathcal{N}(0, 2^2)
 <li>BIC, <em><span class="math inline">\(C_p\)</span></em> &amp; PGEE exhibit high false positive rate</li>
 <li>Selection of BSA or BMI is overselection as they were not found to be statistically signiﬁcant This demonstrates that, when the underlying model is functional, the use of naive variable-selection methods using scalar regression techniques can lead to wrong inference as they do not account for the functional nature of the data.</li>
 </ul>
+<p>This dataset does not contain a lot of observations for patients aged above 60 years. So this estimate has high variability and uncertainity which should be taken into account</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -817,8 +822,7 @@ a_j \sim \mathcal{N}(0, 2^2), \space b_j \sim \mathcal{N}(0, 2^2)
 <p><span class="math display">\[
 Z_j(t) \sim \mathcal{N}(\rho\left\{ Z_1(t) -a \right\}/b, \space 1 - \rho^2) \space
 \text{for} \space j = {4, 5, 6,...,18} \newline
-\rho = 0.9 \newline
-\]</span> a &amp; b are taken as scalar mean and standard deviation resp. of <span class="math inline">\({Z_{i1}(t), j = 1, 2,...,m_i}_{i=1}^{n}\)</span></p>
+\rho = 0.9 \newline \]</span> a &amp; b are taken as scalar mean and standard deviation resp. of <span class="math inline">\({Z_{i1}(t), j = 1, 2,...,m_i}_{i=1}^{n}\)</span></p>
 <ul>
 <li class="fragment"><h3 id="results">Results</h3></li>
 <li class="fragment">FMCP achieves very low false positive rate (&lt;0.07%)</li>
@@ -873,15 +877,13 @@ Z_j(t) \sim \mathcal{N}(\rho\left\{ Z_1(t) -a \right\}/b, \space 1 - \rho^2) \sp
 <ul>
 <li class="fragment">15 Pseudocovariates are generated by: <span class="math display">\[ Z_j(t) = a_j\sqrt{2}\sin(\pi jt/200) + b_j\sqrt{2}\cos(\pi jt/200) \space
 \text{for} \space j = \left\{5, 6,...,19\right\} \newline
-a_j \sim \mathcal{N}(0, 2^2), \space b_j \sim \mathcal{N}(0, 2^2)
-\]</span></li>
+a_j \sim \mathcal{N}(0, 2^2), \space b_j \sim \mathcal{N}(0, 2^2) \]</span></li>
 </ul>
 <h3 id="experiment-b">Experiment B:</h3>
 <ul>
 <li class="fragment">15 Pseudocovariates correlated with Temperature variable are generated by: <span class="math display">\[ Z_j(t) \sim \mathcal{N}(\rho\left\{ Z_1(t) -a \right\}/b, \space 1 - \rho^2) \space
 \text{for} \space j = \left\{5, 6,...,19\right\}\newline
-\rho = 0.9, \space a = mean(Z_1(t)), \quad b = std(Z_1(t))
-\]</span></li>
+\rho = 0.9, \space a = mean(Z_1(t)), \quad b = std(Z_1(t)) \]</span></li>
 </ul>
 </section>
 <section id="fscad-fmcp-choose-correct-variable-out-of-all-covariates-in-all-cases" class="slide level2">
@@ -1071,6 +1073,8 @@ a_j \sim \mathcal{N}(0, 2^2), \space b_j \sim \mathcal{N}(0, 2^2)
 <aside class="notes">
 <p>We observe the net effect of GDP per capita on the ﬁsheries footprint to be positive and linear, although the magnitude of the effect has decreased over time. Here also we note that the net effect of urban population on the ﬁsheries footprint is positive, although the effect appears to be virtually constant with a very marginal decrease</p>
 <p>Fisheries footprint represents the ecological ability to reproduce itself. So as the exploitation through industrial fishing increased over the decades, this reproducibility dropped. This can explain why the variable effects are stronger in the beginning as they were ecologically productive decades.</p>
+<p>These factors represent the primary indicators in economics, food consumption, population dynamics, trade, etc., which directly interact with a nation’s need for seafood and therefore should inﬂuence the ﬁsheries footprint. It is therefore not surprising that countries having high GDP per capita and/or high urban populations, e.g.&nbsp;the USA, Australia and Singapore, also have a high ﬁsheries footprint.</p>
+<p>This also brings up the idea that there could be country or region specific factors at play which can be estimated using the proposed variable selection methods</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1110,6 +1114,19 @@ a_j \sim \mathcal{N}(0, 2^2), \space b_j \sim \mathcal{N}(0, 2^2)
 <li class="fragment">services value growth pct lag</li>
 </ul></li>
 </ul>
+<aside class="notes">
+<p>These results indicate that some of the predictors could have reverberating effects and a more general framework like the historical functional regression model might be more suitable to model past effects of covariates on the response at the current time point.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="future-scope" class="slide level2">
 <h2>Future Scope</h2>
@@ -1118,21 +1135,9 @@ a_j \sim \mathcal{N}(0, 2^2), \space b_j \sim \mathcal{N}(0, 2^2)
 <li>Address possible heterogenity in covariates via interaction term</li>
 </ul>
 <aside class="notes">
-<p>Section 5: Fisheries</p>
-<p>they represent the primary indicators in economics, food consumption, population dynamics, trade, etc., which directly interact with a nation’s need for seafood and therefore should inﬂuence the ﬁsheries footprint. It is therefore not surprising that countries having high GDP per capita and/or high urban populations, e.g. the USA, Australia and Singapore, also have a high ﬁsheries footprint.</p>
-<p>It is very plausible that there might be country- or region-speciﬁc effects on the ﬁsheries footprint as revealed in the study by Clark and Longo (2019), and one might be interested in estimating these effects. The proposed variable-selection method for the functional linear concurrent model can be extended to handle such region-speciﬁc effects in its existing form</p>
-<p>We applied our variable-selection method with lagged predictors present along with the original predictors (with lag windows 1 and 3 years). We found that, for lag 1 year, the proposed FMCP and FSCAD methods select almost identical models with the FSCAD method selecting ‘services value growth pct’ as an additional variable. Considering a lag window of 3 years, the FSCAD method selects an urban population lag instead of urban population whereas the FMCP method additionally selects ‘aquaculture production tons’ and ‘services value growth pct lag’ as inﬂuential covariates. These results indicate that some of the predictors could have reverberating effects and a more general framework like the historical functional regression model (Malfait and Ramsay, 2003) might be more suitable to model past effects of covariates on the response at the current time poin</p>
-<p>Conclusion:</p>
-<p>We have shown that the problem can be addressed as a group lasso and their natural extensions the group SCAD or group MCP problem. We have used a prewhitening pro- cedure to take into account the temporal dependence within functions and, through numerical simulations, have illustrated that our proposed selection method with group SCAD or group MCP penalty can select the true underlying variables with high accuracy and has minuscule false positive and false negative rate even when data are observed sparsely, are contaminated with measurement error and the error process is highly non-stationary.</p>
-<p>Future scope: In real data, the dynamic effects of the predictors might always not be linear. In future, we would like to extend our variable-selection method to a non-parametric functional concurrent regression model (Maity, 2017), which is a more general and ﬂexible model to capture complex relationships between the response and covariates.</p>
-<p>In developing our method we assumed that the covariates are independent and identically distributed. In many cases this might not be a reasonable assumption. The heterogeneity among the subjects can be addressed by using the interaction effect of covariates with regions, which can be clustered on the basis of the level of afﬂuence.</p>
-<p>Section 4: Calcium</p>
-<p>Calcium example: Y - calcium absorption Z1 - calcium intake Z2 - BMI Z3 - Body surface area BSA At the beginning of the study patients aged between 35 and 45 years and subsequent observations were taken approximately every 5 years. The number of repeated measurements for each patient varies from 1 to 4. We are primarily interested in ﬁnding out which covariates inﬂuence the calcium absorption proﬁle of the patients We expect calcium intake is most relevant as it is the most statistically significant</p>
-<p>As data are observed very sparsely and the original covariates mightbe observed with measurement error, we apply FPCA methods (PVE = 95%) and obtain the denoised trajectories Ẑj .t/ for j = 1, 2, 3. We expect that calcium intake among the three covariates will be associated with calcium absorption Add 15 pseudocovariates More variable selection methods tested - BIC, Mallow’s Cp, penalized Generalized estimating equation (PGEE) (independent and autoregressive)</p>
-<p>Result: FSCAD &amp; FMCP perform correctly 100% of time. BIC, Cp and the PGEE procedure exhibit a high false selection percentage for the pseudovariables</p>
-<p>when the underlying model is functional, the use of naive variable-selection methods using scalar regression techniques can lead to wrong inference as they do not account for the functional nature of the data</p>
-<p>Note on calcium absorption above 60 Above age 60 years, the estimate appears to have high variability associated with it, which is primarily because we have very few observations (5:62%) above this mark (illustrated in Fig. 4). The uncertainty in estimating ˆ by using FPCA and the uncertainty due to the bootstrap are reﬂected in its variability. Hence, some care should be taken in interpreting the estimated regression curve beyond 60 years because of such high uncertainty</p>
-<p>Correlated covariates: Reframe covariates to be correlated FMCP false positive rate 0.07%, FSCAD increases to 10% This illustrates that the FMCP method might be better suited to handle correlated predictors.</p>
+<p>This paper proposes the use of group lasso and their extensions group SCAD and group MCP for Functional Concurrent Linear Regression. It suggests that prewhitening procedure to take temporal dependence into account can improve these methods further. Group SCAD and MCP perform better than Lasso - high accuracy, miniscule false positive &amp; negative rate even with sparsely observed data, with measurement error added or with correlated covariates.</p>
+<p>Dynamic predictors such as these may not be linear for other cases. So these methods ahould be tried out on non-parametric fucntional concurrent reg model to capture non-linearity.</p>
+<p>Covariates may not be IID. We can add interaction terms of covariates with regions</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

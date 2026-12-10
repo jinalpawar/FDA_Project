@@ -380,22 +380,19 @@ Monte-Carlo Mean Estimates for $\beta_1, \space \beta_2, \space \beta_3$ over 50
 
 ## Simulation results for absolute bias and MSE
 
-```{=latex}
-\begin{tabular}{|c|c|c|c|c|c|c|c|}
-\multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}
-Sample Size\end{tabular}} & \multirow{2}{*}{Method} & \multicolumn{2}{c|}{$\hat{\beta}_1(t)$} & \multicolumn{2}{c|}{$\hat{\beta}_2(t)$} & \multicolumn{2}{c|}{$\hat{\beta}_3(t)$} \\ \cline{3-8} 
-                                                                       &                         & Bias               & MSE                & Bias               & MSE                & Bias               & MSE                \\ \hline
-\multirow{3}{*}{n=100}                                                 & FLASSO                   & 0.083              & 0.033              & 0.092              & 0.048              & 0.112              & 0.191              \\ \cline{2-8} 
-                                                                       & FSCAD                    & 0.011              & 0.025              & 0.015              & 0.038              & 0.022              & 0.165              \\ \cline{2-8} 
-                                                                       & FMCP                     & 0.011              & 0.025              & 0.015              & 0.038              & 0.022              & 0.165              \\ \hline
-\multirow{3}{*}{n=200}                                                 & FLASSO                   & 0.061              & 0.017              & 0.069              & 0.024              & 0.092              & 0.109              \\ \cline{2-8} 
-                                                                       & FSCAD                    & 0.007              & 0.013              & 0.008              & 0.019              & 0.010              & 0.091              \\ \cline{2-8} 
-                                                                       & FMCP                     & 0.007              & 0.013              & 0.008              & 0.019              & 0.010              & 0.091              \\ \hline
-\multirow{3}{*}{n=400}                                                 & FLASSO                   & 0.047              & 0.009              & 0.051              & 0.013              & 0.070              & 0.063              \\ \cline{2-8} 
-                                                                       & FSCAD                    & 0.004              & 0.007              & 0.004              & 0.010              & 0.010              & 0.050              \\ \cline{2-8} 
-                                                                       & FMCP                     & 0.004              & 0.007              & 0.004              & 0.010              & 0.010              & 0.050              \\ \hline
-\end{tabular}
-```
+
+| Sample Size | Method  | $\hat{\beta}_1(t)$ Bias | $\hat{\beta}_1(t)$ MSE | $\hat{\beta}_2(t)$ Bias | $\hat{\beta}_2(t)$ MSE | $\hat{\beta}_3(t)$ Bias | $\hat{\beta}_3(t)$ MSE |
+|---|---|---:|---:|---:|---:|---:|---:|
+| n=100 | FLASSO  | 0.083 | 0.033 | 0.092 | 0.048 | 0.112 | 0.191 |
+|  | FSCAD   | 0.011 | 0.025 | 0.015 | 0.038 | 0.022 | 0.165 |
+|  | FMCP    | 0.011 | 0.025 | 0.015 | 0.038 | 0.022 | 0.165 |
+| n=200 | FLASSO  | 0.061 | 0.017 | 0.069 | 0.024 | 0.092 | 0.109 |
+|  | FSCAD   | 0.007 | 0.013 | 0.008 | 0.019 | 0.010 | 0.091 |
+|  | FMCP    | 0.007 | 0.013 | 0.008 | 0.019 | 0.010 | 0.091 |
+| n=400 | FLASSO  | 0.047 | 0.009 | 0.051 | 0.013 | 0.070 | 0.063 |
+|  | FSCAD   | 0.004 | 0.007 | 0.004 | 0.010 | 0.010 | 0.050 |
+|  | FMCP    | 0.004 | 0.007 | 0.004 | 0.010 | 0.010 | 0.050 |
+
 
 :::{.notes}
 - FSCAD & FMCP outperform FLASSO, with better results for higher sample size
